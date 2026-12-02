@@ -86,11 +86,21 @@ def fair(base, plane, cams, renderer):
     guard = ramp(cKDTree(mm[locked]).query(mm)[0]/3.5)
     weight = np.maximum(cheek, mouth)*guard*chart*ramp((z-80)/10)
     weight = np.minimum(weight, weight[pair])
-    delta = minimize_bending(mm, weight)
-    delta = (delta+delta[pair])/2000
+    depth_delta = minimize_bending(mm, weight)
+    # The short oblique ridge in front of the ear is seen edge-on from the
+    # front. Fair its lateral depth in a YZ chart, using the outer skin only.
+    lateral = ellipse(z, y-.28*(z-73), 73, 256, 30, 16)
+    side_q = np.column_stack([(z+100)*4, (410-y)*4, x])
+    side_depth = renderer.depth(side_q, tri, 1024)
+    col, row = np.floor(side_q[:, :2]).astype(int).clip(0, 1023).T
+    side_weight = lateral*guard*skin*(abs(x-side_depth[row, col]) < 1.5)*ramp((x-49)/3)
+    side_weight = np.minimum(side_weight, side_weight[pair])
+    assert not np.any((side_weight > .001) & (weight > .001))
+    lateral_delta = minimize_bending(mm[:, [1, 2, 0]], side_weight)
     new = base.copy()
-    new[:, 2] += delta
-    return new.astype('<f4'), protected, rings, pair, cheek, mouth
+    new[:, 0] += (lateral_delta-lateral_delta[pair])/2000
+    new[:, 2] += (depth_delta+depth_delta[pair])/2000
+    return new.astype('<f4'), protected, rings, pair, dict(cheek=cheek, perioral=mouth, lateralCheek=lateral*skin*ramp((x-49)/3))
 
 
 def minimize_bending(mm, weight):
@@ -168,14 +178,13 @@ def main(baseline, out):
     assert hashes == [fit['headRefinement'][key] for key in ['geometrySha256', 'bindSha256']]
     plane = read(ASSETS/fit['faceSymmetryFile'])['planeXMetres']
     renderer = RasterBackend()
-    new, protected, rings, pair, cheek, mouth = fair(base, plane, fit['cameras'], renderer)
+    new, protected, rings, pair, regions = fair(base, plane, fit['cameras'], renderer)
     delta = new.astype(float)-base
     updated = (bind+delta).astype('<f4')
     assert np.isfinite(new).all() and np.isfinite(updated).all()
     assert abs(updated.astype(float)-bind-delta).max() < 1e-8
-    assert np.max(abs(delta-delta[pair])) < 2e-8 and not delta[rings].any()
+    assert np.max(abs(delta-delta[pair]*[-1, 1, 1])) < 2e-8 and not delta[rings].any()
     moved = np.any(delta != 0, axis=1)
-    regions = {'cheek': cheek, 'perioral': mouth}
     report = dict(baseline=fit['modelRevision'], baselineNativeSha256=hashes[0], baselineBindSha256=hashes[1],
                   changedControls=int(moved.sum()), maxMotionMm=float(abs(delta).max()*1000), regions={}, levels={})
     for k, w in regions.items():

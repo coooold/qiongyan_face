@@ -816,7 +816,7 @@
   "eyeAppearanceFile": "eye-appearance-v16.json",
   "blinkCorrectiveFile": "blink-clearance-corrective-v18.bin",
   "blinkCorrectiveMetadataFile": "blink-clearance-corrective-v18.json",
-  "modelRevision": "2026-12-03-frontal-neck-v29",
+  "modelRevision": "2026-12-03-cheek-perioral-v30",
   "historicalComparisons": [
     {
       "revision": "v2",
@@ -35943,7 +35943,7 @@
     "sourceSha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
     "effectiveReferenceSha256": "c0ab9ad6d6fb34937f177daef918f5e4e492b250898e594cd427461e960b4a86"
   },
-  "faceSymmetryFile": "face-animation-symmetry-v29.json",
+  "faceSymmetryFile": "face-animation-symmetry-cheek-perioral.json",
   "appearanceHistoryPointers": {
     "appearanceComparisonFile": "face-appearance-audit-v13.json",
     "textureValidationFile": "face-appearance-audit-v13.json",
@@ -35952,15 +35952,15 @@
   "textureMetadataFile": "neck-chest.json",
   "textureValidationFile": "neck-chest.json",
   "appearanceComparisonFile": "neck-chest.json",
-  "browserValidationFile": "browser-export-audit-front-neck.json",
-  "comparisonFile": "front-neck.json",
+  "browserValidationFile": "browser-export-audit-cheek-perioral.json",
+  "comparisonFile": "cheek-perioral.json",
   "profileFitMetricsFile": "eye-position-report-v18.json",
   "eyeAppearanceComparisonFile": "sclera-appearance-v16.json",
-  "fitMethod": "Mirror-paired lateral neck width fit to the exterior of the original frontal photograph.",
-  "accuracy": "S2 outer neck boundary, odd rows held out of the frontal fit.",
+  "fitMethod": "Bilateral local fairing of the infraorbital cheek, perioral skin and lateral cheek in front of the ears. Fixed S2 silhouette, lip seam, oral rings, eyes and nasal aperture.",
+  "accuracy": "Regional S2 normal-turn RMS on the sculpted surface and full-mesh exterior silhouettes in six fixed cameras.",
   "geometryMeasurementProvenance": {
-    "baselineModelRevision": "2026-12-03-rounded-nostril-v28",
-    "currentReport": "front-neck.json",
+    "baselineModelRevision": "2026-12-03-frontal-neck-v29",
+    "currentReport": "cheek-perioral.json",
     "referenceCamerasUnchanged": true
   },
   "skinAppearanceProvenance": {
@@ -35973,17 +35973,18 @@
     "changedMaskSha256": "2a83a111f7ca2f3c4a320060b5480a83b111d39b7d2c53d38d7118e091bd9ee5"
   },
   "preservedRefinements": {
-    "baselineModelRevision": "2026-12-03-rounded-nostril-v28",
-    "baselineReport": "rounded-nostril.json",
+    "baselineModelRevision": "2026-12-03-frontal-neck-v29",
+    "baselineReport": "front-neck.json",
     "mouthRingsPreserved": true,
-    "outerNoseAndNeckPreserved": true
+    "outerNoseAndNeckPreserved": true,
+    "noseAperturesPreserved": true
   },
   "headRefinement": {
-    "version": 29,
+    "version": 30,
     "status": "geometry-verified",
-    "modelRevision": "2026-12-03-frontal-neck-v29",
-    "geometrySha256": "9193478918d510e7b965d75a3ee1688187adcb7f43543a13eb09a02c9711b892",
-    "bindSha256": "e98c500baf468480b022d0d8e8aaaa87c5d056e37baf592e676cc6fcb5eafdc4",
+    "modelRevision": "2026-12-03-cheek-perioral-v30",
+    "geometrySha256": "e26f379ef937e847751d9e971d68ee956f0bf5f916c98fb3dc105f1b88250c2c",
+    "bindSha256": "9ce97e1f34ee454fa55e9c33d4b79a312bcb9bf0e02f4c4a6936b7f01340d4f6",
     "textureSha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
     "eyeTextureHashes": {
       "eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
@@ -35991,11 +35992,11 @@
       "eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797"
     },
     "blinkCorrectiveSha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
-    "faceSymmetrySha256": "617f21562a0ac40f8ca455bf7c2020d46e7c8f34e96f018db09b1c6104c5b9e2",
+    "faceSymmetrySha256": "f29ef8142548b1adf6c54351b1467bf31e135466f2c701956a101d718c7d4c25",
     "geometryRefinementInNativeAndBind": true,
     "wholeImagePixelIdentity": false,
     "independentRightViewsUsed": false,
-    "geometryReport": "front-neck.json",
-    "browserReport": "browser-export-audit-front-neck.json"
+    "geometryReport": "cheek-perioral.json",
+    "browserReport": "browser-export-audit-cheek-perioral.json"
   }
 }

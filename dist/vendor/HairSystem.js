@@ -12,7 +12,7 @@ function seededRandom() {
 // Render strands share the sparse physical guides. Store their interpolation
 // weights once; neither subdivision level nor render-UV duplicates enter the bind.
 function buildCards() {
-  const vertices=[],uv=[],color=[],indices=[],random=seededRandom();
+  const vertices=[],uv=[],photoUv=[],color=[],indices=[],random=seededRandom();
   function strip(columns,segments,point) {
     const first=vertices.length;
     for(let j=0;j<=segments;j++)for(let i=0;i<=columns;i++){
@@ -25,6 +25,7 @@ function buildCards() {
       v.before=j?id-stride:id; v.after=j<segments?id+stride:id;
       vertices.push(v);
       uv.push(v.texU,1-v.t);
+      photoUv.push(((v.side>0?1:0)+clamp(v.u,.0004,.9996))*.5,1-v.t);
       color.push(v.tint,v.tint,v.tint);
       if(i&&j){
         const d=vertices.length-1,b=d-columns-1;
@@ -86,6 +87,7 @@ function buildCards() {
   geometry.setAttribute('position',position.setUsage(THREE.DynamicDrawUsage));
   geometry.setAttribute('fiberTangent',new THREE.BufferAttribute(new Float32Array(vertices.length*3),3).setUsage(THREE.DynamicDrawUsage));
   geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geometry.setAttribute('uv1',new THREE.Float32BufferAttribute(photoUv,2));
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
   geometry.setIndex(indices);
   return {vertices,geometry};
@@ -102,8 +104,8 @@ function curve(points,row,h,target) {
 }
 
 export class HairSystem {
-  constructor(model,neutral,centerX,atlas) {
-    this.groom=new HairGroom(model,neutral,centerX);
+  constructor(model,neutral,centerX,atlas,photo,offsets) {
+    this.groom=new HairGroom(model,neutral,centerX,offsets);
     this.centerX=centerX;
     const {vertices,geometry}=buildCards();
     this.vertices=vertices;
@@ -133,7 +135,11 @@ export class HairSystem {
         }
         #include <opaque_fragment>`);
     };
-    this.mesh=new THREE.Mesh(geometry,material);
+    photo.channel=1;
+    this.referenceMaterial=new THREE.MeshBasicMaterial({map:photo,side:THREE.DoubleSide,
+      toneMapped:false,alphaTest:.48,alphaToCoverage:true});
+    this.studioMaterial=material;
+    this.mesh=new THREE.Mesh(geometry,this.referenceMaterial);
     this.mesh.name='GNM_CenterPart_Groom';this.mesh.userData.headAccessory=true;
     this.mesh.frustumCulled=false;
     this.deltas=this.groom.guides.map(()=>Array.from({length:STEPS+1},()=>new THREE.Vector3()));

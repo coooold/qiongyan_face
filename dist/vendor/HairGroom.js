@@ -118,8 +118,11 @@ class BackCollider {
 const points = () => Array.from({length:STEPS+1},()=>new Vector3());
 
 export class HairGroom {
-  constructor(model, neutral, centerX) {
+  constructor(model, neutral, centerX, offsets=null) {
     this.guides=[];
+    if(offsets && (offsets.length!==2*(GUIDE_INTERVALS+1)*(STEPS+1)*3 || !offsets.every(Number.isFinite)))
+      throw new Error('发型校准数据与引导曲线不匹配');
+    this.offsets=offsets;
     this.collider=new BackCollider(model);
     const faces=scalpFaces(model,neutral);
     const origin=vec(centerX,.309,.031);
@@ -138,7 +141,18 @@ export class HairGroom {
         binding.lift=.00025+rootVolume+(.0008+.0036*edge)*smoothstep(t,0,.23)+(.001+.005*edge)*puff*(1-.28*u);
         pins.push(binding);
       }
-      this.guides.push({side,u,pins,rest:points(),position:points(),previous:points(),lengths:new Float32Array(STEPS+1)});
+      const first=this.guides.length*(STEPS+1)*3;
+      // Rebind the fitted combed volume on the original native scalp. The
+      // barycentric surface point is the follicle, lift is its styled envelope.
+      const shellPins=offsets && pins.map((pin,j)=>{
+        const target=followSkin(pin,neutral,new Vector3()).add(a.fromArray(offsets,first+3*j));
+        const direction=target.clone().sub(origin).normalize();
+        const hit=bindSurface(new Ray(origin,direction),faces);
+        hit.direction=direction;
+        hit.lift=Math.max(.0004,target.distanceTo(origin)-hit.point.distanceTo(origin));
+        return hit;
+      });
+      this.guides.push({side,u,pins,shellPins,first,rest:points(),position:points(),previous:points(),lengths:new Float32Array(STEPS+1)});
     }
     this.phase=0; this.accumulator=0; this.activeFor=0;
   }
@@ -161,6 +175,13 @@ export class HairGroom {
       }
       // Retain free-guide velocities on sculpt updates in the same head-local frame.
       for(let j=0;j<=STEPS;j++){
+        if(g.shellPins){
+          if(j<=PIN)followSkin(g.shellPins[j],positions,rest[j]);
+          else{
+            a.fromArray(this.offsets,g.first+3*j);a.y*=lengthScale;
+            rest[j].add(a);this.collider.limit(rest[j]);
+          }
+        }
         if(!this.initialized || j<=PIN){
           g.position[j].copy(rest[j]); g.previous[j].copy(rest[j]);
         }

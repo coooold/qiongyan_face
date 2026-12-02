@@ -1,0 +1,160 @@
+{
+  "baseline": "2026-12-03-frontal-neck-v29",
+  "baselineNativeSha256": "9193478918d510e7b965d75a3ee1688187adcb7f43543a13eb09a02c9711b892",
+  "baselineBindSha256": "e98c500baf468480b022d0d8e8aaaa87c5d056e37baf592e676cc6fcb5eafdc4",
+  "changedControls": 315,
+  "maxMotionMm": 0.6405115127563477,
+  "regions": {
+    "cheek": {
+      "changedControls": 152,
+      "maxMotionMm": 0.6405115127563477,
+      "s2NormalTurnRmsPerMetreBeforeAfter": [
+        49.39734298501863,
+        35.70052190289336
+      ],
+      "negativeX": [
+        49.39734093460648,
+        35.700522117880304
+      ],
+      "positiveX": [
+        49.397345035430696,
+        35.7005216879064
+      ]
+    },
+    "perioral": {
+      "changedControls": 161,
+      "maxMotionMm": 0.49564987421035767,
+      "s2NormalTurnRmsPerMetreBeforeAfter": [
+        87.63171133691725,
+        63.8115259915462
+      ],
+      "negativeX": [
+        84.958669181869,
+        63.41058155511296
+      ],
+      "positiveX": [
+        84.95867355444916,
+        63.41058417382768
+      ]
+    },
+    "lateralCheek": {
+      "changedControls": 18,
+      "maxMotionMm": 0.24180114269256592,
+      "s2NormalTurnRmsPerMetreBeforeAfter": [
+        20.447057914904065,
+        16.977429830135485
+      ],
+      "negativeX": [
+        20.447057914904065,
+        16.977429830135485
+      ],
+      "positiveX": [
+        20.447057914904065,
+        16.97742983013548
+      ]
+    }
+  },
+  "levels": {
+    "0": {
+      "affectedFaces": 846,
+      "existingContacts": 0,
+      "addedContacts": 0,
+      "minPathAreaRatio": 0.7221678100446277
+    },
+    "1": {
+      "affectedFaces": 4716,
+      "existingContacts": 0,
+      "addedContacts": 0,
+      "minPathAreaRatio": 0.9043551415918424
+    },
+    "2": {
+      "affectedFaces": 21260,
+      "existingContacts": 0,
+      "addedContacts": 0,
+      "minPathAreaRatio": 0.9134916914181874
+    }
+  },
+  "silhouetteChangedPixels1024": {
+    "front": 0,
+    "left_three_quarter": 0,
+    "left_profile": 0,
+    "back": 0,
+    "right_profile_mirrored_left": 0,
+    "right_three_quarter_mirrored_left": 0
+  },
+  "nativeSha256": "e26f379ef937e847751d9e971d68ee956f0bf5f916c98fb3dc105f1b88250c2c",
+  "bindSha256": "9ce97e1f34ee454fa55e9c33d4b79a312bcb9bf0e02f4c4a6936b7f01340d4f6",
+  "revision": "2026-12-03-cheek-perioral-v30",
+  "expressionContactChecks": {
+    "smile0.5": {
+      "0": {
+        "affectedFaces": 846,
+        "existingContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4716,
+        "existingContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 21260,
+        "existingContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "smile1": {
+      "0": {
+        "affectedFaces": 846,
+        "existingContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4716,
+        "existingContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 21260,
+        "existingContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "mouthOpen0.5": {
+      "0": {
+        "affectedFaces": 846,
+        "existingContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4716,
+        "existingContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 21260,
+        "existingContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "mouthOpen1": {
+      "0": {
+        "affectedFaces": 846,
+        "existingContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4716,
+        "existingContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 21260,
+        "existingContacts": 0,
+        "addedContacts": 0
+      }
+    }
+  },
+  "units": "Movement in millimetres. Normal turn is area-weighted RMS between adjacent S2 triangle normals per metre in each region core. Regions can overlap.",
+  "silhouetteMeasurement": "Full-mesh occupancy at 1024 square pixels. Native stencil support of the visible border is fixed in all six cameras."
+}
