@@ -1,0 +1,25 @@
+{
+  "baselineRevision": "2026-12-03-ear-to-chin-jaw-v20",
+  "changedControls": 152,
+  "maxNativeDisplacementMm": 1.6604280808967835,
+  "baselineSha256": {
+    "fitted-vertices.bin": "2d3820d86fcfb438c1c03d1ef40a47779a9c5f22ccd31d96b0dce58b278b5a83",
+    "fitted-displacement.bin": "ad38cbeb59f7bf1cb8f635f699ffa36c6316e853d796ad51b6a0d7b32f80d308",
+    "skin-nostril-rim-v19.png": "43129140aa93d6ae96f3a6cabf21cb56ccb01778d52ebfb0282c9ab1d0af049c",
+    "gnm_head_uvs.bin": "5c396e14fb429e794b2d520377b392426e70c24af8c3fd4adb2475f02b83cb9a",
+    "gnm_head_web.bin.gz": "b20e0d22a773a14c44f48437d0e8ce6c2852d2b1ca58e9d73b148629e5a8c6ee"
+  },
+  "candidateSha256": {
+    "fitted-vertices.bin": "bd12f1d3750e2ace37089968a9ac8bc4dcb4227f94814bfbb6aae310b40920e1",
+    "fitted-displacement.bin": "ada871f4eb9852ac0d7d7b5413a5ee480d61015e66ff5ff0b7273716d305a023",
+    "skin-profile-nostril-v21.png": "d5ea4b7c165868bf031f598d873b9a5a238952bb2fdb6ee4c955da88fffecc78"
+  },
+  "apertureSupportSha256": "803c2edc3fdc16a8c35c2e675d460a4553fa60ca16b06286ec87a9d0f176d7a0",
+  "texture": {
+    "changedTexels": 26305,
+    "changedOutsideNasalSkinUV": 0,
+    "maxPairedSurfaceCorrectionErrorRGB": 0.92822265625,
+    "p95PairedSurfaceCorrectionErrorRGB": 0.4777831286191933,
+    "maskSha256": "98a229ca11bb342223571c3909c542fdf0881ec3625190b93cf2847a477da4e5"
+  }
+}

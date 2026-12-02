@@ -1,0 +1,243 @@
+import {Vector3, Ray, Triangle, MathUtils, Quaternion} from './three.module.js';
+
+// The part runs from the forehead to the occiput. Each longitudinal guide
+// first follows the scalp, then leaves its last combed point behind the ear.
+export const GUIDE_INTERVALS = 36;
+export const PIN = 16;
+export const STEPS = 32;
+const {lerp, smoothstep} = MathUtils;
+const vec = (x,y,z) => new Vector3(x,y,z);
+
+function scalpDirection(side, u, t) {
+  const angle = lerp(1.06, -.52, u);
+  const longitude = lerp(1.92, Math.PI, u);
+  const lateral = Math.sin(longitude);
+  const back = Math.cos(longitude);
+  const arch = Math.cos(angle), front = Math.sin(angle);
+  const s = 1-t, b = 3*s*s*t, c = 3*s*t*t, d = t*t*t;
+  const x = b*.64*(1-u*u) + c*1.04*lateral + d*lateral;
+  const y = s*s*s*arch + b*(arch+.035) + c*(.055+.15*u) - d*(.01+.11*u);
+  const z = s*s*s*front + b*(front+.035*(1-u)) + c*(back+.50*(1-u)**3) + d*back;
+  const direction=vec(x,y,z).normalize();
+  // A shallow widow's peak, recessed temples, then a sweep just above the ear.
+  const edge=new Vector3().setFromSphericalCoords(1,
+    1.06+.56*smoothstep(t,.18,.80)-.045*Math.sin(2*Math.PI*t),
+    1.92*t+.055*Math.sin(2*Math.PI*t));
+  direction.lerp(edge,.78*(1-smoothstep(u,0,.34))).normalize();
+  const partOffset=(.010*Math.sin(12*u)+.009*Math.sin(21*u))*(1-t)**2;
+  return direction.multiply(vec(side*.076,.101,.094)).add(vec(.076*partOffset,0,0)).normalize();
+}
+
+function scalpFaces(model, neutral) {
+  const faces = [], indices = model.triangles;
+  for (let i=0; i<indices.length; i+=3) {
+    const ids = [indices[i], indices[i+1], indices[i+2]];
+    if (model.componentId[ids[0]] !== 0 || ids.every(id=>neutral[3*id+1]<.288)) continue;
+    const points = ids.map(id=>new Vector3().fromArray(neutral,id*3));
+    faces.push({ids, points});
+  }
+  return faces;
+}
+
+function bindSurface(ray, faces) {
+  const hit = new Vector3(), closest = new Vector3();
+  let near = Infinity, face;
+  for (const candidate of faces) {
+    const [a,b,c] = candidate.points;
+    if (!ray.intersectTriangle(a,b,c,false,hit)) continue;
+    const distance = hit.distanceToSquared(ray.origin);
+    if (distance<near) { near=distance; face=candidate; closest.copy(hit); }
+  }
+  if (!face) throw new Error('当前模型缺少发型所需的头皮曲面');
+  const weights = Triangle.getBarycoord(closest,...face.points,new Vector3());
+  return {ids:face.ids, weights, point:closest};
+}
+
+const a = new Vector3(), b = new Vector3(), c = new Vector3(), normal = new Vector3();
+const gravityFrame=new Quaternion();
+function followSkin(binding, positions, result) {
+  const {ids,weights,direction,lift} = binding;
+  a.fromArray(positions,3*ids[0]); b.fromArray(positions,3*ids[1]); c.fromArray(positions,3*ids[2]);
+  result.copy(a).multiplyScalar(weights.x).addScaledVector(b,weights.y).addScaledVector(c,weights.z);
+  Triangle.getNormal(a,b,c,normal);
+  if (normal.dot(direction)<0) normal.negate();
+  // Blend the local normal with the smooth cranium direction at sparse native faces.
+  normal.lerp(direction,.70).normalize();
+  return result.addScaledVector(normal,lift);
+}
+
+// Posterior depth of the actual posed head, ears, neck and bust. Free guides
+// approach these surfaces from behind. Rasterizing triangle interiors also
+// covers the large, sparsely tessellated shoulder triangles.
+class BackCollider {
+  constructor(model) {
+    this.indices=model.triangles;
+    this.components=model.componentId;
+    this.cell=.0025;
+    this.width=113; this.height=119;
+    this.depth=new Float32Array(this.width*this.height);
+  }
+  update(p) {
+    const {depth,cell,width,height,indices,components}=this;
+    depth.fill(Infinity);
+    for(let i=0;i<indices.length;i+=3){
+      const ia=indices[i]*3, ib=indices[i+1]*3, ic=indices[i+2]*3;
+      if(components[indices[i]]!==0 || Math.min(p[ia+1],p[ib+1],p[ic+1])>.335)continue;
+      const ax=(p[ia]+.14)/cell, ay=(p[ia+1]-.04)/cell;
+      const bx=(p[ib]+.14)/cell, by=(p[ib+1]-.04)/cell;
+      const cx=(p[ic]+.14)/cell, cy=(p[ic+1]-.04)/cell;
+      const det=(bx-ax)*(cy-ay)-(cx-ax)*(by-ay);
+      if(Math.abs(det)<1e-6)continue;
+      const x0=Math.max(0,Math.ceil(Math.min(ax,bx,cx))), x1=Math.min(width-1,Math.floor(Math.max(ax,bx,cx)));
+      const y0=Math.max(0,Math.ceil(Math.min(ay,by,cy))), y1=Math.min(height-1,Math.floor(Math.max(ay,by,cy)));
+      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+        const u=((x-ax)*(cy-ay)-(y-ay)*(cx-ax))/det;
+        const v=((y-ay)*(bx-ax)-(x-ax)*(by-ay))/det;
+        if(u<0||v<0||u+v>1)continue;
+        const k=y*width+x;
+        depth[k]=Math.min(depth[k],p[ia+2]+u*(p[ib+2]-p[ia+2])+v*(p[ic+2]-p[ia+2]));
+      }
+    }
+  }
+  limit(point) {
+    const x=Math.round((point.x+.14)/this.cell), y=Math.round((point.y-.04)/this.cell);
+    if(x<0||x>=this.width||y<0||y>=this.height)return;
+    const row=y*this.width, back=this.depth[row+x]-.003;
+    if(point.z<=back)return;
+    // At the silhouette a sideways slide is shorter than moving the entire
+    // lock behind the shoulder. Both exits are tested in the posed depth field.
+    const sign=point.x<0?-1:1;
+    let edge=x;
+    while(edge>=0&&edge<this.width && this.depth[row+edge]-.003<point.z)edge+=sign;
+    const edgeX=edge*this.cell-.14;
+    if(Math.abs(point.x-edgeX)<point.z-back)point.x=edgeX;
+    else point.z=back;
+  }
+}
+
+const points = () => Array.from({length:STEPS+1},()=>new Vector3());
+
+export class HairGroom {
+  constructor(model, neutral, centerX) {
+    this.guides=[];
+    this.collider=new BackCollider(model);
+    const faces=scalpFaces(model,neutral);
+    const origin=vec(centerX,.309,.031);
+    for(const side of [-1,1])for(let i=0;i<=GUIDE_INTERVALS;i++){
+      const u=i/GUIDE_INTERVALS, pins=[];
+      for(let j=0;j<=PIN;j++){
+        const t=j/PIN, direction=scalpDirection(side,u,t);
+        // Close the part at the rear whorl and leave a narrow irregular scalp line in front.
+        direction.x+=side*.003*(1-smoothstep(u,.38,.76))*(1-t);
+        direction.normalize();
+        const binding=bindSurface(new Ray(origin,direction),faces);
+        const puff=Math.sin(Math.PI*t)**.72;
+        const rootVolume=smoothstep(u,.34,.82)*.003;
+        binding.direction=direction;
+        const edge=smoothstep(u,0,.10);
+        binding.lift=.00025+rootVolume+(.0008+.0036*edge)*smoothstep(t,0,.23)+(.001+.005*edge)*puff*(1-.28*u);
+        pins.push(binding);
+      }
+      this.guides.push({side,u,pins,rest:points(),position:points(),previous:points(),lengths:new Float32Array(STEPS+1)});
+    }
+    this.phase=0; this.accumulator=0; this.activeFor=0;
+  }
+
+  fit(positions,lengthScale=1) {
+    this.collider.update(positions);
+    for(const g of this.guides){
+      const {side,u,rest}=g;
+      for(let j=0;j<=PIN;j++)followSkin(g.pins[j],positions,rest[j]);
+      const exit=rest[PIN], direction=vec(0,0,0).subVectors(exit,rest[PIN-1]).normalize();
+      const drop=(.218+.016*Math.sin(Math.PI*u)+.007*u)*lengthScale;
+      for(let j=PIN+1;j<=STEPS;j++){
+        const t=(j-PIN)/(STEPS-PIN), ease=t*t*(3-2*t);
+        const bend=.010*(1-Math.exp(-12*t));
+        rest[j].copy(exit).addScaledVector(direction,bend);
+        rest[j].x+=side*Math.sin((1-u)*Math.PI*.5)*(.026*ease+.003*Math.sin(8*t+4*u)*t);
+        rest[j].z-=.007*t+.014*ease+.004*Math.sin(4*u)*t;
+        rest[j].y-=drop*(t-.075*(1-Math.exp(-t/.075)));
+        this.collider.limit(rest[j]);
+      }
+      // Retain free-guide velocities on sculpt updates in the same head-local frame.
+      for(let j=0;j<=STEPS;j++){
+        if(!this.initialized || j<=PIN){
+          g.position[j].copy(rest[j]); g.previous[j].copy(rest[j]);
+        }
+        if(j)g.lengths[j]=rest[j].distanceTo(rest[j-1]);
+      }
+    }
+    this.activeFor=3;
+    this.initialized=true;
+  }
+
+  reset() {
+    for(const g of this.guides)for(let j=0;j<=STEPS;j++){
+      g.position[j].copy(g.rest[j]); g.previous[j].copy(g.rest[j]);
+    }
+    this.accumulator=0; this.activeFor=0;
+  }
+
+  update(delta,wind,turnAcceleration=0,turnVelocity=0) {
+    if(wind || turnAcceleration || turnVelocity)this.activeFor=3;
+    if(this.activeFor<=0)return false;
+    const dt=1/90;
+    this.accumulator+=Math.min(.055,delta);
+    let stepped=false;
+    while(this.accumulator>=dt){
+      this.accumulator-=dt; this.phase+=dt; this.activeFor-=dt;
+      this.step(dt,wind,turnAcceleration,turnVelocity); stepped=true;
+    }
+    if(this.activeFor<=0)this.reset();
+    return stepped;
+  }
+
+  step(dt,wind,angularAcceleration,angularVelocity) {
+    const velocity=a,segment=b;
+    for(const g of this.guides){
+      const {position:p,previous,rest}=g;
+      for(let j=PIN+1;j<=STEPS;j++){
+        const t=(j-PIN)/(STEPS-PIN), point=p[j];
+        velocity.subVectors(point,previous[j]).multiplyScalar(.95);
+        previous[j].copy(point);
+        const gust=1+.20*Math.sin(this.phase*2.3+point.y*17)+.11*Math.sin(this.phase*4.4+point.z*33);
+        const air=wind*gust-velocity.x/dt;
+        const restoring=115-53*t;
+        // The authored hanging curve is the equilibrium under gravity. Rotate
+        // its balancing elastic force with the hanging span, then add world gravity.
+        // This gives pendulum restoring torque without sagging a settled groom twice.
+        b.subVectors(rest[j],rest[PIN]).normalize();
+        c.subVectors(point,p[PIN]).normalize();
+        gravityFrame.setFromUnitVectors(b,c);
+        normal.set(0,9.81,0).applyQuaternion(gravityFrame);
+        point.add(velocity);
+        point.x+=dt*dt*(normal.x+restoring*(rest[j].x-point.x)+1.4*air*Math.abs(air)
+          -angularAcceleration*point.z+angularVelocity**2*point.x);
+        point.y+=dt*dt*(normal.y-9.81+restoring*(rest[j].y-point.y));
+        point.z+=dt*dt*(normal.z+restoring*(rest[j].z-point.z)+angularAcceleration*point.x+angularVelocity**2*point.z);
+      }
+      // Inextensible links, a compliant bend towards the combed rest curvature,
+      // and unilateral body contact. The pin and all upstream samples are kinematic.
+      for(let pass=0;pass<7;pass++)for(let j=PIN+1;j<=STEPS;j++){
+        const prev=p[j-1],point=p[j];
+        if(j>PIN+1){
+          segment.copy(rest[j]).add(rest[j-2]).addScaledVector(rest[j-1],-2);
+          segment.addScaledVector(prev,2).sub(p[j-2]).sub(point);
+          const weight=.50/(j===PIN+2?5:6);
+          point.addScaledVector(segment,weight);
+          prev.addScaledVector(segment,-2*weight);
+          if(j>PIN+2)p[j-2].addScaledVector(segment,weight);
+        }
+        segment.subVectors(point,prev);
+        const length=segment.length();
+        if(length>1e-8){
+          segment.multiplyScalar((length-g.lengths[j])/length);
+          const weight=j===PIN+1||pass===6?1:.65;
+          point.addScaledVector(segment,-weight);
+          prev.addScaledVector(segment,1-weight);
+        }
+        this.collider.limit(point);
+      }
+    }
+  }
+}

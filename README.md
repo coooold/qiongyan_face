@@ -1,6 +1,6 @@
 # GNM Head · 无发头雕工作台
 
-基于 Google GNM Head 3.0 与 XR Blocks JavaScript 实现的网页头雕工具。当前模型为 **v18**：`2026-12-02-canthus-nose-eye-v18`。使用真实可变形网格，不包含头皮毛发，保留独立眼球、牙齿、牙龈、舌头与睫毛。
+基于 Google GNM Head 3.0 与 XR Blocks JavaScript 实现的网页头雕工具。当前模型为 **v29**（`2026-12-03-frontal-neck-v29`）。使用真实可变形网格，不包含头皮毛发，保留独立眼球、牙齿、牙龈、舌头与睫毛。
 
 ## 本地运行
 
@@ -17,7 +17,8 @@ python3 -m http.server 8080 --directory dist
 - 正面、左前、左侧、背面参考视图，以及由左侧照片和相机生成的右侧镜像视图；支持自由旋转、缩放和平移。
 - 肤色、白模、线框及多种照明；提供下巴底面、耳背、鼻部底面等局部检查视角。
 - 三级真实曲面精度，最高为 283,198 个几何顶点、565,184 个头部三角面。
-- 头型局部调整，以及由 GNM 表情模型驱动的微笑、张嘴、闭眼。
+- 右侧面板分为捏脸、眼部、表情、显示四个标签。捏脸覆盖脸型、眉眼、鼻子、唇部和耳朵的 49 个部位，可双侧联动或按画面左右侧编辑。分区参数范围为 0–100，50 对应载入的参考头型。
+- 支持按部位还原、撤销及重做分区编辑，以及由 GNM 表情模型驱动的微笑、张嘴、闭眼。
 - 独立管状睫毛，可调整长度、浓密度和卷翘。
 - 照片、圆瞳、竖瞳、横瞳四种眼部外观，支持虹膜颜色和瞳孔大小调整。
 - 手动视线调整与镜头跟随，保留耦合角度限制和短暂停留后快速转眼的动画。
@@ -42,9 +43,29 @@ python3 -m http.server 8080 --directory dist
 
 ## 当前版本与验证范围
 
+v29 以正面原图修顺颈部两侧弧线。正面同图留出行的双侧轮廓误差由 4.17 降到 1.52 像素。沿用 v27 的左侧前颈至胸口采样行，前缘位置变化为零。[正面对照](scripts/data/front-neck/front-neck.jpg) · [验收记录](scripts/data/front-neck/release-v29.json)
+
+v28 撤销 v23 的鼻孔前移，收窄侧视图靠脸的孔角，并将底视孔缘修成略倾斜的椭圆。用户标注区域内的可见鼻腔由回滚后的 403 像素减至 306 像素。两侧底视可见孔缘的圆度均由约 0.79 升至 0.92。[底视对照](scripts/data/rounded-nostril/bottom-comparison.png) · [侧视对照](scripts/data/rounded-nostril/side-comparison.png) · [验收记录](scripts/data/rounded-nostril/release-v28.json)
+
+v27 以左侧原图为准，修平前颈中央隆起，让颈根自然向胸口前伸。左侧照片前缘留出行误差由 15.68 降到 1.62 像素，测量包含接近胸口的转折。[侧影与白模对照](scripts/data/neck-profile/left-profile.jpg) · [v27 验收](scripts/data/neck-profile/release-v27.json)
+
+v26 从已验收的 v24 调整下颈位置、颈根宽度及上胸肤色。四个原始视角的可见皮肤轮廓用于拟合，镜像照片不重复计权。以同图中留出的水平行复核，侧面轮廓误差由 6.52 降至 2.83 像素。肩带和胸像底部裁边未用于拟合。[照片与网页前后对照](scripts/data/neck-chest/comparison.jpg) · [v26 验收记录](scripts/data/neck-chest/release-v26.json)
+
+v24 按正面照片修顺双侧耳垂到面颊的转折，平滑耳下后方的侧颈。与本轮修整前的 v21 相比，耳下颊缘的双侧轮廓均方根误差由 1.91 降至 0.82 像素，侧颈截面隆起高度中位数由 3.94 降至 1.70 毫米。画面右侧耳垂下缘仍有偏差。[网页前后对照](scripts/data/v24/ear-neck-review.jpg) · [v24 验收记录](scripts/data/v24/release-v24.json)
+
+v23 在 v22 上将双侧鼻孔靠脸的一端向鼻尖方向收短。固定左侧视图中，后端前移 1.83 毫米，可见鼻腔内壁面积由 24.80 降至 17.30 平方毫米。五个固定视角的鼻部外轮廓对照均为零像素差。[网页前后对照](scripts/data/posterior-nostril/browser-comparison.jpg) · [几何与镜像核验](dist/assets/posterior-nostril.json)
+
+v21 局部收顺了侧面鼻孔后缘，并按实际鼻腔曲面调整浅层内壁的明暗。双侧使用同一组镜像控制点。在五个固定视角的鼻部放大图中，外轮廓像素差为零。[同角度修复对照](scripts/data/v21/profile-nostril-comparison.jpg) · [v21 验收记录](scripts/data/v21/release-v21.json)
+
+v20 修整耳下经下颌角至下巴的双侧颌缘。左前中段的可见轮廓与照片间的均方根误差由 1.68 降至 0.71 像素。靠近耳垂的部分以曲面向颈部转折的位置另行测量。正面沿用 v19 的 147 个采样位置，误差由 0.98 降至 0.97 像素。[v20 验收记录](scripts/data/v20/release-v20.json) · [肤色与侧光白模对照](scripts/data/v20/ear-to-chin-review.jpg)
+
+v19 的鼻孔贴图修补已应用到网页和 GLB 导出。修补沿实际皮肤曲面的双侧孔缘过渡，共调整 31,522 个贴图像素。可用 `python scripts/repair_nostril_rim_texture.py` 在开发缓存就绪后重建贴图和差异掩码。[四视角修复对照](scripts/data/v19/nostril-rim/browser-comparison.jpg) · [像素差异掩码](scripts/data/v19/nostril-rim/changed-texels.png) · [浏览器导出核验](dist/assets/browser-export-audit-nostril-rim-v19.json)
+
+v19 根据原正面照片收顺嘴角下方至下巴两侧的下颌弧线，沿用 v18 的相机、身份和表情。以 512 × 512 正面图上的 147 条射线测量，真实可见 S2 颌缘到照片轮廓的径向均方根误差由 2.27 降至 0.98 像素。该指标衡量同一张照片上的局部轮廓。[v19 发布记录](scripts/data/v19/release-v19.json) · [正面和左前白模对照](scripts/data/v19/jaw-review.jpg)
+
 v18 在共同基线和双侧对称约束下修整内眼角、完整眼球位置、闭眼衔接与鼻孔局部形态。鼻背、鼻尖和鼻翼外轮廓保持原位；鼻下根部过渡另有局部修正。照片与校准相机保持固定，右侧镜像图不作为新的独立拟合证据。
 
-[发布记录](scripts/data/v18/release-v18.json)保留当前资产 SHA-256，以及 32 项几何、38 项外观、84 项运行时和 63 项实际浏览器 GLB 检查，共 217 项历史验收结果。整理源码没有重新拟合模型，也没有把这些记录改写为新的验收。
+[v18 发布记录](scripts/data/v18/release-v18.json)保留该版本的资产 SHA-256，以及 32 项几何、38 项外观、84 项运行时和 63 项实际浏览器 GLB 检查，共 217 项历史验收结果。
 
 原左侧照片的眼位拟合得到改善，但左前视角有小幅取舍；极斜内眼角仍有已记录的小开口。现有报告不支持“全视角照片像素级一致”或“任意参数组合均已验证”的结论。实际浏览器验收采用软件兼容渲染，未据此声明硬件 WebGL 性能。
 

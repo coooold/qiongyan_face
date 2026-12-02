@@ -1,0 +1,100 @@
+{
+  "version": 20,
+  "status": "validated",
+  "modelRevision": "2026-12-03-ear-to-chin-jaw-v20",
+  "baseline": "scripts/data/v20/baseline-v19",
+  "baselineGeometryManifest": "scripts/data/v19/release-v19.json",
+  "baselineAppearanceReport": "dist/assets/nostril-rim-appearance.json",
+  "sha256Policy": "Exact binary bytes; normalize CRLF to LF for text.",
+  "sha256": {
+    "dist/app.js": "39f00848770ac21650111537f96950429ffc20833eba6ae728e71bbbec2ca0ee",
+    "dist/assets/blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "dist/assets/blink-clearance-corrective-v18.json": "7393ba813d8005631159ef09b61f3d2de208e2b05a1d224b34e0c5cedea4c6f3",
+    "dist/assets/browser-export-audit-v20.json": "dd905f3c14c69f753caf188d40f2e367aa6071ddc3bbd4a9705b7c96ff0b86b4",
+    "dist/assets/expressions.json": "d53276675ccacb1777be14bc48101db1709112f5c07675038eeaf70034d07117",
+    "dist/assets/eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797",
+    "dist/assets/eye-position-report-v18.json": "2531cd8fc8e66de9b840fc28d4945e6c1345af636a07e13310ec2ba26c5e3ce5",
+    "dist/assets/eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "dist/assets/eye-studio-v16.png": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
+    "dist/assets/face-animation-symmetry-v20.json": "4fc0ed7c781bcc9a830b6a9544dc48e3376768e1a8cafca06f9b2deadc36abf6",
+    "dist/assets/fitted-displacement.bin": "ad38cbeb59f7bf1cb8f635f699ffa36c6316e853d796ad51b6a0d7b32f80d308",
+    "dist/assets/fitted-vertices.bin": "2d3820d86fcfb438c1c03d1ef40a47779a9c5f22ccd31d96b0dce58b278b5a83",
+    "dist/assets/fitted.json": "ca1cc6d34f0862804d991d66ec92856a56c0b1c4942691358d4354cbe52cba54",
+    "dist/assets/gnm_head_uvs.bin": "5c396e14fb429e794b2d520377b392426e70c24af8c3fd4adb2475f02b83cb9a",
+    "dist/assets/gnm_head_web.bin.gz": "b20e0d22a773a14c44f48437d0e8ce6c2852d2b1ca58e9d73b148629e5a8c6ee",
+    "dist/assets/lateral-jaw-v20.json": "e573e97094c0b01e740a5a49c6fc0fa80a141a9f07a119ca29ea0edec9a61925",
+    "dist/assets/nostril-rim-appearance.json": "9760f94c94d81ecc8efed32e7bc1f414bd75fdb465e65c350fabff68052f954f",
+    "dist/assets/reference-symmetric-v10.png": "c0ab9ad6d6fb34937f177daef918f5e4e492b250898e594cd427461e960b4a86",
+    "dist/assets/reference.png": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "dist/assets/sclera-appearance-v16.json": "f2335d295d8a4c90adf9fc1a103f1da318b6d5d1216d82d117b0b5779c3ec2cf",
+    "dist/assets/skin-nostril-rim-v19.png": "43129140aa93d6ae96f3a6cabf21cb56ccb01778d52ebfb0282c9ab1d0af049c",
+    "dist/index.html": "4d1b590b23afd07af804a23c0c51f0d6c44ade2b4448ebbd0e5003c48d925743",
+    "dist/vendor/EyeAppearance.js": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2",
+    "dist/vendor/EyeGaze.js": "eb8c5ca75dbd346592af3dec4ebc58eb8418e88505424213429d595062d4b375",
+    "dist/vendor/EyelashBindings.js": "250606bdf7c7e1b97f207d7a9c6f20064d84ed25c88b920bd9bfdfd867e06545",
+    "dist/vendor/EyelashGeometry.js": "347ede81b2a3f6312cbbefc30cd7cd3bddb70edca9f2f7790b6d7d33a88bb482",
+    "dist/vendor/GLTFExporter.js": "2969c4c9145c579b21a01689f1e9aae71edef51884a704297e9ca4e62d733bd0",
+    "dist/vendor/GNMModel.js": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f",
+    "dist/vendor/OrbitControls.js": "30386f7141d5ce5d5e0a3ab643e4eb16265f4564466108105ce449857f62fdda",
+    "dist/vendor/RegionalSculpt.js": "055b5661358fab1d51fa6568b813414834e18c8ca8fa030e0d15ae3c624e248e",
+    "dist/vendor/RegionalSculptPanel.js": "da41b1356f316c53da21e15ea26dadebe71678115480de8ff50eb626ee64abda",
+    "dist/vendor/SemanticSampler.js": "46773ae831195f6e5eac8c110e31ea60fdd60bba29bc4baefd0197d834d237e9",
+    "dist/vendor/SoftwareRenderer.js": "8045e0f3be198cc94f2b281f669f545e5e37daa9683e852cbc1249295ada9ea6",
+    "dist/vendor/SubdivisionSurface.js": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652",
+    "dist/vendor/SymmetricDeformation.js": "a2ed988db98deabfe935304abbfc8bba83866bfee26cbdcc4e64f7ef36d987d8",
+    "dist/vendor/three.core.js": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6",
+    "dist/vendor/three.module.js": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea",
+    "scripts/audit_ear_jaw_v20.py": "f17fc5183894ae56f1187d074a59ecc0a613e6b170f24abb864c92aed2ca6bb0",
+    "scripts/data/v20/baseline-v19/fitted-displacement.bin": "4df8b6ca7b35a27aae17ac50bcd0c09f960b57d20c5c0d68154098b796978bbe",
+    "scripts/data/v20/baseline-v19/fitted-vertices.bin": "8742138cbe6f254d4ffded79a7d1a49c7adc8aba2afbf6ab6b60334b67404ebb",
+    "scripts/data/v20/baseline-v19/fitted.json": "9a5b49e09cb7bd8b701ef936657d6703520f0879b95d5802fe675174cce54e0e",
+    "scripts/data/v20/ear-to-chin-review.jpg": "3f0819d408f53a73a16cefbff1c106e435a0064e198cc4e3dbcf9ee936908613",
+    "scripts/refine_ear_jaw_v20.py": "4660afafbc2f4a98bd0324f4b9c17ef1ddee57404ff04061f2e3a7a330396946"
+  },
+  "geometryReport": "dist/assets/lateral-jaw-v20.json",
+  "metrics": {
+    "oblique_visible_edge": {
+      "count": 18,
+      "v19_px": 1.681988364506901,
+      "v20_px": 0.705193091788837,
+      "interleaved_check_px": [
+        1.6903122321926003,
+        0.7031875208719105
+      ]
+    },
+    "oblique_posterior_normal_turn": {
+      "count": 15,
+      "v19_px": 6.059184428314659,
+      "v20_px": 4.840014382949292,
+      "interleaved_check_px": [
+        6.210395028381483,
+        4.978735901678326
+      ]
+    },
+    "profile_normal_turn": {
+      "count": 32,
+      "v19_px": 5.665453279224787,
+      "v20_px": 4.019672662825847,
+      "interleaved_check_px": [
+        5.626413120721896,
+        4.005669276090347
+      ]
+    },
+    "front_visible_edge": {
+      "count": 147,
+      "v19_px": 0.979593823665297,
+      "v20_px": 0.9661374332240498
+    }
+  },
+  "browserExport": {
+    "report": "dist/assets/browser-export-audit-v20.json",
+    "checks": 63,
+    "glbSha256": "7ce739c85a0f1631ae9a912ac04143f97791a48b67f9f238f35f3a837266e301"
+  },
+  "visualReview": {
+    "renderer": "Browser Canvas fallback, S2, front, oblique and profile",
+    "comparison": "scripts/data/v20/ear-to-chin-review.jpg",
+    "selection": "The narrow candidate produced a localized cheek highlight. The accepted candidate uses broader support and a maximum native displacement of 1.65 mm."
+  },
+  "scope": "The profile and posterior oblique metrics locate a surface-normal transition against the photographed jaw. The frontal and mid-oblique metrics measure visible geometric contours. Withheld stations share the same source photos."
+}

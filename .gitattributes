@@ -1,0 +1,27 @@
+# These published JSON files are identified by byte-level SHA-256 across hosts.
+/dist/assets/eye-appearance-v16.json text eol=lf
+/dist/assets/face-animation-symmetry-v19.json text eol=lf
+/dist/assets/fitted.json text eol=lf
+/dist/assets/front-jaw-v19.json text eol=lf
+/dist/assets/browser-export-audit-v19.json text eol=lf
+/dist/assets/face-animation-symmetry-v20.json text eol=lf
+/dist/assets/lateral-jaw-v20.json text eol=lf
+/dist/assets/browser-export-audit-v20.json text eol=lf
+/dist/assets/face-animation-symmetry-v21.json text eol=lf
+/dist/assets/profile-nostril-v21.json text eol=lf
+/dist/assets/browser-export-audit-v21.json text eol=lf
+/dist/assets/face-animation-symmetry-v22.json text eol=lf
+/dist/assets/sublobular-neck-v22.json text eol=lf
+/dist/assets/browser-export-audit-v22.json text eol=lf
+/dist/assets/face-animation-symmetry-posterior-nostril.json text eol=lf
+/dist/assets/posterior-nostril.json text eol=lf
+/dist/assets/browser-export-audit-posterior-nostril.json text eol=lf
+/scripts/data/posterior-nostril/baseline-v22/fitted.json text eol=lf
+/dist/assets/face-animation-symmetry-v24.json text eol=lf
+/dist/assets/sublobular-neck-v24.json text eol=lf
+/dist/assets/browser-export-audit-v24.json text eol=lf
+/dist/assets/face-animation-symmetry-rounded-nostril.json text eol=lf
+/dist/assets/rounded-nostril.json text eol=lf
+/dist/assets/browser-export-audit-rounded-nostril.json text eol=lf
+/scripts/data/rounded-nostril/*.json text eol=lf
+/scripts/data/rounded-nostril/baseline-v27/fitted.json text eol=lf

@@ -1,0 +1,41 @@
+{
+  "modelRevision": "2026-12-03-sublobular-neck-v22",
+  "baselineRevision": "2026-12-03-profile-nostril-v21",
+  "status": "validated",
+  "comparisonBaseline": "2026-12-03-profile-nostril-v21",
+  "sha256": {
+    "dist/assets/blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "dist/assets/blink-clearance-corrective-v18.json": "7393ba813d8005631159ef09b61f3d2de208e2b05a1d224b34e0c5cedea4c6f3",
+    "dist/assets/browser-export-audit-v22.json": "d4756ab9444dd327b8a4029354a6d332e8c537ee660876164d847ac879f5374d",
+    "dist/assets/eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797",
+    "dist/assets/eye-position-report-v18.json": "2531cd8fc8e66de9b840fc28d4945e6c1345af636a07e13310ec2ba26c5e3ce5",
+    "dist/assets/eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "dist/assets/eye-studio-v16.png": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
+    "dist/assets/face-animation-symmetry-v22.json": "7d6fcc165407188392d60f17c9938fe71a5f7c6248f14d69abe4e5e7fc15d066",
+    "dist/assets/postauricular-appearance.json": "28183d9b3423005dcf82d026cb65e7210dd4324af20cbe48e0647993ecc4e468",
+    "dist/assets/reference-symmetric-v10.png": "c0ab9ad6d6fb34937f177daef918f5e4e492b250898e594cd427461e960b4a86",
+    "dist/assets/reference.png": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "dist/assets/sclera-appearance-v16.json": "f2335d295d8a4c90adf9fc1a103f1da318b6d5d1216d82d117b0b5779c3ec2cf",
+    "dist/assets/skin-postauricular.png": "ada5f8fb896d6b5210c80f591532b16aa09038eaddd346fd2d14f56d0fa4fdbf",
+    "dist/assets/sublobular-neck-v22.json": "c43d04e57bf3c4fe1cdeaad9fee65a7666e69805c60074a45fb9f8c1eb5f3a61",
+    "scripts/data/posterior-nostril/baseline-v22/fitted-displacement.bin": "1e6c9a220134c76d501bea5467c126fd595eb38999b6f07ba5349cf55200cf4f",
+    "scripts/data/posterior-nostril/baseline-v22/fitted-vertices.bin": "349918f05927b3a494f0efbc687a1a6be37f894792e945d907bd9e62e8265c1c",
+    "scripts/data/posterior-nostril/baseline-v22/fitted.json": "a4625405eb9bad08c310eca866f49cd0821c0c215ff033cd95a32e3f1430f4ab",
+    "scripts/data/v22/baseline-v21/fitted-displacement.bin": "ada871f4eb9852ac0d7d7b5413a5ee480d61015e66ff5ff0b7273716d305a023",
+    "scripts/data/v22/baseline-v21/fitted-vertices.bin": "bd12f1d3750e2ace37089968a9ac8bc4dcb4227f94814bfbb6aae310b40920e1",
+    "scripts/data/v22/baseline-v21/fitted.json": "592b32a25d78e2e9aa087ae3b3c6a236f0d785962b4e0b77a8750211b20decd6"
+  },
+  "hashPolicy": "Exact binary bytes; normalize CRLF to LF for text. The browser audit records raw export-time hashes.",
+  "geometryAudit": "sublobular-neck-v22.json",
+  "browserAudit": "browser-export-audit-v22.json",
+  "browserChecksPassed": 64,
+  "runtimeAtBrowserAudit": {
+    "dist/app.js": "6f2796993ef8e21800e21d98f66229cb76e1bc80a312e44c85601ab59efe77fa",
+    "dist/vendor/RegionalSculpt.js": "39f3ad3b957b117fe0a5eec45076ec2b91cd655134109683919671f19fb18cce",
+    "dist/vendor/EyeGaze.js": "bbde4878b18cbe350fb9bccabf0d99b3f73e9cc8d117e151b8e538e3e0ef1874",
+    "dist/vendor/GLTFExporter.js": "12fdca2ec588950e5f12938b1aeadfe42d45bce30f7718570197e26d47e3a157",
+    "dist/vendor/EyelashGeometry.js": "5db04adcff6ab1dd24ea7dedb4876bd01fc4684a9986213234595385a5246b67"
+  },
+  "downloadedGlbSha256": "5f157fa34e0fb37d3f5b9b03fe662a74a20475d695e36ee788f2ec7eba5ee1fc",
+  "scope": "Fixed frontal photo, bilateral visible mesh outline and lateral neck section measurements. The lower right earlobe has residual error. Neutral local path checked at L0/S1/S2."
+}

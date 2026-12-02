@@ -641,7 +641,7 @@
     0.0,
     0.0
   ],
-  "iteration": 29,
+  "iteration": 33,
   "verticesFile": "fitted-vertices.bin",
   "vertexCount": 17821,
   "hair": false,
@@ -811,12 +811,12 @@
     }
   ],
   "displacementFile": "fitted-displacement.bin",
-  "textureFile": "skin-reference-v18.png",
+  "textureFile": "skin-neck-chest.png",
   "eyeTextureFile": "eye-reference-v16.png",
   "eyeAppearanceFile": "eye-appearance-v16.json",
   "blinkCorrectiveFile": "blink-clearance-corrective-v18.bin",
   "blinkCorrectiveMetadataFile": "blink-clearance-corrective-v18.json",
-  "modelRevision": "2026-12-02-canthus-nose-eye-v18",
+  "modelRevision": "2026-12-03-frontal-neck-v29",
   "historicalComparisons": [
     {
       "revision": "v2",
@@ -35943,93 +35943,59 @@
     "sourceSha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
     "effectiveReferenceSha256": "c0ab9ad6d6fb34937f177daef918f5e4e492b250898e594cd427461e960b4a86"
   },
-  "faceSymmetryFile": "face-animation-symmetry-v18.json",
+  "faceSymmetryFile": "face-animation-symmetry-v29.json",
   "appearanceHistoryPointers": {
     "appearanceComparisonFile": "face-appearance-audit-v13.json",
     "textureValidationFile": "face-appearance-audit-v13.json",
     "eyeAppearanceComparisonFile": "eye-refinement-report-v12.json"
   },
-  "textureMetadataFile": "scalp-appearance-v16.json",
-  "textureValidationFile": "scalp-texture-audit-v16.json",
-  "appearanceComparisonFile": "scalp-appearance-v16.json",
-  "browserValidationFile": "browser-export-audit-v18.json",
-  "comparisonFile": "face-detail-appearance-review-v18.json",
+  "textureMetadataFile": "neck-chest.json",
+  "textureValidationFile": "neck-chest.json",
+  "appearanceComparisonFile": "neck-chest.json",
+  "browserValidationFile": "browser-export-audit-front-neck.json",
+  "comparisonFile": "front-neck.json",
   "profileFitMetricsFile": "eye-position-report-v18.json",
   "eyeAppearanceComparisonFile": "sclera-appearance-v16.json",
-  "fitMethod": "Symmetric local native/bind correction of the medial canthus, subnasal transition and nostril aperture with the outer nose held fixed; paired complete eye layers registered to original left-profile evidence with front and left-front guards. Original cameras and reference photos are fixed.",
-  "accuracy": "Current local anatomy, actual UV appearance, neutral/blink/gaze contact and actual browser export are independently reviewed. Original-photo fitting samples are distinguished from validation; no whole-photo pixel identity is claimed.",
+  "fitMethod": "Mirror-paired lateral neck width fit to the exterior of the original frontal photograph.",
+  "accuracy": "S2 outer neck boundary, odd rows held out of the frontal fit.",
   "geometryMeasurementProvenance": {
-    "baselineModelRevision": "2026-12-02-ear-attachment-v17",
-    "referenceCamerasUnchanged": true,
-    "currentReport": "face-detail-geometry-audit-v18.json",
-    "eyePlacementReport": "eye-position-report-v18.json",
-    "canthusReport": "inner-canthus-report-v18.json",
-    "subnasalReport": "subnasal-shadow-report-v18.json",
-    "runtimeReport": "face-detail-runtime-audit-v18.json",
-    "preservedEarContourReport": "front-ear-visible-contour-audit-v17.json"
+    "baselineModelRevision": "2026-12-03-rounded-nostril-v28",
+    "currentReport": "front-neck.json",
+    "referenceCamerasUnchanged": true
   },
   "skinAppearanceProvenance": {
-    "asset": "skin-reference-v18.png",
-    "assetSha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
-    "baselineTextureAsset": "skin-reference-v16.png",
-    "baselineTextureSha256": "9cb25520ccff2e920fda0e67ca6d804285108aea69fdf9f7e7875898b0c8d726",
-    "currentGeometrySha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
-    "changedTexels": 17249,
-    "pixelValuesOutsideChangedMaskUnchanged": true,
-    "currentMappingReview": "face-detail-appearance-review-v18.json",
-    "scope": "Preserve the existing v16 skin atlas outside any explicitly reviewed local patches. Geometry is independently corrected; unchanged texture is not represented as a fresh full bake."
+    "asset": "skin-neck-chest.png",
+    "assetSha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "baselineTextureAsset": "skin-postauricular.png",
+    "baselineTextureSha256": "ada5f8fb896d6b5210c80f591532b16aa09038eaddd346fd2d14f56d0fa4fdbf",
+    "mappingGeometrySha256": "ef6948e86f09e2f586becce5e9da96823d413159fb078a7e8053046c06cc068a",
+    "changedTexels": 2327208,
+    "changedMaskSha256": "2a83a111f7ca2f3c4a320060b5480a83b111d39b7d2c53d38d7118e091bd9ee5"
   },
   "preservedRefinements": {
-    "baselineModelRevision": "2026-12-02-ear-attachment-v17",
-    "unchangedSourceHashes": {
-      "dist/assets/gnm_head_web.bin.gz": "b20e0d22a773a14c44f48437d0e8ce6c2852d2b1ca58e9d73b148629e5a8c6ee",
-      "dist/assets/gnm_head_uvs.bin": "5c396e14fb429e794b2d520377b392426e70c24af8c3fd4adb2475f02b83cb9a",
-      "dist/assets/reference.png": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
-      "dist/assets/reference-symmetric-v10.png": "c0ab9ad6d6fb34937f177daef918f5e4e492b250898e594cd427461e960b4a86",
-      "dist/vendor/EyeGaze.js": "1193098b9b52c2d69c18badbd9e4a161ede268ae0ed37674fe32148ff750c7b0",
-      "dist/vendor/EyeAppearance.js": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2",
-      "dist/vendor/EyelashGeometry.js": "347ede81b2a3f6312cbbefc30cd7cd3bddb70edca9f2f7790b6d7d33a88bb482",
-      "dist/vendor/GNMModel.js": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f",
-      "dist/vendor/SubdivisionSurface.js": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652",
-      "dist/vendor/SymmetricDeformation.js": "a2ed988db98deabfe935304abbfc8bba83866bfee26cbdcc4e64f7ef36d987d8"
-    },
-    "unchangedEyeTextureHashes": {
-      "eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
-      "eye-studio-v16.png": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
-      "eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797"
-    },
-    "earGeometryPreserved": true,
+    "baselineModelRevision": "2026-12-03-rounded-nostril-v28",
+    "baselineReport": "rounded-nostril.json",
     "mouthRingsPreserved": true,
-    "gazeDynamicsProvenance": {
-      "report": "eye-gaze-validation-v16.json",
-      "moduleSha256": "1193098b9b52c2d69c18badbd9e4a161ede268ae0ed37674fe32148ff750c7b0",
-      "scope": "The delayed saccade dynamics module is unchanged. Current eye placement and eyelid/lash clearance are revalidated on v18 geometry."
-    }
+    "outerNoseAndNeckPreserved": true
   },
   "headRefinement": {
-    "version": 18,
-    "status": "validated",
-    "modelRevision": "2026-12-02-canthus-nose-eye-v18",
-    "geometrySha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
-    "bindSha256": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292",
-    "textureSha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+    "version": 29,
+    "status": "geometry-verified",
+    "modelRevision": "2026-12-03-frontal-neck-v29",
+    "geometrySha256": "9193478918d510e7b965d75a3ee1688187adcb7f43543a13eb09a02c9711b892",
+    "bindSha256": "e98c500baf468480b022d0d8e8aaaa87c5d056e37baf592e676cc6fcb5eafdc4",
+    "textureSha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
     "eyeTextureHashes": {
       "eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
       "eye-studio-v16.png": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
       "eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797"
     },
     "blinkCorrectiveSha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
-    "faceSymmetrySha256": "c6d82965a344694b508a48f7e6e895fec306d360cd75ef1e3c72c3ee40399255",
+    "faceSymmetrySha256": "617f21562a0ac40f8ca455bf7c2020d46e7c8f34e96f018db09b1c6104c5b9e2",
     "geometryRefinementInNativeAndBind": true,
     "wholeImagePixelIdentity": false,
     "independentRightViewsUsed": false,
-    "geometryReport": "face-detail-geometry-audit-v18.json",
-    "runtimeReport": "face-detail-runtime-audit-v18.json",
-    "appearanceReviewReport": "face-detail-appearance-review-v18.json",
-    "browserReport": "browser-export-audit-v18.json",
-    "integrationReport": "face-detail-integration-v18.json",
-    "eyePlacementReport": "eye-position-report-v18.json",
-    "canthusReport": "inner-canthus-report-v18.json",
-    "subnasalReport": "subnasal-shadow-report-v18.json"
+    "geometryReport": "front-neck.json",
+    "browserReport": "browser-export-audit-front-neck.json"
   }
 }

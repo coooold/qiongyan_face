@@ -1,0 +1,83 @@
+{
+  "baselineRevision": "2026-12-03-sublobular-neck-v22",
+  "baselineNativeSha256": "349918f05927b3a494f0efbc687a1a6be37f894792e945d907bd9e62e8265c1c",
+  "baselineBindSha256": "1e6c9a220134c76d501bea5467c126fd595eb38999b6f07ba5349cf55200cf4f",
+  "nativeSha256": "f599ec15fbc741910473f44b2200bc5d7f5145846b24ef541aaf7cd4ace4a0b3",
+  "bindSha256": "e7e6c114de0b82a5dbc4e08f8cf2b1a8763d22f8d1e832be236c87703f7253eb",
+  "apertureSupportSha256": "803c2edc3fdc16a8c35c2e675d460a4553fa60ca16b06286ec87a9d0f176d7a0",
+  "changedControls": 268,
+  "maxDisplacementMm": 2.5849780961705027,
+  "maxMirroredDeltaErrorMm": 4.6566128730773926e-07,
+  "maxBindDeltaErrorMm": 1.1641532182693481e-07,
+  "levels": {
+    "0": {
+      "affectedFaces": 632,
+      "newContactPairs": 0,
+      "minimumNormalDot": 0.6070840478624062,
+      "minimumContinuousAreaRatio": 0.4747744734187967
+    },
+    "1": {
+      "affectedFaces": 3048,
+      "newContactPairs": 0,
+      "minimumNormalDot": 0.8149492201598625,
+      "minimumContinuousAreaRatio": 0.5103282518970089
+    },
+    "2": {
+      "affectedFaces": 12952,
+      "newContactPairs": 0,
+      "minimumNormalDot": 0.8084299223039971,
+      "minimumContinuousAreaRatio": 0.5309789210860555
+    }
+  },
+  "views": {
+    "front": {
+      "outerSilhouetteChangedPixels": 0,
+      "visibleVestibuleMm2": [
+        10.23432933420244,
+        10.347344486970098
+      ]
+    },
+    "left_three_quarter": {
+      "outerSilhouetteChangedPixels": 0,
+      "visibleVestibuleMm2": [
+        18.669485135040915,
+        14.701809337110983
+      ]
+    },
+    "left_profile": {
+      "outerSilhouetteChangedPixels": 0,
+      "visibleVestibuleMm2": [
+        24.79782752204692,
+        17.30324484358714
+      ],
+      "posteriorEndpointAdvanceMm": 1.8308470826456045,
+      "rearHalfVisibleMm2": [
+        12.213787402090054,
+        5.389908417470974
+      ]
+    },
+    "right_profile_mirrored_left": {
+      "outerSilhouetteChangedPixels": 0,
+      "visibleVestibuleMm2": [
+        24.79479266370375,
+        17.298692556072382
+      ],
+      "posteriorEndpointAdvanceMm": 1.8308470826456045,
+      "rearHalfVisibleMm2": [
+        12.154607664398227,
+        5.32010667557805
+      ]
+    },
+    "right_three_quarter_mirrored_left": {
+      "outerSilhouetteChangedPixels": 0,
+      "visibleVestibuleMm2": [
+        18.6757359043169,
+        14.700246644791989
+      ]
+    }
+  },
+  "measurement": "Full-mesh S2 first hits on the fixed cameras. Cup membership uses interpolated native vestibular labels. Rear-half area uses the baseline midpoint for both meshes.",
+  "parentFitSha256": "a4625405eb9bad08c310eca866f49cd0821c0c215ff033cd95a32e3f1430f4ab",
+  "retainedTextureFile": "skin-postauricular.png",
+  "retainedTextureSha256": "ada5f8fb896d6b5210c80f591532b16aa09038eaddd346fd2d14f56d0fa4fdbf"
+}

@@ -1,8 +1,35 @@
 # 开发与复现工具
 
-当前发布模型为 **v18**。网页启动、开发环境、缓存生成和几何约束见 [AGENTS.md](../AGENTS.md)。`dist/` 是实际网页源码与资产目录，启动网页不需要运行拟合脚本。
+当前发布模型为 **v29**。网页启动、开发环境、缓存生成和几何约束见 [AGENTS.md](../AGENTS.md)。`dist/` 是实际网页源码与资产目录，启动网页不需要运行拟合脚本。
 
 本次源码整理保留当前模型、v18 的必要冻结输入、当前局部求解器，以及通用关键点/GNM 参数反求工具。旧试验候选、重复截图和无依赖的历史流水线已裁剪；文件名里的旧版本号有时表示仍被导入的共享算法，并不代表整套旧流水线仍可重跑。
+
+## v29 正面颈侧轮廓
+
+准备细分与相交检查缓存后运行 `python scripts/refine_frontal_neck.py`。输入为冻结的 v28，输出位于 `.work/front-neck/`。正面图第 346 至 424 行的偶数行用于拟合，奇数行用于同图复核。[验收记录](data/front-neck/release-v29.json)
+
+## v28 鼻孔孔缘
+
+运行 `python scripts/refine_rounded_nostril.py` 从归档的 v27 复现候选。该入口回滚 v23 鼻部位移，按侧图红圈合拢孔角，再应用已选定的双侧原生孔缘控制点修形。底视圆度按固定视角、同一张皮肤贴图的可见暗边计算。[底视对照](data/rounded-nostril/bottom-comparison.png) · [侧光白模](data/rounded-nostril/bottom-clay.png) · [验收记录](data/rounded-nostril/release-v28.json)
+
+## v27 前颈至胸口侧影
+
+在细分、栅格及相交检查缓存就绪后依次运行 `python scripts/refine_neck_profile.py` 和 `python scripts/audit_neck_profile.py`，结果位于 `.work/neck-profile/`。左侧原图用于拟合，照片下边界以外沿末段切线平缓延伸。[验收记录](data/neck-profile/release-v27.json)
+
+## v26 颈根与上胸
+
+准备细分、栅格化及相交检查缓存后，运行 `python scripts/refine_neck_chest.py` 和 `python scripts/audit_neck_chest.py`。两者默认使用 `.work/neck-chest/candidate/`，以 `data/v25/baseline-v24/` 中的 v24 快照为输入。几何报告中的两组 RMS 依次为原模型与候选在同图留出行上的误差，单位为像素。[发布记录](data/neck-chest/release-v26.json) · [实际改色像素](data/neck-chest/changed-texels.png)
+
+## v24 耳下轮廓与侧颈
+
+准备以下细分缓存后运行。求解器在冻结的 v21 上拟合双侧可见轮廓，并将耳颈结果整合到 v23。验收对照原照片，独立栅格化完整网格，并在三个细分级别检查相交与退化。
+
+```bash
+python scripts/refine_ear_neck_v24.py
+python scripts/audit_ear_neck_v22.py --v24 --candidate .work/ear-neck-v24/candidate --out .work/ear-neck-v24/audit
+```
+
+[发布清单](data/v24/release-v24.json) · [网页同角度对照](data/v24/ear-neck-review.jpg)
 
 ## 三类入口
 
@@ -20,7 +47,44 @@
 
 细分算法、welded/render 索引区别和导出格式见 [SUBDIVISION.md](SUBDIVISION.md)。缓存中的 `vertices` 只是生成时的快照；新曲面始终重新计算 `stencil @ controls`。
 
-## 当前 v18 的运行时与几何检查
+## v23 鼻孔后缘
+
+运行 `python scripts/refine_posterior_nostril.py` 可从冻结的 v22 基线重建候选，核对缩短距离、镜像、外轮廓与三级曲面接触。结果写入 `.work/posterior-nostril/reproduced/`。[当前验收记录](data/posterior-nostril/release-v23.json)
+
+## v21 侧面鼻孔
+
+准备好细分缓存、光栅化和相交检查程序后，以下两个命令从冻结的 v20 基线生成并审计候选。默认输出位于 `.work/profile-nostril-v21/`。
+
+```bash
+python scripts/refine_profile_nostril_v21.py
+python scripts/audit_profile_nostril_v21.py
+```
+
+[外轮廓与镜像核验](data/v21/profile-nostril-audit.json) · [网页肤色与侧光白模对照](data/v21/profile-nostril-comparison.jpg)
+
+## v20 耳下至下巴
+
+完成细分缓存、光栅化和相交检查程序的准备后，以下命令从冻结的 v19 几何生成候选并审计。输出位于 `.work/jaw-ear-v20/`。
+
+```bash
+python scripts/refine_ear_jaw_v20.py
+python scripts/audit_ear_jaw_v20.py
+```
+
+左前中段使用可见网格边界，耳下后段使用可见曲面的法线转折。固定正面相机复用 v19 的 147 条测量射线。[v20 验收记录](data/v20/release-v20.json)
+
+## v19 正面下颌曲线
+
+准备细分缓存和三角形相交检查程序后，运行以下命令。第一个入口从归档 v18 中立几何与 bind 生成候选；第二个入口核对 L0/S1/S2 接触、连续形变路径、保护域和镜像。默认输出在 `.work/jaw-v19/`。
+
+```bash
+python scripts/refine_front_jaw_v19.py
+python scripts/audit_front_jaw_v19.py
+```
+
+原始正面照片只计一次。两侧用同一组形变系数，奇数角度射线留作同图复核。原相机上的测量和实际网页 GLB 审计见 [v19 发布记录](data/v19/release-v19.json)。
+
+## v18 基线的运行时与几何检查
 
 导出生产代码实际计算的九组状态，不生成替代浏览器 GLB：
 
@@ -34,7 +98,7 @@ node scripts/export_face_detail_runtime_v18.mjs \
 
 ```bash
 python scripts/audit_face_details_v18.py \
-  --geometry dist/assets \
+  --geometry scripts/data/v18/integration/final \
   --atlas dist/assets/skin-reference-v18.png \
   --geometry-audit --allow-eye-position \
   --out .work/development-v18/geometry-audit

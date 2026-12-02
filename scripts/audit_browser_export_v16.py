@@ -39,12 +39,15 @@ const faceSymmetrySpec=JSON.parse(fs.readFileSync(path.join(assets,fit.faceSymme
 const center=(cid,pupil)=>{let n=0;const sum=[0,0,0];for(let i=0;i<model.numVertices;i++)if(model.componentId[i]===cid&&(!pupil||model.materialId[i]===6)){n++;for(let k=0;k<3;k++)sum[k]+=restPositions[i*3+k];}return sum.map(v=>v/n);};
 const source=fs.readFileSync(path.join(root,'dist/app.js'),'utf8');
 const take=name=>{const start=source.indexOf('function '+name+'(');if(start<0)throw Error('Missing app function '+name);return source.slice(start,source.indexOf('\n}',start)+2);};
-const state={shape:settings.shape,expression:{smile:0,mouthOpen:0,blink:0}};
-const context=vm.createContext({THREE,model,fit,expressions,state,restPositions,blinkCorrective,faceSymmetry,eyeCenters:[center(1,false),center(2,false)],irisCenters:[center(1,true),center(2,true)],gaussian:(v,c,s)=>Math.exp(-(((v-c)/s)**2))});
+const {RegionalSculpt}=await module('RegionalSculpt.js');
+const regionalSculpt=new RegionalSculpt(model,restPositions,faceSymmetrySpec);
+const state={regionalShape:settings.regionalShape,shape:settings.shape,expression:{smile:0,mouthOpen:0,blink:0}};
+const context=vm.createContext({regionalSculpt,THREE,model,fit,expressions,state,restPositions,blinkCorrective,faceSymmetry,eyeCenters:[center(1,false),center(2,false)],irisCenters:[center(1,true),center(2,true)],gaussian:(v,c,s)=>Math.exp(-(((v-c)/s)**2))});
 vm.runInContext(take('composeExpression')+'\n'+take('sculpt'),context);
 const level=request.level,surface=new SubdivisionSurface(model),topology=surface.getTopology(level),gaze=new EyeGazeRig(model,restPositions),lashes=new EyelashGeometry(model,restPositions,faceSymmetrySpec);
 lashes.configure(settings.lashes);
 const write=(name,array)=>fs.writeFileSync(path.join(folder,name),Buffer.from(array.buffer,array.byteOffset,array.byteLength));
+write('unadjusted-native.bin',restPositions.subarray(0,model.numVertices*3));
 write('head-indices.bin',topology.index);write('head-uv.bin',topology.uv);
 write('head-components.bin',Uint8Array.from(topology.renderToVertex,i=>topology.componentId[i]));
 const endpoints=[];
@@ -81,6 +84,7 @@ def main():
     ap.add_argument('--glb', type=Path, required=True)
     ap.add_argument('--settings', type=Path, required=True)
     ap.add_argument('--out', type=Path, default=ROOT/'scripts/data/v16/browser/browser-export-audit-v16.json')
+    ap.add_argument('--regional-edits', action='store_true', help='Audit an edited face and also compare its unadjusted fitted native baseline.')
     args = ap.parse_args(); args.out.parent.mkdir(parents=True, exist_ok=True)
     assets = ROOT/'dist/assets'; fit_path = assets/'fitted.json'; fit_bytes = fit_path.read_bytes(); fit = json.loads(fit_bytes)
     settings = json.loads(args.settings.read_text()); glb = GLB(args.glb); doc = glb.doc
@@ -99,7 +103,7 @@ def main():
               'glb_file_name': args.glb.name, 'glb_sha256': sha(args.glb), 'glb_bytes': len(glb.raw), 'settings_sha256': sha(args.settings),
               'fit_at_audit_start_sha256': hashlib.sha256(fit_bytes).hexdigest(),
               'native_sha256': sha(assets/fit['verticesFile']), 'bind_sha256': sha(assets/fit['displacementFile']),
-              'module_sha256': {name: sha(ROOT/name) for name in ['dist/app.js', 'dist/vendor/EyeGaze.js', 'dist/vendor/GLTFExporter.js', 'dist/vendor/EyelashGeometry.js']},
+              'module_sha256': {name: sha(ROOT/name) for name in ['dist/app.js', 'dist/vendor/RegionalSculpt.js', 'dist/vendor/EyeGaze.js', 'dist/vendor/GLTFExporter.js', 'dist/vendor/EyelashGeometry.js']},
               'checks': checks, 'errors': errors, 'gaze': {'requested': extras['gaze']['settings'], 'glb_frozen_applied_pose': pose,
               'later_settings_applied_pose': settings['eyeGaze']['appliedPose'],
               'comparison_policy': 'Reconstruct geometry from the GLB frozen appliedPose. A later settings download may contain a different, further-settled appliedPose.'},
@@ -111,6 +115,10 @@ def main():
     check('s2_with_neutral_shared_morph_weights', level == settings['quality'] == 2 and mesh.get('weights') == [0, 0, 0])
     check('three_named_morph_targets', mesh.get('extras', {}).get('targetNames') == NAMES[1:] and all(len(p.get('targets', [])) == 3 for p in mesh['primitives']))
     check('one_shared_position_normal_morph_set', all(p['attributes'] == primitive['attributes'] and p['targets'] == primitive['targets'] for p in mesh['primitives']))
+    if args.regional_edits:
+        check('regional_edit_payload', bool(settings.get('regionalShape')) and extras.get('regionalShape') == settings['regionalShape'])
+    else:
+        check('regional_controls_neutral', not settings.get('regionalShape') and not extras.get('regionalShape'))
     check('neutral_manual_shape_and_expression', all(v == 0 for v in settings['shape'].values()) and all(v == 0 for v in settings['expression'].values()))
     check('manual_requested_gaze_consistent', extras['gaze']['settings'] == settings['gaze'] == settings['eyeGaze']['settings'] == {'yaw': 12, 'pitch': 4, 'followCamera': False})
     check('reference_eyes_and_lashes_consistent', extras['eyes'] == settings['eyes'] == settings['eyeAppearance'] == {'pupilType': 'reference', 'pupilScale': 1, 'irisColor': 'reference'} and extras['eyelashes']['settings'] == settings['lashes'] and settings['lashes']['enabled'] is True)
@@ -137,6 +145,9 @@ def main():
         check('lash_binding_records_current_native_geometry', extras['eyelashes']['binding']['sourceVerticesSha256'] == report['native_sha256'])
         native_expected = np.fromfile(folder/'neutral-native-ungazed.bin', '<f4').reshape(-1, 3)
         native_current = np.fromfile(assets/fit['verticesFile'], '<f4').reshape(-1, 3)
+        if args.regional_edits:
+            check('requested_edit_displaces_native_surface', np.max(np.abs(native_expected-native_current)) > 1e-6)
+            native_expected = np.fromfile(folder/'unadjusted-native.bin', '<f4').reshape(-1, 3)
         report['native_reconstruction'] = difference(native_expected, native_current)
         check('ungazed_app_neutral_matches_final_native', report['native_reconstruction']['maximum'] < 2e-7)
         base = glb.accessor(primitive['attributes']['POSITION']).astype(np.float64); normal_base = glb.accessor(primitive['attributes']['NORMAL']).astype(np.float64)

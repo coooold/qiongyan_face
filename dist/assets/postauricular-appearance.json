@@ -1,0 +1,12 @@
+{
+  "asset": "skin-postauricular.png",
+  "assetSha256": "ada5f8fb896d6b5210c80f591532b16aa09038eaddd346fd2d14f56d0fa4fdbf",
+  "baselineTextureAsset": "skin-profile-nostril-v21.png",
+  "baselineTextureSha256": "d5ea4b7c165868bf031f598d873b9a5a238952bb2fdb6ee4c955da88fffecc78",
+  "mappingGeometrySha256": "bd12f1d3750e2ace37089968a9ac8bc4dcb4227f94814bfbb6aae310b40920e1",
+  "changedTexels": 922899,
+  "changedOnProtectedEarOrOutsideSkin": 0,
+  "changedMaskSha256": "18bdabdc7e8688cd3947d0a16b49858ea7ee85dcca0c2d4cfe276c3d2bbf67e8",
+  "scope": "Bilateral postauricular scalp colour and grain",
+  "changedMask": "scripts/data/v21/postauricular/changed-texels.png"
+}

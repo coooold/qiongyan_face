@@ -1,0 +1,48 @@
+{
+  "revision": "2026-12-03-neck-chest-v26",
+  "baseline": "2026-12-03-ear-neck-transition-v24",
+  "held_out_rows_s2_rms_px": [
+    {
+      "front": 3.4922052294918577,
+      "left_three_quarter": 6.999465354737172,
+      "left_profile": 6.5206141271068985,
+      "back": 3.08172951169903
+    },
+    {
+      "front": 3.0428512667697016,
+      "left_three_quarter": 4.123543295988341,
+      "left_profile": 2.8263314475020525,
+      "back": 1.667305370013374
+    }
+  ],
+  "max_displacement_mm": 5.836532802735089,
+  "changed_controls": 2237,
+  "changed_texels": 2327208,
+  "sha256": {
+    "fitted-vertices.bin": "ef6948e86f09e2f586becce5e9da96823d413159fb078a7e8053046c06cc068a",
+    "fitted-displacement.bin": "a8da17816ee7b1e240f398971f1a3d8d0f0ecf59bdc2db5c8283a28c5ab51e67",
+    "skin-neck-chest.png": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "changed-texels.png": "2a83a111f7ca2f3c4a320060b5480a83b111d39b7d2c53d38d7118e091bd9ee5"
+  },
+  "levels": {
+    "0": {
+      "affected_faces": 4506,
+      "existing_contacts": 0,
+      "added_contacts": 0,
+      "min_path_area_ratio": 0.8561453837811333
+    },
+    "1": {
+      "affected_faces": 18562,
+      "existing_contacts": 0,
+      "added_contacts": 0,
+      "min_path_area_ratio": 0.8585503952277973
+    },
+    "2": {
+      "affected_faces": 75242,
+      "existing_contacts": 0,
+      "added_contacts": 0,
+      "min_path_area_ratio": 0.859636298904421
+    }
+  },
+  "max_mirror_error_mm": 2.270098775625229e-06
+}

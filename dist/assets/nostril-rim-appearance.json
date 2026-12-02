@@ -1,0 +1,17 @@
+{
+  "method": "Interpolate local skin and recess samples across the signed geodesic rim band in skin-material S2 UVs.",
+  "geometrySha256": "8742138cbe6f254d4ffded79a7d1a49c7adc8aba2afbf6ab6b60334b67404ebb",
+  "baselineAtlasSha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "atlasSha256": "43129140aa93d6ae96f3a6cabf21cb56ccb01778d52ebfb0282c9ab1d0af049c",
+  "changedTexels": 31522,
+  "signedRimDistanceMm": [
+    -2.3,
+    4.8
+  ],
+  "changedOutsideBand": 0,
+  "changedOnUnrelatedSkinFaces": 0,
+  "changedMaskSha256": "9e1019bdfbf6a7e84aa11de5a29e5c3865b90023755fa6eb5d871c79df5dde4c",
+  "nostrilLabelsSha256": "631d7d8f68bc539a3befca06032a3ccfcdae864fce976dc7544c75722f51550c",
+  "mirrorCorrectionMaxChannelErrorP95": 0.6843089699745176,
+  "mirrorCorrectionMaxChannelErrorMax": 1.1662673950195312
+}

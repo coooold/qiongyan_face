@@ -14,6 +14,10 @@ export const DEFAULT_GAZE = Object.freeze({yaw:0,pitch:0,followCamera:false});
 const rad=Math.PI/180;
 const finite=v=>typeof v==='number'&&Number.isFinite(v)?v:0;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function smoothstep(low,high,value){
+  const t=clamp((value-low)/(high-low),0,1);
+  return t*t*(3-2*t);
+}
 
 export function clampGaze(yaw=0,pitch=0){
   yaw=clamp(finite(yaw),-GAZE_LIMITS.yaw,GAZE_LIMITS.yaw);
@@ -52,8 +56,9 @@ export class GazeMotion {
   observe(time,goal){
     const reference=this.saccade?this.saccade.to:this.position;
     const error=eyeMagnitude(goal.map((v,i)=>v-reference[i]));
-    if(error<=GAZE_DYNAMICS.settleDegrees)this.pending=null;
-    else if(error>GAZE_DYNAMICS.triggerDegrees&&!this.pending)this.pending={since:time,to:goal};
+    const centering=goal.every(value=>value===0);
+    if(error<=(centering?0:GAZE_DYNAMICS.settleDegrees))this.pending=null;
+    else if(error>(centering?0:GAZE_DYNAMICS.triggerDegrees)&&!this.pending)this.pending={since:time,to:goal};
     // Keep the first acquisition deadline while the camera moves. Updating a
     // pending endpoint must not postpone the eye turn indefinitely.
     if(this.pending)this.pending.to=goal;
@@ -122,6 +127,35 @@ export class GazeMotion {
     const [yaw,pitch,vergence]=this.position;
     return {yaw,pitch,vergence,eyes:[clampGaze(yaw-vergence,pitch),clampGaze(yaw+vergence,pitch)]};
   }
+}
+
+// An orthographic view has parallel sightlines through both eyes. Its camera
+// distance and framing offset carry no information about the fixation target.
+export function orthographicGaze({x,y,z}){
+  // Test the actual viewing ray before applying any eye-contact calibration.
+  const yaw=Math.atan2(x,z)/rad;
+  const elevation=Math.atan2(y,Math.hypot(x,z))/rad;
+  const vertical=elevation>=0?GAZE_LIMITS.up:GAZE_LIMITS.down;
+  const reach=Math.hypot(yaw/GAZE_LIMITS.yaw,elevation/vertical);
+  if(z<=0 || reach>1+1e-12)return {yaw:0,pitch:0,vergence:0,inRange:false};
+
+  // Base calibration for the fitted open eyes, before the frontal adjustment.
+  // At steeper elevations the lids obscure opposite edges of the pupil.
+  const aperturePitch=-11.5-12*y*y*y;
+  const front=Math.max(z,0);
+  const restingPitch=aperturePitch+3*(1-y*y)*(1-Math.abs(x))*Math.tanh(elevation/15)
+    +3*front**3*Math.tanh((elevation-8.5)/12)-4*x*x*front;
+
+  // Give the frontal photo camera (+8.5° elevation) the full 4° lift.
+  // Fade it out before the first three-quarter preset on either side.
+  const fromFront=Math.acos(clamp(z,-1,1))/rad;
+  const frontalLift=4*(1-smoothstep(10,25,fromFront));
+  const calibrated=Math.max(restingPitch,elevation-18.6)+frontalLift;
+  // Fade the pitch offset towards the edge so the entire reachable ellipse,
+  // including pure horizontal ±28°, remains available for tracking.
+  const pitch=elevation+(calibrated-elevation)*(1-smoothstep(.5,1,Math.abs(elevation)/vertical));
+  const pitchFraction=Math.sqrt(Math.max(0,1-(yaw/GAZE_LIMITS.yaw)**2));
+  return {yaw,pitch:clamp(pitch,-GAZE_LIMITS.down*pitchFraction,GAZE_LIMITS.up*pitchFraction),vergence:0,inRange:true};
 }
 
 export function cameraGaze(cameraPosition,pivots){

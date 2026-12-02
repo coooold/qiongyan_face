@@ -238,6 +238,7 @@ export class CanvasMeshRenderer {
               if (texture.flipY) v = 1 - v;
               const tx = Math.min(texture.width - 1, (u * (texture.width - 1) + .5) | 0), ty = Math.min(texture.height - 1, (v * (texture.height - 1) + .5) | 0);
               const tp = (ty * texture.width + tx) * 4, data = texture.data;
+              if(mat.alphaTest>0 && data[tp+3]<255*mat.alphaTest)continue;
               if (texture.srgb) { r *= srgbToLinear[data[tp]]; g *= srgbToLinear[data[tp + 1]]; bcol *= srgbToLinear[data[tp + 2]]; }
               else { r *= data[tp] / 255; g *= data[tp + 1] / 255; bcol *= data[tp + 2] / 255; }
             }

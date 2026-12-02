@@ -1,0 +1,46 @@
+{
+  "revision": "2026-12-03-frontal-neck-v29",
+  "baseline": "2026-12-03-rounded-nostril-v28",
+  "heldout_front_rms_px": [
+    {
+      "left": 2.7203462108012024,
+      "right": 5.225453318786523,
+      "both": 4.165671968208583
+    },
+    {
+      "left": 1.517070007166457,
+      "right": 1.51568242162031,
+      "both": 1.5163763731100601
+    }
+  ],
+  "rows": [
+    346,
+    424
+  ],
+  "fit_rows": "even",
+  "review_rows": "odd",
+  "threshold_min_rgb": 232,
+  "left_profile_max_change_px": 0.0,
+  "levels": {
+    "0": {
+      "affected_faces": 1932,
+      "added_contacts": 0,
+      "min_path_area_ratio": 0.7531734799004941
+    },
+    "1": {
+      "affected_faces": 8788,
+      "added_contacts": 0,
+      "min_path_area_ratio": 0.7798420482327382
+    },
+    "2": {
+      "affected_faces": 37140,
+      "added_contacts": 0,
+      "min_path_area_ratio": 0.7815910664242662
+    }
+  },
+  "mirror_error_mm": 1.469743438065052e-06,
+  "changed_controls": 862,
+  "max_move_mm": 3.6969296634197235,
+  "native_sha256": "9193478918d510e7b965d75a3ee1688187adcb7f43543a13eb09a02c9711b892",
+  "bind_sha256": "e98c500baf468480b022d0d8e8aaaa87c5d056e37baf592e676cc6fcb5eafdc4"
+}

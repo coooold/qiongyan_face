@@ -1,0 +1,33 @@
+{
+  "rotation": [
+    [
+      0.14575971266114962,
+      0.14134275705498,
+      0.9791712471233193
+    ],
+    [
+      -0.0005536109764360389,
+      0.9897531643822952,
+      -0.1427878395036498
+    ],
+    [
+      -0.9893198672218334,
+      0.0202706345073403,
+      0.1443443857475723
+    ]
+  ],
+  "scale": 5673.944380978374,
+  "translation": [
+    244.73832997147787,
+    328.08736088076205
+  ],
+  "center": [
+    -0.007,
+    0.256,
+    0.13
+  ],
+  "width": 388,
+  "height": 433,
+  "sourceImageSha256": "d0aa6f557152d95325c9bd83472a0971d3d885bac8f0500b5122b877ae6847c6",
+  "registration": "Orthographic inspection pose fitted to the supplied screenshot using the head silhouette and unmarked skin intensities. Red stroke and enclosed region extracted from the annotation; release cameras are unchanged."
+}

@@ -1,0 +1,117 @@
+{
+  "baselineRevision": "2026-12-03-smooth-neck-profile-v27",
+  "rollbackOf": "2026-12-03-posterior-nostril-v23",
+  "restoredControls": 268,
+  "interveningEarNeckChestExact": true,
+  "localChangedControls": 296,
+  "maxLocalVerticalMotionMm": 1.6233325004577637,
+  "localDepthCoordinateChangeMm": 0,
+  "maxLocalWidthCoordinateChangeMm": 1.313607208430767,
+  "maxLocalMirrorErrorMm": 4.6566128730773926e-07,
+  "bindDeltaErrorMm": 1.1641532182693481e-07,
+  "nativeSha256": "5bb41661b0421b4dac94bc7128d64a70fd21dbf1f18de3d4e2460b593da9f75a",
+  "bindSha256": "69cb9265c77121abd70759a4d1bdc22bd2819875ecd05c0b68eb07db64946875",
+  "baselineNativeSha256": "dc6545d7a580d08e31e88200ebd00e65a7d75d27b53e4bf662f618cb9ecd9927",
+  "baselineBindSha256": "4c225b1acbfa62d5eaf89720813c6bc06c1bf6e16f02df03f2e976e6a7bc2f32",
+  "inspection": {
+    "areaPixelsV27RollbackFinal": [
+      170,
+      403,
+      306
+    ],
+    "outsideCircleChangedCupPixels": 79,
+    "horizontalExtentPixelsRollbackFinal": [
+      [
+        219,
+        281
+      ],
+      [
+        221,
+        280
+      ]
+    ],
+    "poseSha256": "7008e7bb8027c20aa6d0325f29918a35b93221ab28a3987352acc67ca69b3344",
+    "maskSha256": "fded70d71cd43957e49b6a4fda261ab6114cd803b35daaf26e18da78517138e1",
+    "measurement": "First-hit S2 labelled vestibular surface in the registered user view; area counted inside the filled red outline."
+  },
+  "bottom": {
+    "poseSha256": "aec965b9f6b45fcea2ab1f75e3f1e06ab25f41499f8bb9a22102f607d7adbd89",
+    "circularityV27RollbackFinal": [
+      [
+        0.7939325246147368,
+        0.793889298870764
+      ],
+      [
+        0.8056158319839926,
+        0.8058055353776017
+      ],
+      [
+        0.91760746950081,
+        0.9179334915404546
+      ]
+    ],
+    "measurement": "Both visible dark rims at 4x S2 in the registered underside pose. Mean RGB threshold 101 on 160 radial samples, smoothed over 1.6 samples. Circularity is 4*pi*area/perimeter^2."
+  },
+  "views": {
+    "front": {
+      "outerContourChangedPixels": 0,
+      "cupMm2V27RollbackFinal": [
+        10.347344486970098,
+        10.23432933420244,
+        6.606542930360686
+      ]
+    },
+    "left_three_quarter": {
+      "outerContourChangedPixels": 0,
+      "cupMm2V27RollbackFinal": [
+        14.701809337110983,
+        18.669485135040915,
+        12.928153555050931
+      ]
+    },
+    "left_profile": {
+      "outerContourChangedPixels": 0,
+      "cupMm2V27RollbackFinal": [
+        17.30324484358714,
+        24.79782752204692,
+        20.32899861172822
+      ]
+    },
+    "right_profile_mirrored_left": {
+      "outerContourChangedPixels": 0,
+      "cupMm2V27RollbackFinal": [
+        17.298692556072382,
+        24.79479266370375,
+        20.34872519095883
+      ]
+    },
+    "right_three_quarter_mirrored_left": {
+      "outerContourChangedPixels": 0,
+      "cupMm2V27RollbackFinal": [
+        14.700246644791989,
+        18.6757359043169,
+        12.95784470911185
+      ]
+    }
+  },
+  "levels": {
+    "0": {
+      "newContactPairs": 0,
+      "minimumNormalDot": 0.792157747120865,
+      "minimumContinuousAreaRatio": 0.4463076356955482
+    },
+    "1": {
+      "newContactPairs": 0,
+      "minimumNormalDot": 0.7974097713399936,
+      "minimumContinuousAreaRatio": 0.5084030615261002
+    },
+    "2": {
+      "newContactPairs": 0,
+      "minimumNormalDot": 0.8389432807316233,
+      "minimumContinuousAreaRatio": 0.5217273603434608
+    }
+  },
+  "parentFitSha256": "752d985cbb72b4a2248981165cece94947778c1f0077128a9f7ecdda4486576b",
+  "retainedTextureFile": "skin-neck-chest.png",
+  "retainedTextureSha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e"
+}

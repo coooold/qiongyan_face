@@ -1,0 +1,66 @@
+{
+  "candidateSha256": {
+    "fitted-vertices.bin": "bd12f1d3750e2ace37089968a9ac8bc4dcb4227f94814bfbb6aae310b40920e1",
+    "fitted-displacement.bin": "ada871f4eb9852ac0d7d7b5413a5ee480d61015e66ff5ff0b7273716d305a023",
+    "skin-profile-nostril-v21.png": "d5ea4b7c165868bf031f598d873b9a5a238952bb2fdb6ee4c955da88fffecc78"
+  },
+  "levels": {
+    "0": {
+      "affectedFaces": 406,
+      "newContactPairs": 0,
+      "minimumContinuousAreaRatio": 0.5220472054621762
+    },
+    "1": {
+      "affectedFaces": 2152,
+      "newContactPairs": 0,
+      "minimumContinuousAreaRatio": 0.7537852373179306
+    },
+    "2": {
+      "affectedFaces": 9368,
+      "newContactPairs": 0,
+      "minimumContinuousAreaRatio": 0.7793443373960506
+    }
+  },
+  "fixedCameraNoseViews": {
+    "front": {
+      "silhouetteChangedPixels": 0,
+      "visibleLabelledCupMm2BeforeAfter": [
+        10.208820199720597,
+        10.237752078829116
+      ]
+    },
+    "left_three_quarter": {
+      "silhouetteChangedPixels": 0,
+      "visibleLabelledCupMm2BeforeAfter": [
+        19.378384878630097,
+        18.67829871972005
+      ]
+    },
+    "left_profile": {
+      "silhouetteChangedPixels": 0,
+      "visibleLabelledCupMm2BeforeAfter": [
+        26.0463682444273,
+        24.776097936309817
+      ]
+    },
+    "right_profile_mirrored_left": {
+      "silhouetteChangedPixels": 0,
+      "visibleLabelledCupMm2BeforeAfter": [
+        26.061906719144332,
+        24.783867173668334
+      ]
+    },
+    "right_three_quarter_mirrored_left": {
+      "silhouetteChangedPixels": 0,
+      "visibleLabelledCupMm2BeforeAfter": [
+        19.39838734031324,
+        18.694300689066566
+      ]
+    }
+  },
+  "maxBindDeltaErrorMm": 1.1641532182693481e-07,
+  "maxMirroredDeltaErrorMm": 4.6566128730773926e-07,
+  "protectedNativeAndS2Exact": true,
+  "changedTexelMaskExact": true,
+  "rejectedTrial": "Unconstrained posterior rim target gave 12 new native intersection pairs. Limited displacements against adjacent thin walls before acceptance."
+}

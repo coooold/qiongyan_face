@@ -1,0 +1,80 @@
+{
+  "version": 19,
+  "modelRevision": "2026-12-03-front-jaw-v19",
+  "status": "validated",
+  "baseline": "scripts/data/v18/integration/final",
+  "baselineManifest": "scripts/data/v18/release-v18.json",
+  "sha256Policy": "Binary bytes; UTF-8 text with CRLF normalized to LF. The browser report separately records raw bytes used for the Windows run.",
+  "sha256": {
+    "dist/assets/fitted.json": "954acd6da0ec43f87e1b09579153f5718dbfc4eb74c7e73f973a61e10aa81f6a",
+    "dist/assets/fitted-vertices.bin": "8742138cbe6f254d4ffded79a7d1a49c7adc8aba2afbf6ab6b60334b67404ebb",
+    "dist/assets/fitted-displacement.bin": "4df8b6ca7b35a27aae17ac50bcd0c09f960b57d20c5c0d68154098b796978bbe",
+    "dist/assets/face-animation-symmetry-v19.json": "f0363ed7e6546264e2d9f28b230480bb0663d5ae67a4cb4f00fcce0b79918816",
+    "dist/assets/skin-reference-v18.png": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+    "dist/assets/eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "dist/assets/eye-studio-v16.png": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
+    "dist/assets/eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797",
+    "dist/assets/blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "dist/assets/blink-clearance-corrective-v18.json": "7393ba813d8005631159ef09b61f3d2de208e2b05a1d224b34e0c5cedea4c6f3",
+    "dist/assets/browser-export-audit-v19.json": "3b4aa63b1d9699896ed5d1ec9c49a9e462b1da53337a79e12f671f56800aeceb",
+    "dist/assets/front-jaw-v19.json": "a5b07fd10300ab02af9670b1c8958b13977e3e1b2c697f66bba4899124314a31",
+    "dist/assets/reference-symmetric-v10.png": "c0ab9ad6d6fb34937f177daef918f5e4e492b250898e594cd427461e960b4a86",
+    "dist/assets/reference.png": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "dist/assets/gnm_head_uvs.bin": "5c396e14fb429e794b2d520377b392426e70c24af8c3fd4adb2475f02b83cb9a",
+    "dist/assets/gnm_head_web.bin.gz": "b20e0d22a773a14c44f48437d0e8ce6c2852d2b1ca58e9d73b148629e5a8c6ee",
+    "dist/assets/expressions.json": "d53276675ccacb1777be14bc48101db1709112f5c07675038eeaf70034d07117",
+    "scripts/data/v19/jaw-review.jpg": "d07f015a766d273fd51dc314213f57d678063ac7feffd63c65ce3abdb0b5cbd6",
+    "scripts/refine_front_jaw_v19.py": "b4b84e822b636c2c9a4f0227ae239729140ff444b30c6822d472a94eea58cf0b",
+    "scripts/audit_front_jaw_v19.py": "dc9a5508b0fd483fe32a154ce422180c41fa34af161cd3dfce8299850b62b96e",
+    "dist/app.js": "8be8f32603971f6ee408adcfebb93e3e428accf07df7f05962607b8deeff3c98",
+    "dist/index.html": "a173dc231bddb600ae7dfd8a81577ad01b0ac0e3d16ad1d7002924bd08b0b8b1",
+    "dist/vendor/EyeAppearance.js": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2",
+    "dist/vendor/EyeGaze.js": "e22922fe87315ffe37d5ad65e18abfbc1bc271e234518d6b9cf1f20b8a2e260c",
+    "dist/vendor/EyelashBindings.js": "250606bdf7c7e1b97f207d7a9c6f20064d84ed25c88b920bd9bfdfd867e06545",
+    "dist/vendor/EyelashGeometry.js": "347ede81b2a3f6312cbbefc30cd7cd3bddb70edca9f2f7790b6d7d33a88bb482",
+    "dist/vendor/GLTFExporter.js": "2969c4c9145c579b21a01689f1e9aae71edef51884a704297e9ca4e62d733bd0",
+    "dist/vendor/GNMModel.js": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f",
+    "dist/vendor/OrbitControls.js": "30386f7141d5ce5d5e0a3ab643e4eb16265f4564466108105ce449857f62fdda",
+    "dist/vendor/SemanticSampler.js": "46773ae831195f6e5eac8c110e31ea60fdd60bba29bc4baefd0197d834d237e9",
+    "dist/vendor/SoftwareRenderer.js": "8045e0f3be198cc94f2b281f669f545e5e37daa9683e852cbc1249295ada9ea6",
+    "dist/vendor/SubdivisionSurface.js": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652",
+    "dist/vendor/SymmetricDeformation.js": "a2ed988db98deabfe935304abbfc8bba83866bfee26cbdcc4e64f7ef36d987d8",
+    "dist/vendor/three.core.js": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6",
+    "dist/vendor/three.module.js": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
+  },
+  "frontContour": {
+    "fit_even_degrees": {
+      "samples": 55,
+      "before_px": 2.4855866513993066,
+      "after_px": 0.6029649246474572
+    },
+    "interleaved_odd_degrees": {
+      "samples": 56,
+      "before_px": 2.344918379684947,
+      "after_px": 0.5902742442624306
+    },
+    "full_measured_arc": {
+      "samples": 147,
+      "before_px": 2.271753362936088,
+      "after_px": 0.979593823665297
+    }
+  },
+  "geometryAudit": "dist/assets/front-jaw-v19.json",
+  "visualReview": {
+    "file": "scripts/data/v19/jaw-review.jpg",
+    "renderer": "Canvas software fallback, S2",
+    "views": [
+      "front photo skin",
+      "front clay, side lighting",
+      "left three-quarter clay, side lighting"
+    ],
+    "observation": "The lower cheeks taper more directly toward the rounded chin; no new sharp break is visible at the chin transition."
+  },
+  "browserExport": {
+    "report": "dist/assets/browser-export-audit-v19.json",
+    "passedChecks": 63,
+    "exportedFitSha256": "954acd6da0ec43f87e1b09579153f5718dbfc4eb74c7e73f973a61e10aa81f6a",
+    "glbSha256": "54045a06390aca8de3ba2fb1977172bb7c404fad103b504a6025becd3cb2c6f0"
+  },
+  "scope": "Local symmetric lower jaw on a single calibrated front photograph. The interleaved rays use the same image. The v18 eye/nose acceptance checks remain archived against their original assets."
+}

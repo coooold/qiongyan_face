@@ -1,0 +1,337 @@
+{
+  "status": "pass",
+  "source": "Actual browser-downloaded GLB and settings; no synthetic GLB substituted.",
+  "glb_file_name": "head.glb",
+  "glb_sha256": "8d1c14d5eee35aac6afb644cfbc093d5ff2da0171586d8a099745b9562783330",
+  "glb_bytes": 48781476,
+  "settings_sha256": "94f1da4b8011b9733424d4f154e505ba5b848de37c27e1cbf742eb87f37060f7",
+  "fit_at_audit_start_sha256": "487935b2b2d40ca46191e08bafc2e55a1c235991ad544437c0dc21ba9dd337d4",
+  "native_sha256": "9193478918d510e7b965d75a3ee1688187adcb7f43543a13eb09a02c9711b892",
+  "bind_sha256": "e98c500baf468480b022d0d8e8aaaa87c5d056e37baf592e676cc6fcb5eafdc4",
+  "module_sha256": {
+    "dist/app.js": "21df50b5d590e2a9cd728af47fe6dab2e7b6690602cafb84e89da6a4f1f72bf5",
+    "dist/vendor/RegionalSculpt.js": "39f3ad3b957b117fe0a5eec45076ec2b91cd655134109683919671f19fb18cce",
+    "dist/vendor/EyeGaze.js": "9d031c5c07257d1a81b70833686cda44fabfa1ce32e0ae35a0509ff553f1a71c",
+    "dist/vendor/GLTFExporter.js": "12fdca2ec588950e5f12938b1aeadfe42d45bce30f7718570197e26d47e3a157",
+    "dist/vendor/EyelashGeometry.js": "5db04adcff6ab1dd24ea7dedb4876bd01fc4684a9986213234595385a5246b67"
+  },
+  "checks": {
+    "one_mesh_and_one_embedded_buffer": true,
+    "no_node_transform": true,
+    "all_json_and_accessors_finite": true,
+    "s2_with_neutral_shared_morph_weights": true,
+    "three_named_morph_targets": true,
+    "one_shared_position_normal_morph_set": true,
+    "regional_controls_neutral": true,
+    "neutral_manual_shape_and_expression": true,
+    "manual_requested_gaze_consistent": true,
+    "reference_eyes_and_lashes_consistent": true,
+    "camera_follow_declared_browser_only": true,
+    "current_revision_and_source_policy": true,
+    "original_right_views_excluded": true,
+    "reference_and_cameras_current": true,
+    "export_geometry_and_bind_hashes_current": true,
+    "native_bind_refinement_with_no_pixel_identity_claim": true,
+    "complete_animation_symmetry_metadata_current": true,
+    "settings_identity_and_base_expression_current": true,
+    "settings_bind_and_blink_arrays_current": true,
+    "bald_head_and_independent_lashes_declared": true,
+    "gaze_metadata_matches_current_module": true,
+    "lash_metadata_matches_current_generator": true,
+    "lash_binding_records_current_native_geometry": true,
+    "ungazed_app_neutral_matches_final_native": true,
+    "exact_head_plus_lash_vertex_count": true,
+    "neutral_head_position_matches_frozen_pose": true,
+    "neutral_lash_position_matches_unrotated_eyelids": true,
+    "neutral_head_normals_match": true,
+    "neutral_lash_normals_match": true,
+    "smile_head_position_matches_frozen_pose": true,
+    "smile_lash_position_matches_unrotated_eyelids": true,
+    "smile_head_normals_match": true,
+    "smile_lash_normals_match": true,
+    "mouthOpen_head_position_matches_frozen_pose": true,
+    "mouthOpen_lash_position_matches_unrotated_eyelids": true,
+    "mouthOpen_head_normals_match": true,
+    "mouthOpen_lash_normals_match": true,
+    "blink_head_position_matches_frozen_pose": true,
+    "blink_lash_position_matches_unrotated_eyelids": true,
+    "blink_head_normals_match": true,
+    "blink_lash_normals_match": true,
+    "material_0_exact_triangle_indices": true,
+    "material_0_neutral_vertex_color_multiplier": true,
+    "material_1_exact_triangle_indices": true,
+    "material_2_exact_triangle_indices": true,
+    "material_3_exact_triangle_indices": true,
+    "material_4_exact_triangle_indices": true,
+    "material_4_neutral_vertex_color_multiplier": true,
+    "material_5_exact_triangle_indices": true,
+    "material_5_neutral_vertex_color_multiplier": true,
+    "material_6_exact_triangle_indices": true,
+    "material_6_neutral_vertex_color_multiplier": true,
+    "material_7_exact_triangle_indices": true,
+    "material_7_neutral_vertex_color_multiplier": true,
+    "exact_uvs_including_appended_lashes": true,
+    "triangle_metadata_matches_actual_indices": true,
+    "exactly_two_embedded_images": true,
+    "skin_and_shared_eye_atlases": true,
+    "photo_skin_and_eyes_unlit": true,
+    "eye_resource_pointers_current": true,
+    "skin_embedded_pixels_match_current_asset": true,
+    "eyes_embedded_pixels_match_current_asset": true,
+    "skin_texture_hash_matches_export_metadata": true,
+    "eye_assets_match_export_provenance": true
+  },
+  "errors": [],
+  "gaze": {
+    "requested": {
+      "yaw": 12,
+      "pitch": 4,
+      "followCamera": false
+    },
+    "glb_frozen_applied_pose": {
+      "yaw": 12,
+      "pitch": 4,
+      "vergence": 0,
+      "eyes": [
+        {
+          "yaw": 12,
+          "pitch": 4
+        },
+        {
+          "yaw": 12,
+          "pitch": 4
+        }
+      ]
+    },
+    "later_settings_applied_pose": {
+      "yaw": 12,
+      "pitch": 4,
+      "vergence": 0,
+      "eyes": [
+        {
+          "yaw": 12,
+          "pitch": 4
+        },
+        {
+          "yaw": 12,
+          "pitch": 4
+        }
+      ]
+    },
+    "comparison_policy": "Reconstruct geometry from the GLB frozen appliedPose. A later settings download may contain a different, further-settled appliedPose."
+  },
+  "export_time_head_refinement_status": "geometry-verified",
+  "metadata_status_policy": "Export-time review status is recorded, not compared with the later publication status. Geometry hashes, inputs, pose and actual binary endpoints are hard checks.",
+  "native_reconstruction": {
+    "shape_matches": true,
+    "maximum": 2.9802322387695312e-08,
+    "rms": 8.330262786176141e-09
+  },
+  "endpoints": {
+    "neutral": {
+      "head_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "lash_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "head_normal_vector": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "lash_normal_vector": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "head_max_normal_angle_degrees": 0.0,
+      "lash_max_normal_angle_degrees": 0.0,
+      "eye_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "skin_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      }
+    },
+    "smile": {
+      "head_position_m": {
+        "shape_matches": true,
+        "maximum": 2.3283064365386963e-10,
+        "rms": 1.5360889431659426e-12
+      },
+      "lash_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "head_normal_vector": {
+        "shape_matches": true,
+        "maximum": 5.960464477539063e-08,
+        "rms": 1.667071335219859e-09
+      },
+      "lash_normal_vector": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "head_max_normal_angle_degrees": 4.821213363681072e-06,
+      "lash_max_normal_angle_degrees": 0.0,
+      "eye_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "skin_position_m": {
+        "shape_matches": true,
+        "maximum": 2.3283064365386963e-10,
+        "rms": 1.8211101231388244e-12
+      }
+    },
+    "mouthOpen": {
+      "head_position_m": {
+        "shape_matches": true,
+        "maximum": 1.1641532182693481e-10,
+        "rms": 7.194709875405137e-13
+      },
+      "lash_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "head_normal_vector": {
+        "shape_matches": true,
+        "maximum": 5.960464477539063e-08,
+        "rms": 1.4579307782132952e-09
+      },
+      "lash_normal_vector": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "head_max_normal_angle_degrees": 4.90199103828186e-06,
+      "lash_max_normal_angle_degrees": 0.0,
+      "eye_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "skin_position_m": {
+        "shape_matches": true,
+        "maximum": 1.1641532182693481e-10,
+        "rms": 8.453740441308548e-13
+      }
+    },
+    "blink": {
+      "head_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "lash_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "head_normal_vector": {
+        "shape_matches": true,
+        "maximum": 5.960464477539063e-08,
+        "rms": 1.9642773729448877e-09
+      },
+      "lash_normal_vector": {
+        "shape_matches": true,
+        "maximum": 7.450580596923828e-09,
+        "rms": 1.190053120260978e-09
+      },
+      "head_max_normal_angle_degrees": 4.786323491392721e-06,
+      "lash_max_normal_angle_degrees": 5.877879678129438e-07,
+      "eye_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "skin_position_m": {
+        "shape_matches": true,
+        "maximum": 0.0,
+        "rms": 0.0
+      }
+    }
+  },
+  "topology": {
+    "head_vertices": 285662,
+    "lash_vertices": 5376,
+    "head_triangles": 565184,
+    "lash_triangles": 10080,
+    "lash_count": 168,
+    "triangles_by_material": [
+      397120,
+      46208,
+      44288,
+      29184,
+      36096,
+      8640,
+      3648,
+      10080
+    ],
+    "total_triangles": 575264
+  },
+  "textures": {
+    "skin": {
+      "image_index": 0,
+      "size": [
+        4096,
+        4096
+      ],
+      "embedded_png_sha256": "d91477def2c2649309e21d5f1ce8e08ed5a1eadf08e19a3393f6e7ac79063c74",
+      "decoded_rgba_sha256": "63ab639552970bec6acb0c8bbb7e679e4b372a7ca0caa1f09fb7eb6405b440db",
+      "expected_asset": "skin-neck-chest.png",
+      "asset_sha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+      "orientation": "vertical_flip",
+      "orientation_comparison": {
+        "identity": {
+          "maximum_channel_error": 172,
+          "mean_channel_error": 12.040685206651688,
+          "identical": false
+        },
+        "vertical_flip": {
+          "maximum_channel_error": 0,
+          "mean_channel_error": 0.0,
+          "identical": true
+        }
+      }
+    },
+    "eyes": {
+      "image_index": 1,
+      "size": [
+        1024,
+        1024
+      ],
+      "embedded_png_sha256": "78ca1af699b8755eed15072735aebf12e56afc9c646eb738fe4d5912b6b1f531",
+      "decoded_rgba_sha256": "51fee7ee797e301d2473536a08e2ebb4d4a6e568924153cf64510e12ddf000b4",
+      "expected_asset": "eye-reference-v16.png",
+      "asset_sha256": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+      "orientation": "vertical_flip",
+      "orientation_comparison": {
+        "identity": {
+          "maximum_channel_error": 118,
+          "mean_channel_error": 11.843831062316895,
+          "identical": false
+        },
+        "vertical_flip": {
+          "maximum_channel_error": 0,
+          "mean_channel_error": 0.0,
+          "identical": true
+        }
+      }
+    }
+  },
+  "scope": "Actual binary dense accessors, including stride and morph delta decoding; frozen GLB gaze pose, actual current app expression/sculpt functions, actual GNM/S2 topology, complete unrotated-lid lash endpoints, decoded embedded textures and input metadata. Publication status fields are intentionally non-circular snapshots."
+}

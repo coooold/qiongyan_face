@@ -1,0 +1,43 @@
+{
+  "revision": "2026-12-03-smooth-neck-profile-v27",
+  "baseline": "2026-12-03-neck-chest-v26",
+  "metrics": {
+    "v26": {
+      "neck_to_chest": 15.67713082088502,
+      "chest_turn": 29.673683947378894,
+      "midline_forward_peak_mm": 1.943572998046875,
+      "center_to_10mm_depth_at_y148_mm": 8.98614501953125
+    },
+    "v27": {
+      "neck_to_chest": 1.6159006796412252,
+      "chest_turn": 3.043409730878125,
+      "midline_forward_peak_mm": 0.0678863525390625,
+      "center_to_10mm_depth_at_y148_mm": 2.2928314208984375
+    }
+  },
+  "changed_controls": 1342,
+  "max_displacement_mm": 39.388276636600494,
+  "native_sha256": "dc6545d7a580d08e31e88200ebd00e65a7d75d27b53e4bf662f618cb9ecd9927",
+  "bind_sha256": "4c225b1acbfa62d5eaf89720813c6bc06c1bf6e16f02df03f2e976e6a7bc2f32",
+  "levels": {
+    "0": {
+      "affected_faces": 2812,
+      "existing_contacts": 0,
+      "added_contacts": 0,
+      "min_path_area_ratio": 0.5532486335246208
+    },
+    "1": {
+      "affected_faces": 12020,
+      "existing_contacts": 0,
+      "added_contacts": 0,
+      "min_path_area_ratio": 0.5876585751399316
+    },
+    "2": {
+      "affected_faces": 49564,
+      "existing_contacts": 0,
+      "added_contacts": 0,
+      "min_path_area_ratio": 0.6003683092593498
+    }
+  },
+  "max_mirror_error_mm": 2.051820047199726e-06
+}
