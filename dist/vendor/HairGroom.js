@@ -32,7 +32,7 @@ function scalpFaces(model, neutral) {
   const faces = [], indices = model.triangles;
   for (let i=0; i<indices.length; i+=3) {
     const ids = [indices[i], indices[i+1], indices[i+2]];
-    if (model.componentId[ids[0]] !== 0 || ids.every(id=>neutral[3*id+1]<.288)) continue;
+    if (model.componentId[ids[0]] !== 0 || ids.every(id=>neutral[3*id+1]<.255)) continue;
     const points = ids.map(id=>new Vector3().fromArray(neutral,id*3));
     faces.push({ids, points});
   }

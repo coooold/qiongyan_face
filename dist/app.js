@@ -788,6 +788,7 @@ function setMaterial(value){
   select('.material-btn','material',value);markDirty();persist();
 }
 function syncAppearance(){
+  if(hairSystem)hairSystem.mesh.material=state.light==='reference'?hairSystem.referenceMaterial:hairSystem.studioMaterial;
   if(mesh){mesh.material=state.material==='skin'?(state.light==='reference'?referenceMaterials:skinMaterials):clayMaterial;wires.visible=state.material==='wire';}
   if(lashMesh)lashMesh.material=state.material==='skin'?(state.light==='reference'?referenceLashMaterial:lashMaterial):state.material==='wire'?lashMaterial:clayMaterial;
   const photo=state.light==='reference'&&state.material==='skin';
@@ -1109,16 +1110,24 @@ async function setHairEnabled(enabled){
   if(!hairSystem){
     if(hairLoading)return;
     hairLoading=true;
-    let atlas;
+    let atlas,photo;
     try{
       const {HairSystem}=await import('./vendor/HairSystem.js');
-      atlas=await new THREE.TextureLoader().loadAsync('./assets/center-part-fibers.png');
-      if(!state.hairPreview.enabled){atlas.dispose();return;}
-      atlas.colorSpace=THREE.SRGBColorSpace;atlas.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-      hairSystem=new HairSystem(model,restPositions,faceSymmetrySpec?.planeXMetres??0,atlas);
+      const loader=new THREE.TextureLoader();
+      const [fiberAtlas,colorAtlas,offsets]=await Promise.all([
+        loader.loadAsync('./assets/center-part-fibers.png'),loader.loadAsync('./assets/center-part-color.webp'),
+        fetch('./assets/center-part-offsets.bin').then(r=>{if(!r.ok)throw new Error('无法载入发型曲线');return r.arrayBuffer();})
+      ]);
+      atlas=fiberAtlas;photo=colorAtlas;
+      if(!state.hairPreview.enabled){atlas.dispose();photo.dispose();return;}
+      for(const map of [atlas,photo]){
+        map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+      }
+      hairSystem=new HairSystem(model,restPositions,faceSymmetrySpec?.planeXMetres??0,atlas,photo,new Float32Array(offsets));
+      syncAppearance();
       headAssembly.add(hairSystem.mesh);
     }catch(error){
-      atlas?.dispose();state.hairPreview.enabled=false;persist();console.error(error);toast('发型加载失败，可再次点击中分披发重试');return;
+      atlas?.dispose();photo?.dispose();state.hairPreview.enabled=false;persist();console.error(error);toast('发型加载失败，可再次点击中分披发重试');return;
     }finally{hairLoading=false;syncHairControls();}
   }
   hairSystem.mesh.visible=true;

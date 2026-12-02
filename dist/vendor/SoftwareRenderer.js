@@ -175,7 +175,6 @@ export class CanvasMeshRenderer {
     if (!geometry.attributes.normal) geometry.computeVertexNormals();
     const { screen: s, normals: ns } = this._project(object, camera);
     const colors = geometry.attributes.color?.array;
-    const uvs = geometry.attributes.uv?.array;
     const index = geometry.index?.array;
     const indexCount = index ? index.length : geometry.attributes.position.count;
     const isArray = Array.isArray(object.material);
@@ -185,6 +184,7 @@ export class CanvasMeshRenderer {
     for (const group of groups) {
       const mat = isArray ? object.material[group.materialIndex] : object.material;
       if (!mat || mat.visible === false || mat.opacity === 0) continue;
+      const uvs=(mat.map?.channel===1?geometry.attributes.uv1:geometry.attributes.uv)?.array;
       const texture = uvs ? this._texture(mat.map) : null;
       const useColor = mat.vertexColors && colors;
       const base = mat.color || new THREE.Color(0xffffff);

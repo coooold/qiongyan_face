@@ -152,7 +152,12 @@ def main():
     grid=np.array(json.loads(args.guides.read_bytes())).reshape(2,37,33,3)
     surface=fit_shell(grid,cameras,masks)
     (surface-grid).astype('<f4').tofile(ASSETS/'center-part-offsets.bin')
-    bake_texture(surface,cameras,images,masks).save(ASSETS/'center-part-color.jpg',quality=94,subsampling=0)
+    color=bake_texture(surface,cameras,images,masks)
+    alpha=Image.open(ASSETS/'center-part-fibers.png').getchannel('A').resize((color.width//2,color.height))
+    coverage=Image.new('L',color.size)
+    coverage.paste(alpha,(0,0));coverage.paste(alpha,(alpha.width,0))
+    color.putalpha(coverage)
+    color.save(ASSETS/'center-part-color.webp',quality=95,method=6)
 
 
 if __name__=='__main__':main()

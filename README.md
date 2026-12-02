@@ -1,6 +1,6 @@
 # GNM Head · 无发头雕工作台
 
-基于 Google GNM Head 3.0 与 XR Blocks JavaScript 实现的网页头雕工具。当前模型为 **v29**（`2026-12-03-frontal-neck-v29`）。使用真实可变形网格，不包含头皮毛发，保留独立眼球、牙齿、牙龈、舌头与睫毛。
+基于 Google GNM Head 3.0 与 XR Blocks JavaScript 实现的网页头雕工具。当前模型为 **v30**（`2026-12-03-cheek-perioral-v30`）。使用真实可变形网格，不包含头皮毛发，保留独立眼球、牙齿、牙龈、舌头与睫毛。
 
 ## 本地运行
 
@@ -42,6 +42,8 @@ python3 -m http.server 8080 --directory dist
 离线流程见 [scripts/README.md](scripts/README.md)。新候选和导出放入 `.work/`，避免覆盖当前发布资产。
 
 ## 当前版本与验证范围
+
+v30 在原侧光下修顺双侧眼下至面颊、耳前颊面与口周的转折。以 v29 为基线，315 个控制点的最大位移为 0.64 毫米。六个固定视角在 1024 × 1024 下的外轮廓逐像素一致。半幅和全幅微笑、张嘴的改动区域均无新增相交。[左脸与口周侧光对照](scripts/data/cheek-perioral/side-light-comparison.png) · [发布记录](scripts/data/cheek-perioral/release-v30.json)
 
 v29 以正面原图修顺颈部两侧弧线。正面同图留出行的双侧轮廓误差由 4.17 降到 1.52 像素。沿用 v27 的左侧前颈至胸口采样行，前缘位置变化为零。[正面对照](scripts/data/front-neck/front-neck.jpg) · [验收记录](scripts/data/front-neck/release-v29.json)
 

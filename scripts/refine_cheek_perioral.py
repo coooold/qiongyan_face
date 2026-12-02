@@ -175,6 +175,9 @@ def main(baseline, out):
     names = [fit['verticesFile'], fit['displacementFile']]
     base, bind = [np.fromfile(baseline/name, '<f4').reshape(-1, 3).astype(float) for name in names]
     hashes = [sha(baseline/name) for name in names]
+    release = read(ROOT/'scripts/data/front-neck/release-v29.json')
+    assert fit['modelRevision'] == release['revision']
+    assert hashes == [release['sha256']['dist/assets/'+name] for name in names]
     assert hashes == [fit['headRefinement'][key] for key in ['geometrySha256', 'bindSha256']]
     plane = read(ASSETS/fit['faceSymmetryFile'])['planeXMetres']
     renderer = RasterBackend()
