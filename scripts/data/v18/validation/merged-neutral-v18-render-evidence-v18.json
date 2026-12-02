@@ -1,0 +1,586 @@
+{
+  "version": 18,
+  "stage": "merged-neutral-v18",
+  "native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+  "atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "uv_sha256": "5c396e14fb429e794b2d520377b392426e70c24af8c3fd4adb2475f02b83cb9a",
+  "eye_sha256": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+  "audit_script_sha256": "e53835cc2a37c6ba4ac175c9140f1567883c2d7ade1fc3635eadda949a5169fb",
+  "views": [
+    {
+      "name": "canthus-front",
+      "camera": {
+        "name": "front",
+        "yaw": -0.031561317764711876,
+        "pitch": 0.14757235293769091,
+        "roll": 0.017779843861275027,
+        "scale": 15927.97831595018,
+        "tx": -161.16965229564173,
+        "ty": 4598.302895201897,
+        "R": [
+          [
+            0.9992615116876211,
+            -0.01758566722291676,
+            0.03416395129511555
+          ],
+          [
+            0.022409240306419005,
+            0.9889746076506898,
+            -0.1463798188653521
+          ],
+          [
+            -0.03121309354516726,
+            0.14703730727434094,
+            0.9886383429044474
+          ]
+        ]
+      },
+      "photo_view": 0,
+      "source_crop": [
+        294,
+        211,
+        344,
+        261
+      ],
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 222448,
+        "4": 26423,
+        "5": 8823,
+        "6": 4450
+      }
+    },
+    {
+      "name": "canthus-left-front",
+      "camera": {
+        "name": "left_three_quarter",
+        "yaw": 0.4888537398533586,
+        "pitch": 0.12138040235326938,
+        "roll": 0.07549951846556227,
+        "scale": 16189.865292756736,
+        "tx": 965.2304762598983,
+        "ty": 4698.595742922225,
+        "R": [
+          [
+            0.8846456541190951,
+            -0.07487284740254171,
+            -0.46021312820261234
+          ],
+          [
+            0.009892975739764378,
+            0.9898146636649187,
+            -0.1420178179839295
+          ],
+          [
+            0.46615898112040144,
+            0.1210825681745304,
+            0.8763759558574444
+          ]
+        ]
+      },
+      "photo_view": 1,
+      "source_crop": [
+        200,
+        209,
+        250,
+        259
+      ],
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 223661,
+        "4": 26162,
+        "5": 8252,
+        "6": 4069
+      }
+    },
+    {
+      "name": "canthus-left-profile",
+      "camera": {
+        "name": "left_profile",
+        "yaw": 1.424276735793553,
+        "pitch": 0.05188992694446902,
+        "roll": 0.08593029448576814,
+        "scale": 16429.553448305418,
+        "tx": 2393.0332873405673,
+        "ty": 4830.659967431828,
+        "R": [
+          [
+            0.14986095693007395,
+            -0.085709063563018,
+            -0.9849851014158302
+          ],
+          [
+            -0.03859154156414591,
+            0.9949692496112552,
+            -0.0924493658589317
+          ],
+          [
+            0.9879536358087384,
+            0.05186664391655149,
+            0.14579939897382407
+          ]
+        ]
+      },
+      "photo_view": 2,
+      "source_crop": [
+        95,
+        208,
+        145,
+        258
+      ],
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 247661,
+        "4": 10809,
+        "5": 2824,
+        "6": 850
+      }
+    },
+    {
+      "name": "canthus-medial",
+      "camera": {
+        "R": [
+          [
+            0.7599620028497625,
+            -0.0,
+            0.6499675024372968
+          ],
+          [
+            -0.03245620943949516,
+            0.9987524633981265,
+            0.037948798729255884
+          ],
+          [
+            -0.6491566441879781,
+            -0.04993512647599832,
+            0.7590139224351744
+          ]
+        ],
+        "scale": 20480.0,
+        "tx": -1515.0218511211106,
+        "ty": 6303.780311040382
+      },
+      "photo_view": null,
+      "source_crop": null,
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 226007,
+        "4": 19422,
+        "5": 10946,
+        "6": 5769
+      }
+    },
+    {
+      "name": "canthus-under",
+      "camera": {
+        "R": [
+          [
+            0.9743911956946198,
+            0.0,
+            -0.22485950669875845
+          ],
+          [
+            0.13486177009584494,
+            0.8001798359020131,
+            0.5844010037486613
+          ],
+          [
+            0.17992804317122016,
+            -0.5997601439040672,
+            0.7796881870752873
+          ]
+        ],
+        "scale": 20480.0,
+        "tx": 412.57417170447957,
+        "ty": 6431.394536754444
+      },
+      "photo_view": null,
+      "source_crop": null,
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 242609,
+        "4": 8419,
+        "5": 6991,
+        "6": 4125
+      }
+    },
+    {
+      "name": "canthus-mirror-under",
+      "camera": {
+        "R": [
+          [
+            0.9743911956946198,
+            -0.0,
+            0.22485950669875845
+          ],
+          [
+            -0.13486177009584494,
+            0.8001798359020131,
+            0.5844010037486613
+          ],
+          [
+            -0.17992804317122016,
+            -0.5997601439040672,
+            0.7796881870752873
+          ]
+        ],
+        "scale": 20480.0,
+        "tx": 112.10156122502312,
+        "ty": 6433.148936617341
+      },
+      "photo_view": null,
+      "source_crop": null,
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 242451,
+        "4": 8481,
+        "5": 7087,
+        "6": 4125
+      }
+    },
+    {
+      "name": "nose-front",
+      "camera": {
+        "name": "front",
+        "yaw": -0.031561317764711876,
+        "pitch": 0.14757235293769091,
+        "roll": 0.017779843861275027,
+        "scale": 11886.550982052373,
+        "tx": 254.17190127190915,
+        "ty": 3171.748429255146,
+        "R": [
+          [
+            0.9992615116876211,
+            -0.01758566722291676,
+            0.03416395129511555
+          ],
+          [
+            0.022409240306419005,
+            0.9889746076506898,
+            -0.1463798188653521
+          ],
+          [
+            -0.03121309354516726,
+            0.14703730727434094,
+            0.9886383429044474
+          ]
+        ]
+      },
+      "photo_view": 0,
+      "source_crop": [
+        245,
+        245,
+        312,
+        312
+      ],
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 262144
+      }
+    },
+    {
+      "name": "nose-left-front",
+      "camera": {
+        "name": "left_three_quarter",
+        "yaw": 0.4888537398533586,
+        "pitch": 0.12138040235326938,
+        "roll": 0.07549951846556227,
+        "scale": 12453.742532889799,
+        "tx": 1175.7157509691526,
+        "ty": 3330.7351868632504,
+        "R": [
+          [
+            0.8846456541190951,
+            -0.07487284740254171,
+            -0.46021312820261234
+          ],
+          [
+            0.009892975739764378,
+            0.9898146636649187,
+            -0.1420178179839295
+          ],
+          [
+            0.46615898112040144,
+            0.1210825681745304,
+            0.8763759558574444
+          ]
+        ]
+      },
+      "photo_view": 1,
+      "source_crop": [
+        145,
+        245,
+        210,
+        310
+      ],
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 262144
+      }
+    },
+    {
+      "name": "nose-left-profile",
+      "camera": {
+        "name": "left_profile",
+        "yaw": 1.424276735793553,
+        "pitch": 0.05188992694446902,
+        "roll": 0.08593029448576814,
+        "scale": 12638.118037158014,
+        "tx": 2077.1025287235134,
+        "ty": 3385.0615134090986,
+        "R": [
+          [
+            0.14986095693007395,
+            -0.085709063563018,
+            -0.9849851014158302
+          ],
+          [
+            -0.03859154156414591,
+            0.9949692496112552,
+            -0.0924493658589317
+          ],
+          [
+            0.9879536358087384,
+            0.05186664391655149,
+            0.14579939897382407
+          ]
+        ]
+      },
+      "photo_view": 2,
+      "source_crop": [
+        65,
+        250,
+        130,
+        315
+      ],
+      "background_pixels": 55190,
+      "actual_visible_material_pixels": {
+        "0": 206954
+      }
+    },
+    {
+      "name": "nose-low30",
+      "camera": {
+        "R": [
+          [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.8660254028383291,
+            0.5000000016387101
+          ],
+          [
+            0.0,
+            -0.5000000016387101,
+            0.8660254028383291
+          ]
+        ],
+        "scale": 12190.476190476189,
+        "tx": 259.8716888853482,
+        "ty": 3742.1159928349903
+      },
+      "photo_view": null,
+      "source_crop": null,
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 262144
+      }
+    },
+    {
+      "name": "nose-low60",
+      "camera": {
+        "R": [
+          [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.5000000016387101,
+            0.8660254028383291
+          ],
+          [
+            0.0,
+            -0.8660254028383291,
+            0.5000000016387101
+          ]
+        ],
+        "scale": 12190.476190476189,
+        "tx": 259.8716888853482,
+        "ty": 3197.749072346109
+      },
+      "photo_view": null,
+      "source_crop": null,
+      "background_pixels": 0,
+      "actual_visible_material_pixels": {
+        "0": 262144
+      }
+    },
+    {
+      "name": "nose-low-left",
+      "camera": {
+        "R": [
+          [
+            0.6860975088036287,
+            0.0,
+            -0.7275095933480565
+          ],
+          [
+            0.32725351221250343,
+            0.8931156715909843,
+            0.308625235363484
+          ],
+          [
+            0.6497502190519334,
+            -0.44982707472826156,
+            0.6127644373520541
+          ]
+        ],
+        "scale": 12190.476190476189,
+        "tx": 1429.3232217380298,
+        "ty": 3516.7814230205045
+      },
+      "photo_view": null,
+      "source_crop": null,
+      "background_pixels": 46135,
+      "actual_visible_material_pixels": {
+        "0": 210777,
+        "4": 2943,
+        "5": 1939,
+        "6": 350
+      }
+    },
+    {
+      "name": "nose-low-right",
+      "camera": {
+        "R": [
+          [
+            0.6860975088036287,
+            -0.0,
+            0.7275095933480565
+          ],
+          [
+            -0.32725351221250343,
+            0.8931156715909843,
+            0.308625235363484
+          ],
+          [
+            -0.6497502190519334,
+            -0.44982707472826156,
+            0.6127644373520541
+          ]
+        ],
+        "scale": 12190.476190476189,
+        "tx": -912.0105095398296,
+        "ty": 3519.315470592353
+      },
+      "photo_view": null,
+      "source_crop": null,
+      "background_pixels": 45623,
+      "actual_visible_material_pixels": {
+        "0": 211289,
+        "4": 2906,
+        "5": 2050,
+        "6": 276
+      }
+    }
+  ],
+  "methods": "Official actual S2 render faces and UV; depth-tested material ownership; shared geometry for skin and white clay; identical fixed cameras and independent opposing lights. No inferred silhouette from dark pixels.",
+  "images": {
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-front-clay.png": "5a658c7e177f7857035770f7be15e448e517a0eff2d4d3b8f18925c4680af169",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-front-left-light.png": "caede378e03a2b0c517accac4679da848d7deab69837d70002174649cefd5948",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-front-material.png": "947b9d9ec88d367c7c4d339eda2523773eec49addc06770d4a1076cca53fd77e",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-front-normals.png": "8fe9212f576bd4e62f1bdb360fdc8bc32bc97919d4180ca5212668bfef964727",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-front-right-light.png": "667108bf5e86d93921e6995a7f4e7a0e41fdb0b63956074609e83279872023a7",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-front-skin.png": "2f4f02603b286083651521a9e89181020fe5e910a2b5359d2ed66f6580516b6a",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-front-source.png": "7f7f08e2b9c274cdbdcdccebea87c99e84132718d330281c940732890e528bca",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-front-clay.png": "e48a2a09b4c384eeace0b9c80793661587e4a8bdfb25fca92d3069bcf4d21917",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-front-left-light.png": "7c88edf9bf1dd7298cee1491fe51b1ca6e2126aab53c4fd9669fab5659bac46e",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-front-material.png": "15d82c6e405fe1a799c6e70840fff02837a3a58fe27b1893458e1e02c46960f8",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-front-normals.png": "1a4d0091ae5c59738ad905364cc8120a97b6f2f6c7f57c2ec4c27927a0dcadbd",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-front-right-light.png": "2e8c9dada979b886374e6e3cb4afa0dfeee29706b5ff664ec922289ae04681c4",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-front-skin.png": "bd9fc3189fd412c581ba5e88fa6f5b05d9df11a0862ffb81125486d8d7a5bab3",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-front-source.png": "847c2a1d35d814896906f4d73061d2b35d99823dd94d9f8647d7989fe8cdf8d8",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-profile-clay.png": "8a55c04c69079b99547c8eff9fb3e7b02ac0155beca7098c008a44caa21b1a2c",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-profile-left-light.png": "eef27a736c4913b5fa44bc05156a583c6407d16d868b3a5abab5718f98fa5462",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-profile-material.png": "159ebbbc230761d03415f3a526f4697a1450075ed3ca8e5120c9ee2b3f3bd306",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-profile-normals.png": "30356f0b631d95c6f63b16cc136d8a24affb103b225ec08a7bb3f23dd56fa215",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-profile-right-light.png": "86d9b1f9b381140ee0c2547cd5832a9839d937ad08646bf08e050c0243d1ded5",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-profile-skin.png": "efa16f2107f2a2dcc9151f7eeb41e1af36d8b59e4ab76d2d412c09b4445a90a1",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-left-profile-source.png": "53de726b7a1b375b44a63c5edd5ae463dbbab6bfa5bf9823c5bd38c6297feb05",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-medial-clay.png": "0a06de3b85cd181c8c28acc3c5284ec434204626771de0086f655d5fe9e08ce2",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-medial-left-light.png": "8a84f3479622ae38d4ee9e3259cf2e1b21610274130de7a647427c7d3cf305a2",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-medial-material.png": "6704940ecfb60022a5ef278cb8024e0ecf08a99340b1174db5e364b936b55c53",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-medial-normals.png": "7c75a7d29327cb5e109245075b42d8ce217810053e44c9fd96ac1a4b0a2ffabc",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-medial-right-light.png": "df5a4552c42ac3adf5b9bbd2060e334239915216d1dff9aa8d00947822181be6",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-medial-skin.png": "83b671652aa0f4fc5bf543dce53dd66ab74a612ae6a840a41310ed433dd07289",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-medial-source.png": "7c75a7d29327cb5e109245075b42d8ce217810053e44c9fd96ac1a4b0a2ffabc",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-mirror-under-clay.png": "4fa8faa511a441baf4577ea17db0a99762faca575a99671dc2d3264d8a9cd0f2",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-mirror-under-left-light.png": "4a0cb70c801c823840845723c72cb372761f810109ca76b956b8c1d8c8ed3606",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-mirror-under-material.png": "d2925f7094baab3596e1aeed66561fb141c2bff1b5c8b7d860c25c6a240528fe",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-mirror-under-normals.png": "4a87e01590263a62b153018240fee85c4132f1e42bfbe1ae3284dedaac838ca1",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-mirror-under-right-light.png": "29ff8744f9ff2953a66fd5f5b560a6ca65d64baca504242542105d6ce120cd50",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-mirror-under-skin.png": "fa5c52e5b96ed35e8fd6c0980637e90f2613cf4320a323e121773592fd31a941",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-mirror-under-source.png": "4a87e01590263a62b153018240fee85c4132f1e42bfbe1ae3284dedaac838ca1",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-under-clay.png": "42f6e3751fee9182d50b12789fb90d232937cd045ab1e361800f88727a3a8d1e",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-under-left-light.png": "41243e3b751c3e93de501f8963cdb75ac0d62b819378223ead71024531b56e06",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-under-material.png": "b652384af550e6249f6b40607acc457fe4278939e28cc0a1140177f54057ab12",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-under-normals.png": "c46d1726115703f92b95900b277af8545ca1a7a09077e8bb8b5f0517ab551f5f",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-under-right-light.png": "109b071e86708bf53c8c6fe2c956d50ce5793c6786219a3fb271ea5455e49b0f",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-under-skin.png": "56a30dc4fdc725816a5a2288ad67a8b9b0727792ada1dc4a2c0eb3ac202dfea2",
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-under-source.png": "c46d1726115703f92b95900b277af8545ca1a7a09077e8bb8b5f0517ab551f5f",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-front-clay.png": "de0ac3acb5a1e06ea2eebe64ceec0a77443718c000f3de0965e5889deaf004ec",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-front-left-light.png": "f9af601f51e5d979d0ed890717888f30c890da4daefa8bcf08381b2e617eab60",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-front-material.png": "5ca257aede8eb410f244546644bd90c9c517ad1cba839ff425e549db08f0e487",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-front-normals.png": "6e1c5e1fca56eba24e98a4da936f9722610a7bbb94a6a8d27e63a43c65395a52",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-front-right-light.png": "541e689ee2dc7a696a0d245c8aef009fffd2b7570cd55a36ed877580a1f63ddf",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-front-skin.png": "1d0890cbc0765f4ecf533e7482029a85502ed168e9013bfa446a1a14583c11d0",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-front-source.png": "98f17106a644aa5e0afc55a3932eb786f714d2509b9819ebe33e0334afb63fd6",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-front-clay.png": "aa1af6e7135cee2b4aaab81e5c5c40d9c3ca8f0a34b70ea9f82eb63f54f672db",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-front-left-light.png": "00c6127161c49359f351a8924a388835d61acc3aead9d66dd1aa6c0018bb68fa",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-front-material.png": "5ca257aede8eb410f244546644bd90c9c517ad1cba839ff425e549db08f0e487",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-front-normals.png": "32cc0f480994e7a84a57c6691d00b8869bff051adee5c2ee89109c44819e7e4f",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-front-right-light.png": "5027e88b3f3aba959134d55064e3404335e922a522dcc933b9fdd14e427ff2cf",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-front-skin.png": "7ddd38ffc681989fc00de369cb0c284f6bb9ec9f8b4657244252d2906e86d465",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-front-source.png": "7ae62ac34bedbbcd2d2ba1c0179bcb8cc19a29538cfdc155fa7ecbf30058d30a",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-profile-clay.png": "8bca33349bbc97155329b88f15243ffea096fdaf295031f9f417c3124a8e8c8b",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-profile-left-light.png": "d81e42e9a8e7e4c35ede7c75d394e175dd050b0a4e2d99532598dd80bca4882e",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-profile-material.png": "5d4a8ccdc068a69e79bbe07b6d8e65cd6fccef3dc9cc03f87c6c1dbcfeae91c5",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-profile-normals.png": "1d8fe223a27c272b710e1443ced5a903d7363f5482073811aa6715e21a3a97a5",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-profile-right-light.png": "bea5399bc7ba31491e437cb341250517b5290ebaf958d99473084e78242eb5b1",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-profile-skin.png": "f216c52935ac84fe4d57634a16bde51c8d03b2aa5774708dcc0b28b11864396b",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-left-profile-source.png": "3e23cc6e52e5ba3096257a066cd1decc10ac895d9d3b00057b4c8c819dd68bc1",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-left-clay.png": "3b720b5f35b4774ffda8b9ee1b2622275d4e2f521f0ce8aee4e0fd1b7162847b",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-left-left-light.png": "b419c80ff092a3d337b38c54653330c366f2a182c95b5a7f031967b8f5cc1b66",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-left-material.png": "4c6e134d0a05befbf79a4ec4feaaf92e5d80d9b274435e75e754233d4e501bb1",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-left-normals.png": "17718c2f5c4dbcb5aac940cdf2b6fb9d3beba9e7137799d0406fa1a39ba8d296",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-left-right-light.png": "1794381ae7cceca523bd5e2e046a4db7944d42056b5619be0ee6293684c3f64b",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-left-skin.png": "209f2c5a0aba2b81f3cd0ce6e6c86a23c67bbcdc7d7d935a3077c854cac64a33",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-left-source.png": "17718c2f5c4dbcb5aac940cdf2b6fb9d3beba9e7137799d0406fa1a39ba8d296",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-right-clay.png": "fe5b6acd53e0e24739e92108df4a88bace51b7a0d0b1aa6d54503dbbdb6d8917",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-right-left-light.png": "81d23cb64caa6edcc1b59667501bbbaea81d8094e530c238511e36e9f94a083e",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-right-material.png": "58f708bbe7cbf7b48809e92ee4fa942dbd052a94bdca2ca6cf22e65bd79ac59b",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-right-normals.png": "e6ed37635e0792dd8d19261ca9dc86d29d19d0915653202310d209f75acf0417",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-right-right-light.png": "315e9dfbcb7136d7b639b3e860c5281e7eb37daf663dd92d865bc88c495aaa40",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-right-skin.png": "ca54d1c2afbf91880f09994c77dc1b4f90614333e2d522abfc97272fb5faf54c",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-right-source.png": "e6ed37635e0792dd8d19261ca9dc86d29d19d0915653202310d209f75acf0417",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low30-clay.png": "fb3cb27cab1fcb50d467c55a3bfbe344e9c0845048fee41ba03de2fcb86ab18c",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low30-left-light.png": "b85fb2c1abad2b0549e5bc9a5a683786997b016595c468cf7b8d3ff7285ce054",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low30-material.png": "5ca257aede8eb410f244546644bd90c9c517ad1cba839ff425e549db08f0e487",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low30-normals.png": "7c684161c7fed192b2221144d684b056421ecc5212c299e2ae1602b219dd8aab",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low30-right-light.png": "7a77ee5d08be7458b41ac5bf3478d6d99d2040591dfd6049970bcfd2d0231b09",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low30-skin.png": "6d63d3dfc711cddd91d663384cec658420e092ed93ff4683b9ebd804664753ce",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low30-source.png": "7c684161c7fed192b2221144d684b056421ecc5212c299e2ae1602b219dd8aab",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low60-clay.png": "e39e73433b325857f2ff535a61884f1cdb50d3be8796f6614bfeb25cf46f1d65",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low60-left-light.png": "bb297d16864622944aefe6c180b66fdf411c7ea8e1e228443cd45aa421e00692",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low60-material.png": "5ca257aede8eb410f244546644bd90c9c517ad1cba839ff425e549db08f0e487",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low60-normals.png": "d73fb1c19698e2e7c19c04cb67bd4b199c765dadbd2e2b3d8d8b99ba592d6227",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low60-right-light.png": "d115495813de64e26b09fe26d2848ba1a40de9cc604275eeccbac207afb3cd98",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low60-skin.png": "6b944bb5b97f06dae0b4d2f97d940f384a74ac0b8fc1cb5c787252f31f3bb85c",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low60-source.png": "d73fb1c19698e2e7c19c04cb67bd4b199c765dadbd2e2b3d8d8b99ba592d6227"
+  }
+}

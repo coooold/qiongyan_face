@@ -1,0 +1,227 @@
+{
+  "version": 16,
+  "status": "final_for_integration",
+  "method": "Repair the low-frequency skin field on the scalp adjoining the pinnae.\n\nThe accepted pinnae, their narrow contact root, and every nonlocal texel are\nfixed. A scalp-only intrinsic colour extension uses the surrounding existing\nskin as its boundary. Only its smooth difference is baked into the atlas, so\nthe original fine-scale skin texture is retained. No geometry is written.\n",
+  "baseline_atlas_sha256": "8fedc960c8a253ce72b3ec4c8111f5582136be5ce90f98b4f979fa620cc5bcfb",
+  "output_atlas_sha256": "00bc2102c32c8939cb621795ce714b1f42d8711289587a46a43f6b7d6439edea",
+  "geometry_sha256": "cbd3ef44b927ce1b8dedd54d29b71b8a5ce67f31a3389fbd7d8dc6d8cd2092a8",
+  "baseline_geometry_sha256": "bac034c3e443fb055e346a5215f845418c88baa84dcb50ab43dbcff0c076bdc9",
+  "geometry_input_equals_v15": false,
+  "mirror_map_sha256": "82540857e8152d55e636dab719e8ba19017715703789d72954d02c869a07e748",
+  "geometry_written_by_this_script": false,
+  "source": "Existing v15 surrounding scalp colours only; original fine-grain atlas pixels retained by adding a low-frequency surface correction.",
+  "changed_texels": 234809,
+  "supported_texels": 342777,
+  "changed_outside_declared_support": 0,
+  "protected_pinna_texels": 443583,
+  "changed_protected_pinna_texels": 0,
+  "protected_pinna_l2": 14234,
+  "surface_support_l2": 4920,
+  "parameters": {
+    "geometry": "scripts/data/v16/ear-junction/final",
+    "outer_full_mm": 9.0,
+    "outer_zero_mm": 18.0,
+    "protect_mm": 0.6,
+    "inner_fade_mm": 1.6,
+    "lowpass_mm": 0.35,
+    "max_delta_rgb": 28.0
+  },
+  "pinna_definition": "Current anatomical ear-root loop in official canonical UV, then retain only the two welded-surface components containing physical ear seeds with |X-plane|>60mm and Y235..315mm/Z-25..65mm; exact bilateral pairing; add intrinsic0.6mm contact-root guard. The UV candidate alone is not semantic ownership.",
+  "pinna_root_uv": [
+    [
+      0.73,
+      0.616
+    ],
+    [
+      0.738,
+      0.646
+    ],
+    [
+      0.754,
+      0.668
+    ],
+    [
+      0.778,
+      0.681
+    ],
+    [
+      0.799,
+      0.681
+    ],
+    [
+      0.815,
+      0.674
+    ],
+    [
+      0.826,
+      0.662
+    ],
+    [
+      0.835,
+      0.649
+    ],
+    [
+      0.841,
+      0.633
+    ],
+    [
+      0.843,
+      0.614
+    ],
+    [
+      0.839,
+      0.592
+    ],
+    [
+      0.831,
+      0.567
+    ],
+    [
+      0.818,
+      0.546
+    ],
+    [
+      0.803,
+      0.53
+    ],
+    [
+      0.787,
+      0.526
+    ],
+    [
+      0.769,
+      0.538
+    ],
+    [
+      0.75,
+      0.562
+    ],
+    [
+      0.738,
+      0.588
+    ]
+  ],
+  "surface_colour_solver_residual": 6.750283665368784e-11,
+  "lowpass_solver_residual": 7.958078640513122e-13,
+  "field_delta_mirror_max_rgb": 0.0,
+  "atlas_correction_mirror_error": {
+    "samples": 8544,
+    "mean_absolute_rgb": 0.012688064947724342,
+    "p95_absolute_rgb": 0.04103851318359375,
+    "max_absolute_rgb": 0.08217620849609375
+  },
+  "actual_delta_absolute_rgb_percentiles": [
+    0.0,
+    0.0,
+    2.0,
+    14.0,
+    28.0,
+    28.0
+  ],
+  "support_distance_mm": [
+    0.6152728796005249,
+    17.999860763549805
+  ],
+  "outer_join": "C2 alpha and fixed outer scalp colour boundary; no rectangular image-space fill, uniform flat colour, or changed geometry.",
+  "limitations": [
+    "Scalp illumination is inferred continuously from nearby v15 skin, not measured new photographic albedo.",
+    "The narrow unchanged contact-root guard can retain natural ear attachment shading.",
+    "Opposite UV islands have quantization and bilinear resampling error."
+  ],
+  "pinna_connected_components": {
+    "components": [
+      {
+        "label": 0,
+        "nodes": 7052,
+        "retained": true,
+        "bbox_mm": [
+          [
+            58.688011169433594,
+            249.5034637451172,
+            8.377659797668457
+          ],
+          [
+            81.8028793334961,
+            301.7797546386719,
+            49.55235290527344
+          ]
+        ]
+      },
+      {
+        "label": 1,
+        "nodes": 25,
+        "retained": false,
+        "bbox_mm": [
+          [
+            2.303910493850708,
+            233.0826416015625,
+            -37.01827621459961
+          ],
+          [
+            3.8332602977752686,
+            255.53684997558594,
+            -25.990779876708984
+          ]
+        ]
+      },
+      {
+        "label": 2,
+        "nodes": 7052,
+        "retained": true,
+        "bbox_mm": [
+          [
+            -82.43807983398438,
+            249.5034637451172,
+            8.377659797668457
+          ],
+          [
+            -59.323211669921875,
+            301.7797546386719,
+            49.55235290527344
+          ]
+        ]
+      },
+      {
+        "label": 3,
+        "nodes": 25,
+        "retained": false,
+        "bbox_mm": [
+          [
+            -3.5156350135803223,
+            233.0826416015625,
+            -37.13530731201172
+          ],
+          [
+            -2.6421396732330322,
+            255.48330688476562,
+            -25.990779876708984
+          ]
+        ]
+      }
+    ],
+    "retained_components": 2,
+    "rejected_candidate_nodes": 50,
+    "central_posterior_support_nodes": 0
+  },
+  "bind_sha256": "5d0339c36098db5d649388663f2e18efc8c2f5af37a95a021e19388ad8133cfb",
+  "outer_seam_metrics": {
+    "last_half_mm_texels": 9843,
+    "last_half_mm_max_abs_rgb": 0.0,
+    "beyond_outer_distance_changed_texels": 0,
+    "envelope_evaluated_per_actual_uv_surface_point": true
+  },
+  "duration_seconds": 23.878654956817627,
+  "evidence_geometry_policy": "All old/new atlas panels use the same frozen v16 lower-lobule input geometry; they compare appearance only. Geometry change itself is audited separately by the ear-junction task.",
+  "final_self_check": {
+    "atlas_sha256_matches_report": true,
+    "nostril_supported_texels_changed": 0,
+    "whole_back_central_columns_200_to_312_max_rgb_difference": 0,
+    "pinna_supported_texels_changed": 0,
+    "reviewed_views": [
+      "whole back ownership and texture",
+      "whole left profile",
+      "left and right posterior ear closeups",
+      "left anterior ear closeup"
+    ]
+  }
+}

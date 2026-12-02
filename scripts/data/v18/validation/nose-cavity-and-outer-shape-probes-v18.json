@@ -1,0 +1,109 @@
+{
+  "source_fixed_semantic_cup_labels": "scripts/data/v15/nostril/final/nostril-support-v15.npz",
+  "source_sha256": "96451d3c8a0f5d744782ae7f65b35df07816b1fb62668a8f30bf20d9ba66a659",
+  "retained_anchor_counts": {
+    "deep_native": 26,
+    "tip_dorsum_native": 60,
+    "profile_native": 213,
+    "inside_native": 148,
+    "rim_native": 46
+  },
+  "visible_true_cavity": [
+    {
+      "view": "nose-low60",
+      "stage": "before",
+      "visible_true_cavity_pixels": 12354,
+      "visible_true_cavity_area_mm2": 83.13162231445314
+    },
+    {
+      "view": "nose-low60",
+      "stage": "after",
+      "visible_true_cavity_pixels": 10942,
+      "visible_true_cavity_area_mm2": 73.63009643554689
+    },
+    {
+      "view": "nose-low-left",
+      "stage": "before",
+      "visible_true_cavity_pixels": 8562,
+      "visible_true_cavity_area_mm2": 57.61477661132814
+    },
+    {
+      "view": "nose-low-left",
+      "stage": "after",
+      "visible_true_cavity_pixels": 7485,
+      "visible_true_cavity_area_mm2": 50.36750793457032
+    },
+    {
+      "view": "nose-low-right",
+      "stage": "before",
+      "visible_true_cavity_pixels": 8562,
+      "visible_true_cavity_area_mm2": 57.61477661132814
+    },
+    {
+      "view": "nose-low-right",
+      "stage": "after",
+      "visible_true_cavity_pixels": 7485,
+      "visible_true_cavity_area_mm2": 50.36750793457032
+    }
+  ],
+  "depth_probes": [
+    {
+      "side": 1,
+      "rim_controls": 23,
+      "deep_controls": 13,
+      "baseline_plane_normal": [
+        -0.7292743412738739,
+        0.5558615164210698,
+        -0.39896981053912617
+      ],
+      "before_deep_anchor_distance_to_rim_plane_mm": {
+        "count": 13,
+        "min": 0.8096077914589973,
+        "mean": 2.2026222534309983,
+        "p95": 3.8065702194949624,
+        "max": 4.0197791953375726
+      },
+      "after_deep_anchor_distance_to_rim_plane_mm": {
+        "count": 13,
+        "min": 0.8213907549719214,
+        "mean": 2.214405216943922,
+        "p95": 3.8183531830078863,
+        "max": 4.031562158850496
+      }
+    },
+    {
+      "side": -1,
+      "rim_controls": 23,
+      "deep_controls": 13,
+      "baseline_plane_normal": [
+        0.7292743313687899,
+        0.5558615275056834,
+        -0.3989698132010145
+      ],
+      "before_deep_anchor_distance_to_rim_plane_mm": {
+        "count": 13,
+        "min": 0.8096076646996186,
+        "mean": 2.2026223463381895,
+        "p95": 3.806570404046082,
+        "max": 4.019779392560109
+      },
+      "after_deep_anchor_distance_to_rim_plane_mm": {
+        "count": 13,
+        "min": 0.8213906146588326,
+        "mean": 2.2144052962974037,
+        "p95": 3.8183533540052967,
+        "max": 4.031562342519323
+      }
+    }
+  ],
+  "full_legacy_profile_changed_controls": 44,
+  "protected_outer_nasal_profile_controls": 162,
+  "authorized_subnasal_profile_change_mm": {
+    "count": 213,
+    "min": 0.0,
+    "mean": 0.029409505391905587,
+    "p95": 0.20270049571990956,
+    "max": 0.5132555961608887
+  },
+  "limits": "Cup semantic rim is a fixed interior label boundary, not a claim that it equals every apparent outer nostril lip. New nostril rim shape is permitted; nasal outer profile, deep vestibule and tip/dorsum remain protected."
+}

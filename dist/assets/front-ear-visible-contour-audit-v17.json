@@ -1,0 +1,611 @@
+{
+  "version": 17,
+  "status": "pass",
+  "checks": {
+    "original_source_hash_matches": true,
+    "same_fixed_front_camera": true,
+    "exact_background_occupancy_encoding": true,
+    "one_ordered_exterior_curve_per_render": true,
+    "published_baseline_native_hash_matches": true,
+    "author_renders_match_current_binary_mesh_coverage": true,
+    "whole_visible_arc_rmse_improves": true,
+    "actual_attachment_notch_rmse_improves": true,
+    "attachment_improves_at_all_tested_photo_thresholds": true,
+    "outer_lobule_guard_within_photo_uncertainty": true,
+    "lower_face_guard_within_photo_uncertainty": true,
+    "current_solver_correspondences_on_actual_visible_silhouette": true
+  },
+  "candidate_native_sha256": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+  "candidate_bind_sha256": "f2e0fdc3cfb38e6eec78cd358b70c6aa01bc95a621235ec44586cc7f1b21af43",
+  "baseline_native_sha256": "cbd3ef44b927ce1b8dedd54d29b71b8a5ce67f31a3389fbd7d8dc6d8cd2092a8",
+  "reference_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+  "reference_definition_sha256": "fd32a7a7e309eb387fd8f09fa6a647e16b8dc303f2322974f14d2a3cd0edf80c",
+  "audit_script_sha256": "0d6be6a8dba8baf5cf6a3fae21e18aa8d43c12d70ea3dd072ff4581873ced36c",
+  "renderer_script_sha256": "30cf7d3ca12b6879f5469d31d306ba79accaac594aee126fdd2846cdad38fefa",
+  "raster_backend_sha256": "859bf1890cb78198f632d25c2f3461d1c35d0333e69d5719c2874bfe5372b6f9",
+  "stencil_sha256": "98e33aa63725ce1c02de46a5f52528c77572d723c209408a29accb7057043518",
+  "topology_sha256": "f72b3a22ef4d68211380bfe858b5fe71133a1d32341b12a1a3dc5fceeb88b97f",
+  "fixed_render_camera_sha256": "23956afedffff4dc6b76a44e8dbb969bb14f97b1b54ad60a445a069e8017fe1c",
+  "source_coordinate_definition": {
+    "crop_xyxy": [
+      132.0,
+      246.0,
+      204.0,
+      318.0
+    ],
+    "render_size": [
+      512,
+      512
+    ],
+    "render_pixels_per_source_pixel": 7.111111111111111,
+    "mapping": "Renderer adds +0.5 before sampling pixel centers; contourpy pixel-grid coordinates divided by factor plus crop origin restore original 0..511 source centers."
+  },
+  "measurement_definition": {
+    "source": "Original 512-pixel photo, original-grid marching squares. Main level210; levels190..230 show threshold sensitivity.",
+    "targets": "256 points sampled uniformly in polyline arclength per threshold; correlated interpolation, not 256 independent observations.",
+    "predicted": "Independently reconstruct S2 from frozen native binaries, rasterize complete topology, then use face_id>=0 exterior occupancy boundary. Nearest line segment on that one connected exterior; no depth tolerance and no internal contours.",
+    "direction": "photo-to-render directed contour distance; same method and thresholds for v16 and candidate.",
+    "notch_roi_xyxy": [
+      178,
+      283,
+      187,
+      290
+    ],
+    "photo_uncertainty_px": 0.75
+  },
+  "raster_uncertainty": {
+    "anti_aliasing": false,
+    "half_render_pixel_in_source_px": 0.0703125,
+    "half_render_pixel_diagonal_in_source_px": 0.09943689110435826,
+    "solver_correspondence_max_tolerance_source_px": 0.28125,
+    "note": "Raster boundary is quantized at the render resolution. Half-pixel diagonal describes boundary localization scale, not a complete statistical confidence interval."
+  },
+  "results": {
+    "before": {
+      "render": {
+        "file": "scripts/data/v17/ear-junction/final/0-v16-clay.png",
+        "sha256": "2963e44c56aec913e56a3595078c09766a4a934b90ade4db89c246ce03a23af8",
+        "native_sha256": "cbd3ef44b927ce1b8dedd54d29b71b8a5ce67f31a3389fbd7d8dc6d8cd2092a8",
+        "occupied_pixels": 111989,
+        "external_vertices": 856,
+        "all_foreground_gray_at_most_230": true,
+        "exact_background_rgb": [
+          244,
+          244,
+          244
+        ],
+        "independent_mesh_coverage_mask_file": "scripts/data/v17/validation/front-coverage-v16.png",
+        "independent_mesh_coverage_mask_sha256": "2ab9527512a9fe683ec01d538e9e7e8b68d3a3b35ceeb957d34e3002f846fa51",
+        "author_render_vs_independent_mesh_coverage_different_pixels": 0
+      },
+      "photo_threshold_metrics": {
+        "190": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 1.0663385180852358,
+            "p95_px": 2.684028929057036,
+            "max_px": 3.2186326689080382
+          },
+          "attachment_notch": {
+            "resampled_points": 53,
+            "rmse_px": 2.1665321948089096,
+            "p95_px": 3.170386911455761,
+            "max_px": 3.2186326689080382
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.44040552886501433,
+            "p95_px": 0.8223409167065389,
+            "max_px": 0.888385635532483
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.2134821279889719,
+            "p95_px": 0.3802947460434016,
+            "max_px": 0.40367139503061367
+          }
+        },
+        "200": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 0.9806746147255322,
+            "p95_px": 2.4945497250251063,
+            "max_px": 3.1129608361152608
+          },
+          "attachment_notch": {
+            "resampled_points": 52,
+            "rmse_px": 2.0322738010279404,
+            "p95_px": 3.065481700529476,
+            "max_px": 3.1129608361152608
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.4141678869996679,
+            "p95_px": 0.7026938783183799,
+            "max_px": 0.7676471374197085
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.10244973010535338,
+            "p95_px": 0.16960461823070727,
+            "max_px": 0.1742648185922917
+          }
+        },
+        "210": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 0.9134568410526597,
+            "p95_px": 2.3448057339441375,
+            "max_px": 3.0053975891326403
+          },
+          "attachment_notch": {
+            "resampled_points": 51,
+            "rmse_px": 1.9025997053158776,
+            "p95_px": 2.9584627475537806,
+            "max_px": 3.0053975891326403
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.4230174035280406,
+            "p95_px": 0.6086778273472657,
+            "max_px": 0.6329082615242068
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.18969752896131786,
+            "p95_px": 0.29631462027534783,
+            "max_px": 0.3317702613881956
+          }
+        },
+        "220": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 0.861950766532942,
+            "p95_px": 2.1642354012960343,
+            "max_px": 2.898510765607131
+          },
+          "attachment_notch": {
+            "resampled_points": 50,
+            "rmse_px": 1.7665715166781857,
+            "p95_px": 2.8466742963856415,
+            "max_px": 2.898510765607131
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.4698689914831498,
+            "p95_px": 0.7271270830629644,
+            "max_px": 0.7896684440755779
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.3339033969231784,
+            "p95_px": 0.4483776530894883,
+            "max_px": 0.4792357465539112
+          }
+        },
+        "230": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 0.8305797471976722,
+            "p95_px": 2.0171842519826466,
+            "max_px": 2.7898271268403527
+          },
+          "attachment_notch": {
+            "resampled_points": 49,
+            "rmse_px": 1.6203126835275363,
+            "p95_px": 2.6946999947570247,
+            "max_px": 2.7898271268403527
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.5495879102519237,
+            "p95_px": 0.8964646319488436,
+            "max_px": 0.9551704232962269
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.49606483295046533,
+            "p95_px": 0.662877880211315,
+            "max_px": 0.6975806174464689
+          }
+        }
+      }
+    },
+    "after": {
+      "render": {
+        "file": "scripts/data/v17/ear-junction/final/0-v17-clay.png",
+        "sha256": "515b56bec5c99b7bdaa6bf4201e47ee39576948a894daf7c905abe4b3819c1ed",
+        "native_sha256": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+        "occupied_pixels": 111603,
+        "external_vertices": 856,
+        "all_foreground_gray_at_most_230": true,
+        "exact_background_rgb": [
+          244,
+          244,
+          244
+        ],
+        "independent_mesh_coverage_mask_file": "scripts/data/v17/validation/front-coverage-v17.png",
+        "independent_mesh_coverage_mask_sha256": "cdbe75b7c9be32acef86e08e4a1e0b10387aa9dabc961c6a431b11322bf4d2ac",
+        "author_render_vs_independent_mesh_coverage_different_pixels": 0
+      },
+      "photo_threshold_metrics": {
+        "190": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 0.6406674893371465,
+            "p95_px": 1.5857307106360072,
+            "max_px": 2.030015521734373
+          },
+          "attachment_notch": {
+            "resampled_points": 53,
+            "rmse_px": 1.1965141654292673,
+            "p95_px": 1.9916905549292887,
+            "max_px": 2.030015521734373
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.4679343371140564,
+            "p95_px": 0.8320492774741015,
+            "max_px": 0.888385635532483
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.20720728585589016,
+            "p95_px": 0.3802947460434016,
+            "max_px": 0.40367139503061367
+          }
+        },
+        "200": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 0.5525244688581461,
+            "p95_px": 1.4019775011149735,
+            "max_px": 1.927251327384888
+          },
+          "attachment_notch": {
+            "resampled_points": 52,
+            "rmse_px": 1.0728557135353214,
+            "p95_px": 1.8828665191213638,
+            "max_px": 1.927251327384888
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.3766770668513728,
+            "p95_px": 0.7147124439305224,
+            "max_px": 0.7676471374197085
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.17599642888979541,
+            "p95_px": 0.3067451375436612,
+            "max_px": 0.31642058717275356
+          }
+        },
+        "210": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 0.49347402697080256,
+            "p95_px": 1.2280230771677088,
+            "max_px": 1.8244382753301187
+          },
+          "attachment_notch": {
+            "resampled_points": 51,
+            "rmse_px": 0.9601128311137724,
+            "p95_px": 1.7737521099114613,
+            "max_px": 1.8244382753301187
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.3068070254939648,
+            "p95_px": 0.5937625740361625,
+            "max_px": 0.6370415379484787
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.2823908582230165,
+            "p95_px": 0.45246219293942824,
+            "max_px": 0.4829019549886766
+          }
+        },
+        "220": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 0.4682252995883487,
+            "p95_px": 1.06353565414802,
+            "max_px": 1.7236147443085224
+          },
+          "attachment_notch": {
+            "resampled_points": 50,
+            "rmse_px": 0.8548101457156183,
+            "p95_px": 1.661478359826354,
+            "max_px": 1.7236147443085224
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.2746890670295606,
+            "p95_px": 0.4755680549056308,
+            "max_px": 0.5245132276784922
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.4247965748024552,
+            "p95_px": 0.6105379376573256,
+            "max_px": 0.6455519520777581
+          }
+        },
+        "230": {
+          "whole_lobule_root_arc": {
+            "resampled_points": 256,
+            "rmse_px": 0.48820932750778223,
+            "p95_px": 0.905106062872089,
+            "max_px": 1.6254676249966682
+          },
+          "attachment_notch": {
+            "resampled_points": 49,
+            "rmse_px": 0.7625419286103281,
+            "p95_px": 1.5064900203098417,
+            "max_px": 1.6254676249966682
+          },
+          "outer_lobule_guard": {
+            "resampled_points": 106,
+            "rmse_px": 0.2994662033958745,
+            "p95_px": 0.47333923650728565,
+            "max_px": 0.5003583588996948
+          },
+          "lower_face_guard": {
+            "resampled_points": 45,
+            "rmse_px": 0.5850111859631821,
+            "p95_px": 0.8031963212673805,
+            "max_px": 0.8179458337636555
+          }
+        }
+      }
+    }
+  },
+  "solver_diagnostic_comparison": {
+    "before": {
+      "same_solver_targets_actual_raster_metrics": {
+        "whole_lobule_root_arc": {
+          "resampled_points": 84,
+          "rmse_px": 0.9793923610206114,
+          "p95_px": 2.463120104771853,
+          "max_px": 3.1317908510446695
+        },
+        "attachment_notch": {
+          "resampled_points": 17,
+          "rmse_px": 2.02837426031546,
+          "p95_px": 3.030395776872539,
+          "max_px": 3.1317908510446695
+        },
+        "outer_lobule_guard": {
+          "resampled_points": 35,
+          "rmse_px": 0.43518202806828704,
+          "p95_px": 0.6311923199191102,
+          "max_px": 0.7763057368069518
+        },
+        "lower_face_guard": {
+          "resampled_points": 14,
+          "rmse_px": 0.12112467164301882,
+          "p95_px": 0.21378787146132466,
+          "max_px": 0.22465800380857104
+        }
+      },
+      "solver_correspondence_distance_to_visible_silhouette": {
+        "resampled_points": 84,
+        "rmse_px": 0.03674502307583486,
+        "p95_px": 0.0688806733512358,
+        "max_px": 0.08286407592029854
+      },
+      "worst_correspondences": [
+        {
+          "target": [
+            172.50894329306252,
+            283.1173807465614
+          ],
+          "solver_correspondence": [
+            172.59441201981195,
+            283.03191201981195
+          ],
+          "actual_visible_correspondence": [
+            172.53581826981195,
+            283.09050576981195
+          ],
+          "solver_distance_px": 0.12087103252783805,
+          "actual_raster_distance_px": 0.03800695660753951,
+          "solver_point_distance_to_visible_silhouette_px": 0.08286407592029854
+        },
+        {
+          "target": [
+            172.02800200399145,
+            282.66534496661006
+          ],
+          "solver_correspondence": [
+            172.12792348530076,
+            282.56542348530076
+          ],
+          "actual_visible_correspondence": [
+            172.06932973530076,
+            282.62401723530076
+          ],
+          "solver_distance_px": 0.14131031404003452,
+          "actual_raster_distance_px": 0.05844623811973598,
+          "solver_point_distance_to_visible_silhouette_px": 0.08286407592029854
+        },
+        {
+          "target": [
+            180.45949299685833,
+            285.91683828101554
+          ],
+          "solver_correspondence": [
+            180.125,
+            287.1875
+          ],
+          "actual_visible_correspondence": [
+            179.953125,
+            287.1328125
+          ],
+          "solver_distance_px": 1.3139508244374294,
+          "actual_raster_distance_px": 1.3171946892836977,
+          "solver_point_distance_to_visible_silhouette_px": 0.08286407592029854
+        },
+        {
+          "target": [
+            174.17103054316775,
+            284.1850103754584
+          ],
+          "solver_correspondence": [
+            174.125,
+            284.4375
+          ],
+          "actual_visible_correspondence": [
+            173.97098920931307,
+            284.3850517093131
+          ],
+          "solver_distance_px": 0.25665116677211525,
+          "actual_raster_distance_px": 0.2829011673724996,
+          "solver_point_distance_to_visible_silhouette_px": 0.07181553246425873
+        },
+        {
+          "target": [
+            179.79850763669526,
+            285.93723878826563
+          ],
+          "solver_correspondence": [
+            179.75,
+            287.0625
+          ],
+          "actual_visible_correspondence": [
+            179.53125,
+            286.9921875
+          ],
+          "solver_distance_px": 1.12630625739701,
+          "actual_raster_distance_px": 1.0882754379117179,
+          "solver_point_distance_to_visible_silhouette_px": 0.0703125
+        }
+      ]
+    },
+    "after": {
+      "same_solver_targets_actual_raster_metrics": {
+        "whole_lobule_root_arc": {
+          "resampled_points": 84,
+          "rmse_px": 0.550924442690915,
+          "p95_px": 1.3199759564515052,
+          "max_px": 1.9769757608211893
+        },
+        "attachment_notch": {
+          "resampled_points": 17,
+          "rmse_px": 1.066150143534811,
+          "p95_px": 1.8211179459757558,
+          "max_px": 1.9769757608211893
+        },
+        "outer_lobule_guard": {
+          "resampled_points": 35,
+          "rmse_px": 0.376027505322695,
+          "p95_px": 0.6592079347659704,
+          "max_px": 0.7763057368069518
+        },
+        "lower_face_guard": {
+          "resampled_points": 14,
+          "rmse_px": 0.2041023374925529,
+          "p95_px": 0.3317776727860853,
+          "max_px": 0.4068085054830623
+        }
+      },
+      "solver_correspondence_distance_to_visible_silhouette": {
+        "resampled_points": 84,
+        "rmse_px": 0.038421038370981396,
+        "p95_px": 0.07181553246425873,
+        "max_px": 0.09391261937633834
+      },
+      "worst_correspondences": [
+        {
+          "target": [
+            186.404851489944,
+            291.17187077223116
+          ],
+          "solver_correspondence": [
+            186.3125,
+            291.25
+          ],
+          "actual_visible_correspondence": [
+            186.2109375,
+            291.17187077223116
+          ],
+          "solver_distance_px": 0.12096682986105568,
+          "actual_raster_distance_px": 0.19391398994400788,
+          "solver_point_distance_to_visible_silhouette_px": 0.09391261937633834
+        },
+        {
+          "target": [
+            187.63106207993903,
+            294.9310362120973
+          ],
+          "solver_correspondence": [
+            187.8125,
+            294.875
+          ],
+          "actual_visible_correspondence": [
+            187.8984375,
+            294.9310362120973
+          ],
+          "solver_distance_px": 0.1898941176083792,
+          "actual_raster_distance_px": 0.26737542006097215,
+          "solver_point_distance_to_visible_silhouette_px": 0.0859375
+        },
+        {
+          "target": [
+            179.79850763669526,
+            285.93723878826563
+          ],
+          "solver_correspondence": [
+            179.79850763669526,
+            286.0625
+          ],
+          "actual_visible_correspondence": [
+            179.79850763669526,
+            286.1484375
+          ],
+          "solver_distance_px": 0.12526121173436877,
+          "actual_raster_distance_px": 0.21119871173436877,
+          "solver_point_distance_to_visible_silhouette_px": 0.0859375
+        },
+        {
+          "target": [
+            168.63430923184302,
+            279.5542138610271
+          ],
+          "solver_correspondence": [
+            168.68801154643506,
+            279.50051154643506
+          ],
+          "actual_visible_correspondence": [
+            168.7734375,
+            279.5542138610271
+          ],
+          "solver_distance_px": 0.07594654162689565,
+          "actual_raster_distance_px": 0.13912826815698054,
+          "solver_point_distance_to_visible_silhouette_px": 0.08286407592029854
+        },
+        {
+          "target": [
+            170.4606706465701,
+            281.46742658051795
+          ],
+          "solver_correspondence": [
+            170.49529861354404,
+            281.43279861354404
+          ],
+          "actual_visible_correspondence": [
+            170.54607986354404,
+            281.38201736354404
+          ],
+          "solver_distance_px": 0.04897134053193786,
+          "actual_raster_distance_px": 0.12078687299619659,
+          "solver_point_distance_to_visible_silhouette_px": 0.07181553246425873
+        }
+      ]
+    }
+  },
+  "scope": "Actual visible front silhouette only. Global mesh safety, bilateral anatomy, side/back silhouette and runtime/export checks are separate.",
+  "overlay_sha256": "327fdbcce57b15dbd0b64cb1cde2cdddbb03bcfdd7a2f8c94a61e3d3942620c9"
+}

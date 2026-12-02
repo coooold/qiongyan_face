@@ -1,0 +1,17 @@
+GNM Head Studio uses Google GNM Head 3.0 and the GNM JavaScript forward-function
+implementation from Google XR Blocks.
+
+Copyright 2026 Google LLC and respective XR Blocks contributors.
+Licensed under the Apache License, Version 2.0.
+See vendor/LICENSE-GNM.txt and vendor/LICENSE-XRBlocks.txt.
+
+The supplied interface, multi-view fitting, reference texture baking, local
+shape controls, GLB export, and compatibility renderer are modifications and
+additions for this head study. The upstream model is not represented as a
+photograph reconstruction or texture model.
+
+Three.js is copyright its contributors, under the MIT license.
+See vendor/LICENSE-Three.txt.
+
+The uploaded reference portrait remains user-supplied content and is not
+covered by the upstream software licenses.

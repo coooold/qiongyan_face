@@ -1,0 +1,709 @@
+{
+  "version": 18,
+  "status": "pass",
+  "checks": {
+    "canthus_actual_support_matches_independent_anatomy": true,
+    "canthus_actual_native_bind_increment_agree": true,
+    "canthus_actual_support_disjoint_from_other_proposals": true,
+    "nose_actual_support_matches_independent_anatomy": true,
+    "nose_actual_native_bind_increment_agree": true,
+    "nose_actual_support_disjoint_from_other_proposals": true,
+    "eye-position_actual_support_matches_independent_anatomy": true,
+    "eye-position_actual_native_bind_increment_agree": true,
+    "eye-position_actual_support_disjoint_from_other_proposals": true,
+    "actual_merged_native_equals_three_disjoint_proposals": true,
+    "actual_merged_bind_equals_three_disjoint_proposals": true,
+    "actual_merged_atlas_equals_only_nasal_proposal": true,
+    "same_atlas_dimensions": true,
+    "all_actual_changed_texels_have_skin_material_uv_ownership": true,
+    "all_actual_changed_texels_map_to_canthus_or_nose": true,
+    "complete_ears_and_root_atlas_pixels_preserved": true,
+    "complete_eleven_mouth_rings_atlas_pixels_preserved": true,
+    "inner_eye_skin_atlas_pixels_preserved": true,
+    "actual_changed_texels_equal_declared_exact_mask": true,
+    "actual_changes_inside_declared_uv_support": true,
+    "proposal_rgb_values_match_current_atlas": true,
+    "atlas_source_geometry_hash_verified": true,
+    "merged_actual_baked_surface_is_exactly_unchanged": true,
+    "atlas_support_bound_to_frozen_base_texture": true,
+    "bilateral_actual_uv_correction_agrees_with_quantization": true,
+    "profile_visible_iris_edges_improve_for_both_uv_radius_thresholds": true,
+    "both_original_front_iris_axes_move_less_than_one_source_pixel": true,
+    "all_six_original_profile_rows_have_visible_iris_after": true,
+    "original_cameras_preserved": true,
+    "original_identity_preserved": true,
+    "original_expression_preserved": true,
+    "original_referencePolicy_preserved": true,
+    "original_referenceFile_preserved": true,
+    "eyeTextureFile_preserved": true,
+    "eyeStudioTextureFile_preserved": true,
+    "eyeAppearanceFile_preserved": true,
+    "original_model_uv_reference_and_runtime_modules_unchanged": true,
+    "independent_neutral_visual_review_bound_to_actual_assets": true
+  },
+  "candidate_native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+  "candidate_bind_sha256": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292",
+  "atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "runtime_hashes": {
+    "dist/vendor/EyeGaze.js": "1193098b9b52c2d69c18badbd9e4a161ede268ae0ed37674fe32148ff750c7b0",
+    "dist/vendor/EyeAppearance.js": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2",
+    "dist/vendor/EyelashGeometry.js": "347ede81b2a3f6312cbbefc30cd7cd3bddb70edca9f2f7790b6d7d33a88bb482",
+    "dist/vendor/GNMModel.js": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f",
+    "dist/vendor/SubdivisionSurface.js": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652",
+    "dist/vendor/SymmetricDeformation.js": "a2ed988db98deabfe935304abbfc8bba83866bfee26cbdcc4e64f7ef36d987d8",
+    "dist/app.js": "3198c1619c76b6849a16d89304efe009f3b94751c2aee13c3408782a61391624"
+  },
+  "audit_script_sha256": "7cb768afdec94ac924cdf1498cbba652735e409a4af80e83d9c4cbd6d8654562",
+  "parts": {
+    "canthus": {
+      "native_sha256": "c9046b2d5df5b55d6ae9043e02d4ca5c44bf814843faf66e88c15d1538b311df",
+      "bind_sha256": "bda202e71c8eb288a507a209b094a2f548ed948223e7b2169f7bd0384f617068",
+      "actual_native_or_bind_controls": 160
+    },
+    "nose": {
+      "native_sha256": "7ae234127c5a2f4f8e1c320fce075d2b00c604185fbffc327c938cac0fc90855",
+      "bind_sha256": "614fde73d034709b0f23332f0abc3f65908f0fb20ba34b7be49fcbb0de8344be",
+      "actual_native_or_bind_controls": 236
+    },
+    "eye-position": {
+      "native_sha256": "90b741707155f5c9d3986ebd702a082cc29b67339f231daefcb291683373955d",
+      "bind_sha256": "75f52da0c9cbcef051f38e20cde3733d9b96750a8bc27d426583799ff26afdc0",
+      "actual_native_or_bind_controls": 1542
+    }
+  },
+  "actual_changed_native_or_bind_controls": 1938,
+  "atlas_locality": {
+    "version": 18,
+    "status": "pass",
+    "checks": {
+      "same_atlas_dimensions": true,
+      "all_actual_changed_texels_have_skin_material_uv_ownership": true,
+      "all_actual_changed_texels_map_to_canthus_or_nose": true,
+      "complete_ears_and_root_atlas_pixels_preserved": true,
+      "complete_eleven_mouth_rings_atlas_pixels_preserved": true,
+      "inner_eye_skin_atlas_pixels_preserved": true,
+      "actual_changed_texels_equal_declared_exact_mask": true,
+      "actual_changes_inside_declared_uv_support": true,
+      "proposal_rgb_values_match_current_atlas": true,
+      "atlas_source_geometry_hash_verified": true,
+      "merged_actual_baked_surface_is_exactly_unchanged": true,
+      "atlas_support_bound_to_frozen_base_texture": true,
+      "bilateral_actual_uv_correction_agrees_with_quantization": true
+    },
+    "candidate_native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+    "atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+    "baseline_atlas_sha256": "9cb25520ccff2e920fda0e67ca6d804285108aea69fdf9f7e7875898b0c8d726",
+    "changed_skin_texels": 17249,
+    "max_rgb_delta": 16,
+    "actual_changed_skin_position_bounds_m": {
+      "min": [
+        -0.01177273504436016,
+        0.25143498182296753,
+        0.12321975082159042
+      ],
+      "max": [
+        0.011141806840896606,
+        0.2600637376308441,
+        0.13787046074867249
+      ]
+    },
+    "actual_changed_canthus_texels": 0,
+    "actual_changed_nose_texels": 17249,
+    "bilateral_correction_rgb_error": {
+      "count": 52368,
+      "min": 0.0,
+      "mean": 0.011634803964228061,
+      "p95": 0.040981203317187465,
+      "max": 0.9573296010494232
+    },
+    "support": {
+      "path": "scripts/data/v18/nose/final/atlas-change-mask-v18.npz",
+      "sha256": "8da4f98666fa9fdbe385184be0c6a1244758a35db1d7f0f82ac7095e81e8ccd5",
+      "surface_vertices": 5186,
+      "declared_uv_pixels": 28446
+    },
+    "audit_script_sha256": "7cb768afdec94ac924cdf1498cbba652735e409a4af80e83d9c4cbd6d8654562",
+    "scope": "Original official material-0 UV inverse mapping on the actual candidate S2 surface, complete oral ring and ear-root UV preservation, exact pixel comparison, and reflected actual UV correction sampling. Eye materials use their separate unchanged atlas. This mechanical report is complemented by independent white-clay/skin visual review."
+  },
+  "eye_source_measurement": {
+    "version": 18,
+    "candidate_native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+    "original_reference_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "observation_file": "scripts/data/v18/eye-position/final/source-observations-v18.json",
+    "observation_sha256": "fd3c66e3ced39abc899aa2903be8bc2eec3a0f69738b78d35882e0293ffda2fb",
+    "views": {
+      "before": {
+        "0": {
+          "1.0": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                null,
+                null
+              ],
+              [
+                225.0,
+                320.1875,
+                333.0546875
+              ],
+              [
+                227.0,
+                315.6171875,
+                333.1953125
+              ],
+              [
+                229.0,
+                314.421875,
+                333.125
+              ],
+              [
+                231.0,
+                313.7890625,
+                332.5625
+              ],
+              [
+                233.0,
+                314.9140625,
+                331.4375
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              323.983086540857,
+              229.84755893435477
+            ],
+            "visible_iris_area_source_px2": 178.6014404296875,
+            "visible_complete_eye_area_source_px2": 248.20587158203125
+          },
+          "1.03": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                null,
+                null
+              ],
+              [
+                225.0,
+                320.1875,
+                333.40625
+              ],
+              [
+                227.0,
+                315.6171875,
+                333.546875
+              ],
+              [
+                229.0,
+                314.421875,
+                333.40625
+              ],
+              [
+                231.0,
+                313.5078125,
+                332.9140625
+              ],
+              [
+                233.0,
+                314.84375,
+                331.7890625
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              324.10615632595193,
+              229.8578865531326
+            ],
+            "visible_iris_area_source_px2": 183.0706787109375,
+            "visible_complete_eye_area_source_px2": 248.20587158203125
+          }
+        },
+        "1": {
+          "1.0": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                null,
+                null
+              ],
+              [
+                225.0,
+                217.1953125,
+                232.3125
+              ],
+              [
+                227.0,
+                216.140625,
+                232.8046875
+              ],
+              [
+                229.0,
+                215.6484375,
+                232.875
+              ],
+              [
+                231.0,
+                215.578125,
+                232.5234375
+              ],
+              [
+                233.0,
+                216.6328125,
+                231.75
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              224.3295334213351,
+              229.9332158062317
+            ],
+            "visible_iris_area_source_px2": 170.40948486328125,
+            "visible_complete_eye_area_source_px2": 251.325439453125
+          },
+          "1.03": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                null,
+                null
+              ],
+              [
+                225.0,
+                217.1953125,
+                232.3125
+              ],
+              [
+                227.0,
+                216.140625,
+                233.15625
+              ],
+              [
+                229.0,
+                215.6484375,
+                233.296875
+              ],
+              [
+                231.0,
+                215.3671875,
+                232.9453125
+              ],
+              [
+                233.0,
+                216.421875,
+                232.171875
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              224.50223708568407,
+              229.94817039844853
+            ],
+            "visible_iris_area_source_px2": 175.2593994140625,
+            "visible_complete_eye_area_source_px2": 251.325439453125
+          }
+        },
+        "2": {
+          "1.0": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                121.0234375,
+                124.4375
+              ],
+              [
+                225.0,
+                121.08333333333333,
+                127.43229166666667
+              ],
+              [
+                227.0,
+                121.5625,
+                127.55208333333334
+              ],
+              [
+                229.0,
+                122.40104166666667,
+                127.671875
+              ],
+              [
+                231.0,
+                123.77864583333334,
+                127.55208333333334
+              ],
+              [
+                233.0,
+                null,
+                null
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              124.5225030914465,
+              226.98044792043672
+            ],
+            "visible_iris_area_source_px2": 49.56146240234375,
+            "visible_complete_eye_area_source_px2": 68.13400607638889
+          },
+          "1.03": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                121.0234375,
+                124.4375
+              ],
+              [
+                225.0,
+                121.08333333333333,
+                127.73177083333334
+              ],
+              [
+                227.0,
+                121.5625,
+                127.8515625
+              ],
+              [
+                229.0,
+                122.40104166666667,
+                127.97135416666667
+              ],
+              [
+                231.0,
+                123.77864583333334,
+                127.55208333333334
+              ],
+              [
+                233.0,
+                null,
+                null
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              124.63702036355069,
+              227.00008599349576
+            ],
+            "visible_iris_area_source_px2": 51.38750542534722,
+            "visible_complete_eye_area_source_px2": 68.13400607638889
+          }
+        }
+      },
+      "after": {
+        "0": {
+          "1.0": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                null,
+                null
+              ],
+              [
+                225.0,
+                319.484375,
+                333.0546875
+              ],
+              [
+                227.0,
+                314.421875,
+                333.1953125
+              ],
+              [
+                229.0,
+                313.296875,
+                333.125
+              ],
+              [
+                231.0,
+                313.7890625,
+                332.5625
+              ],
+              [
+                233.0,
+                314.9140625,
+                331.4375
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              323.6103432501101,
+              230.23894394812152
+            ],
+            "visible_iris_area_source_px2": 202.124267578125,
+            "visible_complete_eye_area_source_px2": 378.678955078125
+          },
+          "1.03": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                null,
+                null
+              ],
+              [
+                225.0,
+                319.484375,
+                333.40625
+              ],
+              [
+                227.0,
+                314.421875,
+                333.546875
+              ],
+              [
+                229.0,
+                312.9453125,
+                333.40625
+              ],
+              [
+                231.0,
+                313.5078125,
+                332.9140625
+              ],
+              [
+                233.0,
+                314.5625,
+                331.7890625
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              323.64321095401846,
+              230.3831936949627
+            ],
+            "visible_iris_area_source_px2": 212.77825927734375,
+            "visible_complete_eye_area_source_px2": 378.678955078125
+          }
+        },
+        "1": {
+          "1.0": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                null,
+                null
+              ],
+              [
+                225.0,
+                215.6484375,
+                229.7109375
+              ],
+              [
+                227.0,
+                212.6953125,
+                229.9921875
+              ],
+              [
+                229.0,
+                212.203125,
+                230.1328125
+              ],
+              [
+                231.0,
+                212.765625,
+                229.78125
+              ],
+              [
+                233.0,
+                213.8203125,
+                229.0078125
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              221.4583340149453,
+              230.32360080059414
+            ],
+            "visible_iris_area_source_px2": 188.8846435546875,
+            "visible_complete_eye_area_source_px2": 367.01641845703125
+          },
+          "1.03": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                null,
+                null
+              ],
+              [
+                225.0,
+                215.6484375,
+                230.1328125
+              ],
+              [
+                227.0,
+                212.6953125,
+                230.4140625
+              ],
+              [
+                229.0,
+                211.9921875,
+                230.484375
+              ],
+              [
+                231.0,
+                212.625,
+                230.203125
+              ],
+              [
+                233.0,
+                213.609375,
+                229.4296875
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              221.590761857063,
+              230.46435252049943
+            ],
+            "visible_iris_area_source_px2": 198.96514892578125,
+            "visible_complete_eye_area_source_px2": 367.01641845703125
+          }
+        },
+        "2": {
+          "1.0": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                115.39322916666667,
+                121.68229166666667
+              ],
+              [
+                225.0,
+                115.51302083333333,
+                121.86197916666667
+              ],
+              [
+                227.0,
+                115.9921875,
+                121.921875
+              ],
+              [
+                229.0,
+                116.95052083333333,
+                122.04166666666667
+              ],
+              [
+                231.0,
+                118.44791666666667,
+                121.98177083333334
+              ],
+              [
+                233.0,
+                120.125,
+                121.7421875
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              119.04931951915415,
+              226.41771571536316
+            ],
+            "visible_iris_area_source_px2": 63.025390625,
+            "visible_complete_eye_area_source_px2": 138.15145534939236
+          },
+          "1.03": {
+            "visible_iris_rows_px": [
+              [
+                223.0,
+                115.39322916666667,
+                121.98177083333334
+              ],
+              [
+                225.0,
+                115.51302083333333,
+                122.16145833333334
+              ],
+              [
+                227.0,
+                115.9921875,
+                122.22135416666667
+              ],
+              [
+                229.0,
+                116.95052083333333,
+                122.34114583333334
+              ],
+              [
+                231.0,
+                118.44791666666667,
+                122.28125
+              ],
+              [
+                233.0,
+                120.125,
+                122.16145833333334
+              ]
+            ],
+            "visible_iris_centroid_px": [
+              119.21498242432384,
+              226.54388811458892
+            ],
+            "visible_iris_area_source_px2": 66.76357693142361,
+            "visible_complete_eye_area_source_px2": 138.15145534939236
+          }
+        }
+      }
+    },
+    "profile_boundary_sensitivity": {
+      "1.0": {
+        "common_rows_y_px": [
+          223.0,
+          225.0,
+          227.0,
+          229.0,
+          231.0
+        ],
+        "baseline_missing_rows_y_px": [
+          233.0
+        ],
+        "before_common_rows_rmse_px": 7.052819335515914,
+        "after_common_rows_rmse_px": 1.86750595843074,
+        "after_all_visible_rows_rmse_px": 2.1995750504908043
+      },
+      "1.03": {
+        "common_rows_y_px": [
+          223.0,
+          225.0,
+          227.0,
+          229.0,
+          231.0
+        ],
+        "baseline_missing_rows_y_px": [
+          233.0
+        ],
+        "before_common_rows_rmse_px": 7.154026008812498,
+        "after_common_rows_rmse_px": 2.0471083611143093,
+        "after_all_visible_rows_rmse_px": 2.371351206734559
+      }
+    },
+    "front_anatomical_iris_axis_change_px": [
+      [
+        -6.60525074636098e-08,
+        -1.906747365865158e-05
+      ],
+      [
+        0.3435076608068073,
+        -0.007722503569368655
+      ]
+    ],
+    "left_front_visible_iris_centroid_source_residual_px": {
+      "before": 1.007416728483902,
+      "after": 2.2286798107459282
+    },
+    "checks": {
+      "profile_visible_iris_edges_improve_for_both_uv_radius_thresholds": true,
+      "both_original_front_iris_axes_move_less_than_one_source_pixel": true,
+      "all_six_original_profile_rows_have_visible_iris_after": true
+    },
+    "measurement_policy": "Independent 768px true S2 depth ownership and interpolated official UV, nominal atlas iris radius and 3% limbus sensitivity. Same source rows for before/after; baseline missing row is retained. These are fitting observations with source uncertainty, not held-out or full-photo pixel identity. The fixed-camera complete-globe solution improves profile boundaries while left-front visible-centroid residual increases; this tradeoff is not suppressed."
+  },
+  "visual_review": {
+    "version": 18,
+    "status": "accepted",
+    "reviewer": "independent face_detail_audit_v18",
+    "native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+    "atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+    "reviewed_images": {
+      "scripts/data/v18/validation/merged-neutral-v18-canthus-diagnosis.jpg": "671087a3cf2256da8883102cfc35dda71fe01a3bea31b739c2a518883bbbf49a",
+      "scripts/data/v18/validation/merged-neutral-v18-nose-front-clay.png": "de0ac3acb5a1e06ea2eebe64ceec0a77443718c000f3de0965e5889deaf004ec",
+      "scripts/data/v18/validation/merged-neutral-v18-nose-front-skin.png": "1d0890cbc0765f4ecf533e7482029a85502ed168e9013bfa446a1a14583c11d0",
+      "scripts/data/v18/validation/merged-neutral-v18-nose-low60-skin.png": "6b944bb5b97f06dae0b4d2f97d940f384a74ac0b8fc1cb5c787252f31f3bb85c",
+      "scripts/data/v18/validation/merged-neutral-v18-nose-low-left-clay.png": "3b720b5f35b4774ffda8b9ee1b2622275d4e2f521f0ce8aee4e0fd1b7162847b",
+      "scripts/data/v18/validation/merged-neutral-v18-nose-low-right-clay.png": "fe5b6acd53e0e24739e92108df4a88bace51b7a0d0b1aa6d54503dbbdb6d8917"
+    },
+    "findings": [
+      "The actual merged S2 neutral canthal skin maintains a continuous material-0 caruncle surface. The short anterior wet-fold ridge is smoother in frontal, profile and oblique white-clay views; the forward complete globe reduces the previously overexposed inner bag without adding a detached skin flap.",
+      "The nasal-root transverse groove is reduced in white clay. A shallow crease and cavity-related shading remain; this is a local improvement rather than an assertion that all shading is flat or removed.",
+      "Both nostril rims form continuous narrowed, rounded openings with real recessed vestibular surfaces. Under and mirrored oblique views retain cavity depth and bilateral contour correspondence; the nasal bridge, tip and external alar shape remain consistent with the protected geometry.",
+      "The nasal color correction follows the current cavity surface and remains confined to the exact nasal UV support. The dark inner cavity remains distinct from the columella and root instead of being painted over.",
+      "The source-profile iris boundary fit improves, but the original left-front visible iris-centroid residual increases. This known multi-view compromise and the remaining model/texture simplification are retained explicitly in the numerical source audit; no whole-photo pixel equivalence is claimed."
+    ],
+    "scope": "Neutral geometry and atlas only. The separate final actual-runtime audit must decide blink, extreme gaze, coaptation contacts and all lashes; this visual acceptance does not accept a rejected closure candidate."
+  },
+  "scope": "Independent disjoint native/bind and pixel integration, actual official UV ownership on final merged geometry, preserved oral/ear anatomy, original source calibration and current neutral geometry/skin visual review. Blink/gaze behavior is accepted only by the separately current runtime report. No whole-photo pixel identity claim."
+}

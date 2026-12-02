@@ -1,0 +1,172 @@
+{
+  "version": 16,
+  "source": "Original reference.png front tile and immutable v4 source-derived iris samples",
+  "source_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+  "size": [
+    1024,
+    1024
+  ],
+  "uv_center": [
+    0.5,
+    0.5
+  ],
+  "uv_iris_radius": 0.161,
+  "source_iris_diameter_px": 20.4,
+  "source_iris_diameter_uncertainty_px": 1.0,
+  "sampled_iris_circles_px": [
+    [
+      228.5,
+      227.7,
+      10.2
+    ],
+    [
+      324.0,
+      227.5,
+      10.2
+    ]
+  ],
+  "apply_to_gnm_material_ids": [
+    4,
+    5,
+    6
+  ],
+  "eye_component_ids": [
+    1,
+    2
+  ],
+  "source_pupil_outer_ratio": 0.48,
+  "procedural_pupil_radius_ratio": 0.3,
+  "pupil_rgb": [
+    34.0,
+    26.0,
+    26.0
+  ],
+  "iris_median_rgb": [
+    107.0,
+    87.0,
+    72.0
+  ],
+  "limbal_ring_rgb": [
+    95.5376911943706,
+    78.75059863533784,
+    72.44435137438185
+  ],
+  "reference_texture": "eye-reference-v16.png",
+  "studio_texture": "eye-studio-v16.png",
+  "reference_catchlight_components": 1,
+  "reference_catchlight": "Observed source catchlight retained once; use unlit MeshBasicMaterial with toneMapped=false.",
+  "studio_catchlight": "Upper iris completed from observed lower arcs without the source catchlight; physical material supplies reflection.",
+  "color_space": "sRGB",
+  "texture_flip_y": true,
+  "vertex_colors": false,
+  "geometry_policy": "Paired rigid translation of both complete eye layers, fixed eyelids and cameras. Gaze subsequently rotates whole eyes about fitted scleral centres.",
+  "limitations": [
+    "The source irises are approximately 20 px wide; atlas resolution adds no observed iris detail.",
+    "Photographic catchlights and sclera colors are source illumination, not calibrated physical albedo.",
+    "The common atlas is centered on the anatomical iris axis. Whole-globe translation and rotation provide placement and gaze; no camera or skin/lid warp is used."
+  ],
+  "shared_gaze_shift_uv": [
+    0,
+    0
+  ],
+  "iris_radius_scale_from_v4": 1.0,
+  "historical_sclera": {
+    "current": false,
+    "last_published_version": 14,
+    "sclera_median_rgb": [
+      149.0,
+      131.0,
+      133.5
+    ],
+    "sclera_source_pixels": 136,
+    "sclera_coefficient": [
+      [
+        142.21287054391095,
+        133.7391290521769,
+        138.55737719747634
+      ],
+      [
+        31.197434580530317,
+        21.414048947005533,
+        20.984019067415236
+      ],
+      [
+        -8.125792601934846,
+        -13.920912763066065,
+        -14.758280383477532
+      ],
+      [
+        -10.289410938735305,
+        -22.383789794122826,
+        -27.843520496313772
+      ],
+      [
+        -9.353575157572187,
+        -14.514583199624656,
+        -16.223265674352586
+      ],
+      [
+        4.427746136173244,
+        1.7959307951012642,
+        0.8882141537307232
+      ]
+    ],
+    "method": "Anatomical-axis atlas rebasing followed by symmetric whole-globe geometric registration to five reviewed original-photo iris centres."
+  },
+  "model_calibration_provenance": {
+    "current": false,
+    "calibration_version": 14,
+    "model_revision_source": "2026-12-02-surface-cleanup-v11",
+    "native_sha256": "dc358d82f0aa1a210881c625198830a7bfee17f46b684e8066ada18caf535a43",
+    "baseline_eye_sha256": "453dec08fc0e4bf533393dd90b96fdd0f8a72004d813c81ff4334d8b377f446f",
+    "baseline_studio_eye_sha256": "ffdce9b25fae4d10db7844c2513906e0411482e59ecbab69fc0ce2e4f4640d3f",
+    "previous_atlas_source_sha256": "2b68a9e187f756e5af2cade97c2ff0755f343c51411108b65307e15c0af5a1d6"
+  },
+  "method": "Bounded warm-neutral full-globe sclera repair with separate photographic exposure and studio albedo. Existing iris, pupil, limbal ring, UV calibration and globe geometry are preserved.",
+  "sclera_source_pixels": 68,
+  "sclera_median_rgb": [
+    154.0,
+    150.0,
+    147.0
+  ],
+  "sclera_median_scope": "Current reference texture, complete repaired official eye-UV core; not a source-photo color estimate.",
+  "sclera_repair": {
+    "report": "sclera-appearance-v16.json",
+    "baseline_metadata_sha256": "a432f7ba0d84a530e59fcfa46427ed797e56126ef9182c474e1e7f6a90695b08",
+    "baseline_reference_sha256": "1d10fb75f37328fcaefc414aa807e525337e377298425f741c74de6a45ac95c7",
+    "baseline_studio_sha256": "6ca4c000ccca72ee789bc00d0df12835f114d55fbb21c7c15f21b9cf5972d271",
+    "method": "Bounded warm-neutral sclera fields over all official eye charts with filter padding; separate reference exposure and studio albedo; exact iris/pupil/limbus byte guard.",
+    "protected_radius_in_iris_radii": 1.06,
+    "full_repair_radius_in_iris_radii": 1.18,
+    "reference_base_rgb": [
+      156.6939,
+      152.6939,
+      149.6939
+    ],
+    "studio_base_rgb": [
+      199.0,
+      195.0,
+      190.0
+    ],
+    "verification_native_sha256": "bac034c3e443fb055e346a5215f845418c88baa84dcb50ab43dbcff0c076bdc9",
+    "source_luminance_samples": 68,
+    "observed_source_median_rgb": [
+      155.0,
+      136.0,
+      138.0
+    ],
+    "reference_field_coefficients": {
+      "vertical_tanh": 8.5,
+      "radial_falloff": -8.0,
+      "gentle_variation": 0.55
+    },
+    "studio_field_coefficients": {
+      "vertical_tanh": 0.75,
+      "radial_falloff": -1.8,
+      "gentle_variation": 0.1925
+    },
+    "geometry_uv_axis_and_all_iris_parameters_unchanged": true,
+    "source_vessels_resolved": false,
+    "source_note": "The approximately 20-pixel source iris does not support recoverable scleral vessel structure; none has been invented."
+  }
+}

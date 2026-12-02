@@ -1,0 +1,1368 @@
+{
+  "status": "pass",
+  "timestamp": "2026-12-02T11:32:36.298Z",
+  "candidateDirectory": "/workspace/sites/gnm-head-studio/.sites-checkout/dist/assets",
+  "assetsDirectory": "/workspace/sites/gnm-head-studio/.sites-checkout/dist/assets",
+  "moduleSha256": "1193098b9b52c2d69c18badbd9e4a161ede268ae0ed37674fe32148ff750c7b0",
+  "appSha256": "82c337bc7e884eff9875a4c2ba2e6a10d2db283dc0af8b28148f860158796e84",
+  "nativeSha256": "cbd3ef44b927ce1b8dedd54d29b71b8a5ce67f31a3389fbd7d8dc6d8cd2092a8",
+  "bindSha256": "5d0339c36098db5d649388663f2e18efc8c2f5af37a95a021e19388ad8133cfb",
+  "node": "v24.22.3",
+  "tests": [
+    {
+      "name": "angle ellipse, combined corners and idempotence",
+      "status": "pass",
+      "evidence": {
+        "gridCases": 1517,
+        "upperCorner": {
+          "yaw": 19.79898987322333,
+          "pitch": 12.727922061357855
+        },
+        "lowerCorner": {
+          "yaw": -19.79898987322333,
+          "pitch": -15.556349186104045
+        }
+      }
+    },
+    {
+      "name": "nonfinite and nonnumeric angle input",
+      "status": "pass",
+      "evidence": {
+        "cases": 9
+      }
+    },
+    {
+      "name": "null settings normalize safely",
+      "status": "pass",
+      "evidence": null
+    },
+    {
+      "name": "delayed finite-saccade dynamics contract",
+      "status": "pass",
+      "evidence": {
+        "delaySeconds": 0.2,
+        "fixationSeconds": 0.08,
+        "triggerDegrees": 0.35,
+        "settleDegrees": 0.12,
+        "durationInterceptSeconds": 0.03,
+        "durationPerDegreeSeconds": 0.0028,
+        "maxSpeedDegPerSecond": 500,
+        "maxAccelerationDegPerSecond2": 30000,
+        "interruptionSeconds": 5,
+        "profile": "Finite smooth saccade with amplitude-dependent duration and longer deceleration for larger turns; phenomenological approximation."
+      }
+    },
+    {
+      "name": "200 ms fixation then one finite speed pulse at 5, 10 and 20 degrees",
+      "status": "pass",
+      "evidence": [
+        {
+          "amplitudeDegrees": 5,
+          "firstSampledMovementSeconds": 0.2001,
+          "settledSeconds": 0.24400000000000002,
+          "movementDurationSeconds": 0.044,
+          "peakSpeedDegPerSecond": 213.06818181818187,
+          "peakAccelerationDegPerSecond2": 14910.905309110163,
+          "peakTimeSeconds": 0.222,
+          "maxDerivativeErrorDegPerSecond": 0.00291484059612508,
+          "maxAccelerationErrorDegPerSecond2": 0.793129971327744,
+          "overshootDegrees": 0
+        },
+        {
+          "amplitudeDegrees": 10,
+          "firstSampledMovementSeconds": 0.2001,
+          "settledSeconds": 0.258,
+          "movementDurationSeconds": 0.057999999999999996,
+          "peakSpeedDegPerSecond": 323.2758620689656,
+          "peakAccelerationDegPerSecond2": 17162.44114359464,
+          "peakTimeSeconds": 0.229,
+          "maxDerivativeErrorDegPerSecond": 0.0025493894198711188,
+          "maxAccelerationErrorDegPerSecond2": 0.526542906073928,
+          "overshootDegrees": 0
+        },
+        {
+          "amplitudeDegrees": 20,
+          "firstSampledMovementSeconds": 0.2001,
+          "settledSeconds": 0.28600000000000003,
+          "movementDurationSeconds": 0.086,
+          "peakSpeedDegPerSecond": 441.96233477086474,
+          "peakAccelerationDegPerSecond2": 17420.987996298678,
+          "peakTimeSeconds": 0.23950000000000002,
+          "maxDerivativeErrorDegPerSecond": 0.0020871210518308182,
+          "maxAccelerationErrorDegPerSecond2": 0.36290838029128736,
+          "overshootDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "moving-camera acquisition is not starved and a launched endpoint stays fixed",
+      "status": "pass",
+      "evidence": {
+        "firstSaccade": {
+          "start": 0.2,
+          "end": 0.2692,
+          "target": [
+            14,
+            0,
+            0
+          ]
+        },
+        "queuedReverse": {
+          "observedAt": 0.205,
+          "start": 0.405,
+          "end": 0.5210452400000001,
+          "target": [
+            -15,
+            0,
+            0
+          ]
+        },
+        "continuousMotion": {
+          "durationSeconds": 4,
+          "saccades": 16,
+          "starts": [
+            0.2,
+            0.42500000000000004,
+            0.6583333333333333,
+            0.9333333333333333,
+            1.1875,
+            1.4166666666666665,
+            1.6375,
+            1.8625,
+            2.091666666666667,
+            2.3375000000000004,
+            2.625,
+            2.8666666666666667,
+            3.0958333333333337,
+            3.3208333333333333,
+            3.5458333333333334,
+            3.779166666666667
+          ]
+        }
+      }
+    },
+    {
+      "name": "a large retarget completes its turn then holds before another saccade",
+      "status": "pass",
+      "evidence": {
+        "amplitudeDegrees": 56,
+        "firstEndSeconds": 0.9322431999999999,
+        "earliestNextStartSeconds": 1.0122432,
+        "minimumFixationSeconds": 0.08
+      }
+    },
+    {
+      "name": "subthreshold camera jitter does not shake the eyes; pending acquisition has hysteresis",
+      "status": "pass",
+      "evidence": {
+        "jitterDurationSeconds": 5,
+        "triggerDegrees": 0.35,
+        "cancellationDegrees": 0.12,
+        "driftDegrees": 0
+      }
+    },
+    {
+      "name": "a newly observed target is never backdated through a sparse frame",
+      "status": "pass",
+      "evidence": {
+        "newSampleSeconds": 0.5,
+        "secondTurnStartSeconds": 0.7,
+        "behavior": "The previously sampled target completes first; the new target receives its own delay."
+      }
+    },
+    {
+      "name": "constant-target trajectory is independent of active frame spacing",
+      "status": "pass",
+      "evidence": [
+        {
+          "sampling": "120 Hz",
+          "maximumPoseDifferenceDegrees": 0,
+          "firstVisibleMovementSeconds": 0.20833333333333334,
+          "changedFrames": 12,
+          "finalPose": {
+            "yaw": 20,
+            "pitch": 8,
+            "vergence": 1,
+            "eyes": [
+              {
+                "yaw": 19,
+                "pitch": 8
+              },
+              {
+                "yaw": 21,
+                "pitch": 8
+              }
+            ]
+          },
+          "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+        },
+        {
+          "sampling": "60 Hz",
+          "maximumPoseDifferenceDegrees": 0,
+          "firstVisibleMovementSeconds": 0.21666666666666667,
+          "changedFrames": 6,
+          "finalPose": {
+            "yaw": 20,
+            "pitch": 8,
+            "vergence": 1,
+            "eyes": [
+              {
+                "yaw": 19,
+                "pitch": 8
+              },
+              {
+                "yaw": 21,
+                "pitch": 8
+              }
+            ]
+          },
+          "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+        },
+        {
+          "sampling": "10 Hz",
+          "maximumPoseDifferenceDegrees": 0,
+          "firstVisibleMovementSeconds": 0.3,
+          "changedFrames": 1,
+          "finalPose": {
+            "yaw": 20,
+            "pitch": 8,
+            "vergence": 1,
+            "eyes": [
+              {
+                "yaw": 19,
+                "pitch": 8
+              },
+              {
+                "yaw": 21,
+                "pitch": 8
+              }
+            ]
+          },
+          "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+        },
+        {
+          "sampling": "2 Hz",
+          "maximumPoseDifferenceDegrees": 0,
+          "firstVisibleMovementSeconds": 0.5,
+          "changedFrames": 1,
+          "finalPose": {
+            "yaw": 20,
+            "pitch": 8,
+            "vergence": 1,
+            "eyes": [
+              {
+                "yaw": 19,
+                "pitch": 8
+              },
+              {
+                "yaw": 21,
+                "pitch": 8
+              }
+            ]
+          },
+          "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+        },
+        {
+          "sampling": "irregular",
+          "maximumPoseDifferenceDegrees": 0,
+          "firstVisibleMovementSeconds": 0.211,
+          "changedFrames": 6,
+          "finalPose": {
+            "yaw": 20,
+            "pitch": 8,
+            "vergence": 1,
+            "eyes": [
+              {
+                "yaw": 19,
+                "pitch": 8
+              },
+              {
+                "yaw": 21,
+                "pitch": 8
+              }
+            ]
+          },
+          "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+        }
+      ]
+    },
+    {
+      "name": "active dropped frames finish the trajectory; true interruption restarts latency",
+      "status": "pass",
+      "evidence": [
+        {
+          "frameGapSeconds": 0.2,
+          "frameTurnDegrees": 20.442442705417733,
+          "behavior": "Evaluate elapsed wall time"
+        },
+        {
+          "frameGapSeconds": 0.5,
+          "frameTurnDegrees": 20.442442705417733,
+          "behavior": "Evaluate elapsed wall time"
+        },
+        {
+          "frameGapSeconds": 2,
+          "frameTurnDegrees": 20.442442705417733,
+          "behavior": "Evaluate elapsed wall time"
+        },
+        {
+          "frameGapSeconds": 4.99,
+          "frameTurnDegrees": 20.442442705417733,
+          "behavior": "Evaluate elapsed wall time"
+        },
+        {
+          "frameGapSeconds": 5.01,
+          "frameTurnDegrees": 0,
+          "behavior": "Retain pose and restart 200 ms acquisition"
+        }
+      ]
+    },
+    {
+      "name": "tab suspension, repeated timestamps, reversed clocks and invalid inputs stay safe",
+      "status": "pass",
+      "evidence": {
+        "suspend": "Retain pose; restart delay; clear in-flight plan",
+        "reversedClock": "Retain pose; restart delay",
+        "invalidTimestamp": "Ignored",
+        "nullTarget": "Neutral"
+      }
+    },
+    {
+      "name": "each eye respects speed and acceleration limits through rapid retargets",
+      "status": "pass",
+      "evidence": [
+        {
+          "name": "diagonal extremes, convergence and reversals",
+          "duration": 7,
+          "dt": 0.001,
+          "maxStateSpeedDegPerSecond": 499.99898137151774,
+          "maxStateAccelerationDegPerSecond2": 16623.474131135306,
+          "maxAppliedEyeSpeedDegPerSecond": 499.98273629719677,
+          "maxAppliedEyeAccelerationDegPerSecond2": 17565.67011524411,
+          "maxAnalyticEyeSpeedDegPerSecond": 499.99898137151774,
+          "maxAnalyticEyeAccelerationDegPerSecond2": 17576.684407889108,
+          "maxPendingAgeSeconds": 0.1990000000000003,
+          "saccades": 6,
+          "largestSaccadeDegrees": 56
+        },
+        {
+          "name": "300 seconds of deterministic targets, seed 521",
+          "duration": 300,
+          "dt": 0.001,
+          "maxStateSpeedDegPerSecond": 499.9364192142184,
+          "maxStateAccelerationDegPerSecond2": 17584.094918491894,
+          "maxAppliedEyeSpeedDegPerSecond": 499.99130842955265,
+          "maxAppliedEyeAccelerationDegPerSecond2": 17589.676698621064,
+          "maxAnalyticEyeSpeedDegPerSecond": 499.999999661744,
+          "maxAnalyticEyeAccelerationDegPerSecond2": 17601.134769166936,
+          "maxPendingAgeSeconds": 0.19999999999999996,
+          "saccades": 874,
+          "largestSaccadeDegrees": 55.1200105902817
+        }
+      ]
+    },
+    {
+      "name": "candidate is reconstructed by actual bind and app expression/sculpt path",
+      "status": "pass",
+      "evidence": {
+        "maximumCoordinateDifferenceMetres": 2.9802322387695312e-8
+      }
+    },
+    {
+      "name": "camera front, back, too near, and finite pose targets",
+      "status": "pass",
+      "evidence": {
+        "pivots": [
+          [
+            0.030455328727657154,
+            0.29658364760656725,
+            0.09403290109973354
+          ],
+          [
+            -0.03109052767122958,
+            0.29658365350740784,
+            0.09403290256290668
+          ]
+        ],
+        "front": {
+          "yaw": 0,
+          "pitch": 0,
+          "vergence": 1.4689771376687755
+        },
+        "right": {
+          "yaw": 14.036243467926479,
+          "pitch": 4.622036925837124,
+          "vergence": 1.4205028218337303
+        }
+      }
+    },
+    {
+      "name": "whole-globe native rigid rotation, UV copies and same-direction eyes",
+      "status": "pass",
+      "evidence": {
+        "nativeEyeCounts": [
+          771,
+          771
+        ],
+        "disconnectedLayers": [
+          [
+            385,
+            386
+          ],
+          [
+            385,
+            386
+          ]
+        ],
+        "maximumIndependentErrorMetres": 1.489923490138878e-8,
+        "maximumRadiusErrorMetres": 1.4748720354382239e-8,
+        "maximumPairDistanceErrorMetres": 2.9188921973032078e-8,
+        "maximumUvError": 0,
+        "changedNonEye": 0
+      }
+    },
+    {
+      "name": "actual S2 quick surface rotation equals rotate-native then subdivide",
+      "status": "pass",
+      "evidence": {
+        "level": 2,
+        "renderVertices": 285662,
+        "triangles": 565184,
+        "cases": 30,
+        "maxPositionErrorMetres": 5.960464477539063e-8,
+        "maxNormalVectorError": 0.00022650882601737976,
+        "maxNormalAngleDegrees": 0.013037413790166381,
+        "maxUvSeamError": 0,
+        "maxNonEyeDelta": 0
+      }
+    },
+    {
+      "name": "live gaze preserves coarse controls and separately bound lashes",
+      "status": "pass",
+      "evidence": {
+        "unchangedNative": true,
+        "unchangedLashes": true,
+        "allLashRootsBindSkin": true
+      }
+    },
+    {
+      "name": "actual app GLB assembly bakes same pose into neutral and three morphs before export",
+      "status": "pass",
+      "evidence": {
+        "endpoints": [
+          {
+            "name": "neutral",
+            "headErrorMetres": 0,
+            "lashErrorMetres": 0,
+            "normalVectorError": 0
+          },
+          {
+            "name": "smile",
+            "headErrorMetres": 0,
+            "lashErrorMetres": 0,
+            "normalVectorError": 0
+          },
+          {
+            "name": "mouthOpen",
+            "headErrorMetres": 0,
+            "lashErrorMetres": 0,
+            "normalVectorError": 0
+          },
+          {
+            "name": "blink",
+            "headErrorMetres": 0,
+            "lashErrorMetres": 0,
+            "normalVectorError": 0
+          }
+        ],
+        "source": "Actual app exportGLB body; only final serializer is intercepted to inspect exact mesh input.",
+        "binarySerialization": "Not tested here; browser GLB serialization remains an integration check."
+      }
+    },
+    {
+      "name": "actual app gaze integration order, resume event and exported settings",
+      "status": "pass",
+      "evidence": {
+        "facialSymmetryBeforeGaze": true,
+        "lashesBeforeGaze": true,
+        "cameraUpdateBeforeGaze": true,
+        "visibilitySuspends": true,
+        "settingsIncludeRequestedAndAppliedGaze": true
+      }
+    },
+    {
+      "name": "source files unchanged during this audit",
+      "status": "pass",
+      "evidence": null
+    }
+  ],
+  "metrics": {
+    "mainSequence": [
+      {
+        "amplitudeDegrees": 5,
+        "firstSampledMovementSeconds": 0.2001,
+        "settledSeconds": 0.24400000000000002,
+        "movementDurationSeconds": 0.044,
+        "peakSpeedDegPerSecond": 213.06818181818187,
+        "peakAccelerationDegPerSecond2": 14910.905309110163,
+        "peakTimeSeconds": 0.222,
+        "maxDerivativeErrorDegPerSecond": 0.00291484059612508,
+        "maxAccelerationErrorDegPerSecond2": 0.793129971327744,
+        "overshootDegrees": 0
+      },
+      {
+        "amplitudeDegrees": 10,
+        "firstSampledMovementSeconds": 0.2001,
+        "settledSeconds": 0.258,
+        "movementDurationSeconds": 0.057999999999999996,
+        "peakSpeedDegPerSecond": 323.2758620689656,
+        "peakAccelerationDegPerSecond2": 17162.44114359464,
+        "peakTimeSeconds": 0.229,
+        "maxDerivativeErrorDegPerSecond": 0.0025493894198711188,
+        "maxAccelerationErrorDegPerSecond2": 0.526542906073928,
+        "overshootDegrees": 0
+      },
+      {
+        "amplitudeDegrees": 20,
+        "firstSampledMovementSeconds": 0.2001,
+        "settledSeconds": 0.28600000000000003,
+        "movementDurationSeconds": 0.086,
+        "peakSpeedDegPerSecond": 441.96233477086474,
+        "peakAccelerationDegPerSecond2": 17420.987996298678,
+        "peakTimeSeconds": 0.23950000000000002,
+        "maxDerivativeErrorDegPerSecond": 0.0020871210518308182,
+        "maxAccelerationErrorDegPerSecond2": 0.36290838029128736,
+        "overshootDegrees": 0
+      }
+    ],
+    "lowFrameRate": [
+      {
+        "sampling": "120 Hz",
+        "maximumPoseDifferenceDegrees": 0,
+        "firstVisibleMovementSeconds": 0.20833333333333334,
+        "changedFrames": 12,
+        "finalPose": {
+          "yaw": 20,
+          "pitch": 8,
+          "vergence": 1,
+          "eyes": [
+            {
+              "yaw": 19,
+              "pitch": 8
+            },
+            {
+              "yaw": 21,
+              "pitch": 8
+            }
+          ]
+        },
+        "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+      },
+      {
+        "sampling": "60 Hz",
+        "maximumPoseDifferenceDegrees": 0,
+        "firstVisibleMovementSeconds": 0.21666666666666667,
+        "changedFrames": 6,
+        "finalPose": {
+          "yaw": 20,
+          "pitch": 8,
+          "vergence": 1,
+          "eyes": [
+            {
+              "yaw": 19,
+              "pitch": 8
+            },
+            {
+              "yaw": 21,
+              "pitch": 8
+            }
+          ]
+        },
+        "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+      },
+      {
+        "sampling": "10 Hz",
+        "maximumPoseDifferenceDegrees": 0,
+        "firstVisibleMovementSeconds": 0.3,
+        "changedFrames": 1,
+        "finalPose": {
+          "yaw": 20,
+          "pitch": 8,
+          "vergence": 1,
+          "eyes": [
+            {
+              "yaw": 19,
+              "pitch": 8
+            },
+            {
+              "yaw": 21,
+              "pitch": 8
+            }
+          ]
+        },
+        "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+      },
+      {
+        "sampling": "2 Hz",
+        "maximumPoseDifferenceDegrees": 0,
+        "firstVisibleMovementSeconds": 0.5,
+        "changedFrames": 1,
+        "finalPose": {
+          "yaw": 20,
+          "pitch": 8,
+          "vergence": 1,
+          "eyes": [
+            {
+              "yaw": 19,
+              "pitch": 8
+            },
+            {
+              "yaw": 21,
+              "pitch": 8
+            }
+          ]
+        },
+        "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+      },
+      {
+        "sampling": "irregular",
+        "maximumPoseDifferenceDegrees": 0,
+        "firstVisibleMovementSeconds": 0.211,
+        "changedFrames": 6,
+        "finalPose": {
+          "yaw": 20,
+          "pitch": 8,
+          "vergence": 1,
+          "eyes": [
+            {
+              "yaw": 19,
+              "pitch": 8
+            },
+            {
+              "yaw": 21,
+              "pitch": 8
+            }
+          ]
+        },
+        "lowFrameRatePolicy": "Wall-clock trajectory; frames may undersample a fast saccade, with no artificial slowing."
+      }
+    ],
+    "droppedFrames": [
+      {
+        "frameGapSeconds": 0.2,
+        "frameTurnDegrees": 20.442442705417733,
+        "behavior": "Evaluate elapsed wall time"
+      },
+      {
+        "frameGapSeconds": 0.5,
+        "frameTurnDegrees": 20.442442705417733,
+        "behavior": "Evaluate elapsed wall time"
+      },
+      {
+        "frameGapSeconds": 2,
+        "frameTurnDegrees": 20.442442705417733,
+        "behavior": "Evaluate elapsed wall time"
+      },
+      {
+        "frameGapSeconds": 4.99,
+        "frameTurnDegrees": 20.442442705417733,
+        "behavior": "Evaluate elapsed wall time"
+      },
+      {
+        "frameGapSeconds": 5.01,
+        "frameTurnDegrees": 0,
+        "behavior": "Retain pose and restart 200 ms acquisition"
+      }
+    ],
+    "motion": [
+      {
+        "name": "diagonal extremes, convergence and reversals",
+        "duration": 7,
+        "dt": 0.001,
+        "maxStateSpeedDegPerSecond": 499.99898137151774,
+        "maxStateAccelerationDegPerSecond2": 16623.474131135306,
+        "maxAppliedEyeSpeedDegPerSecond": 499.98273629719677,
+        "maxAppliedEyeAccelerationDegPerSecond2": 17565.67011524411,
+        "maxAnalyticEyeSpeedDegPerSecond": 499.99898137151774,
+        "maxAnalyticEyeAccelerationDegPerSecond2": 17576.684407889108,
+        "maxPendingAgeSeconds": 0.1990000000000003,
+        "saccades": 6,
+        "largestSaccadeDegrees": 56
+      },
+      {
+        "name": "300 seconds of deterministic targets, seed 521",
+        "duration": 300,
+        "dt": 0.001,
+        "maxStateSpeedDegPerSecond": 499.9364192142184,
+        "maxStateAccelerationDegPerSecond2": 17584.094918491894,
+        "maxAppliedEyeSpeedDegPerSecond": 499.99130842955265,
+        "maxAppliedEyeAccelerationDegPerSecond2": 17589.676698621064,
+        "maxAnalyticEyeSpeedDegPerSecond": 499.999999661744,
+        "maxAnalyticEyeAccelerationDegPerSecond2": 17601.134769166936,
+        "maxPendingAgeSeconds": 0.19999999999999996,
+        "saccades": 874,
+        "largestSaccadeDegrees": 55.1200105902817
+      }
+    ],
+    "traceFile": "saccade-traces-v16.json",
+    "surface": [
+      {
+        "expression": "neutral",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 0
+            },
+            {
+              "yaw": 0,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 0,
+        "normalVectorError": 0,
+        "normalAngleDegrees": 0
+      },
+      {
+        "expression": "neutral",
+        "pose": {
+          "yaw": 20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 20,
+              "pitch": 0
+            },
+            {
+              "yaw": 20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012496113777160645,
+        "normalAngleDegrees": 0.007450082422368676
+      },
+      {
+        "expression": "neutral",
+        "pose": {
+          "yaw": -20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": -20,
+              "pitch": 0
+            },
+            {
+              "yaw": -20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012412667274475098,
+        "normalAngleDegrees": 0.007566912741717048
+      },
+      {
+        "expression": "neutral",
+        "pose": {
+          "yaw": 0,
+          "pitch": 18,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 18
+            },
+            {
+              "yaw": 0,
+              "pitch": 18
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00016349554061889648,
+        "normalAngleDegrees": 0.009432377374985491
+      },
+      {
+        "expression": "neutral",
+        "pose": {
+          "yaw": 0,
+          "pitch": -22,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": -22
+            },
+            {
+              "yaw": 0,
+              "pitch": -22
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00022650882601737976,
+        "normalAngleDegrees": 0.013037413790166381
+      },
+      {
+        "expression": "neutral",
+        "pose": {
+          "yaw": 18,
+          "pitch": 12,
+          "vergence": 1.6,
+          "eyes": [
+            {
+              "yaw": 16.4,
+              "pitch": 12
+            },
+            {
+              "yaw": 19.6,
+              "pitch": 12
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.0001592487096786499,
+        "normalAngleDegrees": 0.0093964230517746
+      },
+      {
+        "expression": "smile",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 0
+            },
+            {
+              "yaw": 0,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 0,
+        "normalVectorError": 0,
+        "normalAngleDegrees": 0
+      },
+      {
+        "expression": "smile",
+        "pose": {
+          "yaw": 20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 20,
+              "pitch": 0
+            },
+            {
+              "yaw": 20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012496113777160645,
+        "normalAngleDegrees": 0.007450082422368676
+      },
+      {
+        "expression": "smile",
+        "pose": {
+          "yaw": -20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": -20,
+              "pitch": 0
+            },
+            {
+              "yaw": -20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012412667274475098,
+        "normalAngleDegrees": 0.007566912741717048
+      },
+      {
+        "expression": "smile",
+        "pose": {
+          "yaw": 0,
+          "pitch": 18,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 18
+            },
+            {
+              "yaw": 0,
+              "pitch": 18
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00016349554061889648,
+        "normalAngleDegrees": 0.009432377374985491
+      },
+      {
+        "expression": "smile",
+        "pose": {
+          "yaw": 0,
+          "pitch": -22,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": -22
+            },
+            {
+              "yaw": 0,
+              "pitch": -22
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00022650882601737976,
+        "normalAngleDegrees": 0.013037413790166381
+      },
+      {
+        "expression": "smile",
+        "pose": {
+          "yaw": 18,
+          "pitch": 12,
+          "vergence": 1.6,
+          "eyes": [
+            {
+              "yaw": 16.4,
+              "pitch": 12
+            },
+            {
+              "yaw": 19.6,
+              "pitch": 12
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.0001592487096786499,
+        "normalAngleDegrees": 0.0093964230517746
+      },
+      {
+        "expression": "mouthOpen",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 0
+            },
+            {
+              "yaw": 0,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 0,
+        "normalVectorError": 0,
+        "normalAngleDegrees": 0
+      },
+      {
+        "expression": "mouthOpen",
+        "pose": {
+          "yaw": 20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 20,
+              "pitch": 0
+            },
+            {
+              "yaw": 20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012496113777160645,
+        "normalAngleDegrees": 0.007450082422368676
+      },
+      {
+        "expression": "mouthOpen",
+        "pose": {
+          "yaw": -20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": -20,
+              "pitch": 0
+            },
+            {
+              "yaw": -20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012412667274475098,
+        "normalAngleDegrees": 0.007566912741717048
+      },
+      {
+        "expression": "mouthOpen",
+        "pose": {
+          "yaw": 0,
+          "pitch": 18,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 18
+            },
+            {
+              "yaw": 0,
+              "pitch": 18
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00016349554061889648,
+        "normalAngleDegrees": 0.009432377374985491
+      },
+      {
+        "expression": "mouthOpen",
+        "pose": {
+          "yaw": 0,
+          "pitch": -22,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": -22
+            },
+            {
+              "yaw": 0,
+              "pitch": -22
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00022650882601737976,
+        "normalAngleDegrees": 0.013037413790166381
+      },
+      {
+        "expression": "mouthOpen",
+        "pose": {
+          "yaw": 18,
+          "pitch": 12,
+          "vergence": 1.6,
+          "eyes": [
+            {
+              "yaw": 16.4,
+              "pitch": 12
+            },
+            {
+              "yaw": 19.6,
+              "pitch": 12
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.0001592487096786499,
+        "normalAngleDegrees": 0.0093964230517746
+      },
+      {
+        "expression": "blink",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 0
+            },
+            {
+              "yaw": 0,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 0,
+        "normalVectorError": 0,
+        "normalAngleDegrees": 0
+      },
+      {
+        "expression": "blink",
+        "pose": {
+          "yaw": 20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 20,
+              "pitch": 0
+            },
+            {
+              "yaw": 20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012496113777160645,
+        "normalAngleDegrees": 0.007450082422368676
+      },
+      {
+        "expression": "blink",
+        "pose": {
+          "yaw": -20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": -20,
+              "pitch": 0
+            },
+            {
+              "yaw": -20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012412667274475098,
+        "normalAngleDegrees": 0.007566912741717048
+      },
+      {
+        "expression": "blink",
+        "pose": {
+          "yaw": 0,
+          "pitch": 18,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 18
+            },
+            {
+              "yaw": 0,
+              "pitch": 18
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00016349554061889648,
+        "normalAngleDegrees": 0.009432377374985491
+      },
+      {
+        "expression": "blink",
+        "pose": {
+          "yaw": 0,
+          "pitch": -22,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": -22
+            },
+            {
+              "yaw": 0,
+              "pitch": -22
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00022650882601737976,
+        "normalAngleDegrees": 0.013037413790166381
+      },
+      {
+        "expression": "blink",
+        "pose": {
+          "yaw": 18,
+          "pitch": 12,
+          "vergence": 1.6,
+          "eyes": [
+            {
+              "yaw": 16.4,
+              "pitch": 12
+            },
+            {
+              "yaw": 19.6,
+              "pitch": 12
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.0001592487096786499,
+        "normalAngleDegrees": 0.0093964230517746
+      },
+      {
+        "expression": "mixed",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 0
+            },
+            {
+              "yaw": 0,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 0,
+        "normalVectorError": 0,
+        "normalAngleDegrees": 0
+      },
+      {
+        "expression": "mixed",
+        "pose": {
+          "yaw": 20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 20,
+              "pitch": 0
+            },
+            {
+              "yaw": 20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012496113777160645,
+        "normalAngleDegrees": 0.007450082422368676
+      },
+      {
+        "expression": "mixed",
+        "pose": {
+          "yaw": -20,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": -20,
+              "pitch": 0
+            },
+            {
+              "yaw": -20,
+              "pitch": 0
+            }
+          ]
+        },
+        "positionErrorMetres": 1.4901161193847656e-8,
+        "normalVectorError": 0.00012412667274475098,
+        "normalAngleDegrees": 0.007566912741717048
+      },
+      {
+        "expression": "mixed",
+        "pose": {
+          "yaw": 0,
+          "pitch": 18,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 18
+            },
+            {
+              "yaw": 0,
+              "pitch": 18
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00016349554061889648,
+        "normalAngleDegrees": 0.009432377374985491
+      },
+      {
+        "expression": "mixed",
+        "pose": {
+          "yaw": 0,
+          "pitch": -22,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": -22
+            },
+            {
+              "yaw": 0,
+              "pitch": -22
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.00022650882601737976,
+        "normalAngleDegrees": 0.013037413790166381
+      },
+      {
+        "expression": "mixed",
+        "pose": {
+          "yaw": 18,
+          "pitch": 12,
+          "vergence": 1.6,
+          "eyes": [
+            {
+              "yaw": 16.4,
+              "pitch": 12
+            },
+            {
+              "yaw": 19.6,
+              "pitch": 12
+            }
+          ]
+        },
+        "positionErrorMetres": 5.960464477539063e-8,
+        "normalVectorError": 0.0001592487096786499,
+        "normalAngleDegrees": 0.0093964230517746
+      }
+    ],
+    "exportAssembly": [
+      {
+        "name": "neutral",
+        "headErrorMetres": 0,
+        "lashErrorMetres": 0,
+        "normalVectorError": 0
+      },
+      {
+        "name": "smile",
+        "headErrorMetres": 0,
+        "lashErrorMetres": 0,
+        "normalVectorError": 0
+      },
+      {
+        "name": "mouthOpen",
+        "headErrorMetres": 0,
+        "lashErrorMetres": 0,
+        "normalVectorError": 0
+      },
+      {
+        "name": "blink",
+        "headErrorMetres": 0,
+        "lashErrorMetres": 0,
+        "normalVectorError": 0
+      }
+    ]
+  },
+  "scope": "Independent timing and bounds cases; actual candidate reconstruction and actual S2 topology; independent quaternion comparison; actual app expression/sculpt functions and GLB geometry-assembly body. Final binary serializer and visual lid/globe occlusion are integration checks."
+}

@@ -1,0 +1,35 @@
+{
+  "command": "python scripts/refine_subnasal_shadow_v18.py --build-final --out .work/v18/nose/reproduced-final",
+  "baseline_manifest": "scripts/data/v18/baseline-v17/manifest.json",
+  "script_sha256": "119b5c902fec7d117bd1d88719de4ee96c0508712d97b001eb3cb2c333c2b3ff",
+  "expected_geometry_sha256": "7ae234127c5a2f4f8e1c320fce075d2b00c604185fbffc327c938cac0fc90855",
+  "expected_bind_sha256": "614fde73d034709b0f23332f0abc3f65908f0fb20ba34b7be49fcbb0de8344be",
+  "expected_atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "source_parameters": {
+    "root": {
+      "mls_mm": 5.0,
+      "max_mm": 0.65,
+      "lower_y": 0.2455,
+      "upper_y": 0.2536,
+      "depth_only": true
+    },
+    "aperture": {
+      "major": 0.9,
+      "minor": 0.72,
+      "blend": 0.9,
+      "max_mm": 1.1,
+      "collar_mm": 4.0,
+      "distributed": true,
+      "rim_fair_mm": 0.4,
+      "affine": true,
+      "normal_fair": true,
+      "medial_mm": 3.2
+    }
+  },
+  "cache_inputs": [
+    ".work/refine-v10/gnm_web_arrays.npz",
+    ".work/refine-v2/subdivision/stencil_l{0,1,2}.npz",
+    ".work/refine-v2/subdivision/topology_l{0,1,2}.npz"
+  ],
+  "cache_note": "Existing project GNM/subdivision caches derived from the unchanged official web model; raster backend compiles from scripts/texture_raster.cpp if needed."
+}

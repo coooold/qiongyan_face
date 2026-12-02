@@ -1,0 +1,190 @@
+{
+  "version": 18,
+  "status": "medial06 frozen after actual fullblink contact preflight; integrated nine-state runtime audit pending",
+  "method": "Cancel the iris-centred analytic closure-field change after whole-globe registration; retain the accepted v17 upper/lower lid classification and trajectory. Optionally retarget the bounded neutral lid refinement to the accepted closed surface.",
+  "file": "blink-clearance-corrective-v18.bin",
+  "dtype": "little-endian float32 xyz",
+  "native_vertex_count": 17821,
+  "corrective_sha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+  "baseline_corrective_sha256": "803214645eb8e9fccd98aac9d962af9c1590ada09f17c07bbee389dbd8bb08ef",
+  "baseline_native_sha256": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+  "candidate_native_sha256": "e4eaca6a62a8eae45f11be34ff769c7ae59c7139fdc2e7b8b1e890c32ee2bbe8",
+  "candidate_bind_sha256": "40078a40c7e94f05064da014e16d6d6f65791cc82e7c8fc34916ffa65f82003b",
+  "baseline_iris_centers_m": [
+    [
+      0.030468657933946312,
+      0.29650997036489946,
+      0.10751780906114085
+    ],
+    [
+      -0.031103856829476768,
+      0.29650997036489946,
+      0.10751780906114085
+    ]
+  ],
+  "current_iris_centers_m": [
+    [
+      0.030358157120645046,
+      0.29703052753004533,
+      0.11101780870351298
+    ],
+    [
+      -0.03099335620886293,
+      0.29703052753004533,
+      0.11101780870351298
+    ]
+  ],
+  "classification_changed_controls": [
+    520,
+    583,
+    595,
+    1029,
+    1059,
+    1062,
+    1071,
+    1166,
+    1167,
+    1274,
+    1281,
+    4799,
+    4932,
+    4933,
+    5035,
+    6098,
+    6127,
+    6648,
+    6711,
+    6723,
+    7157,
+    7187,
+    7190,
+    7199,
+    7294,
+    7295,
+    7402,
+    7409,
+    10927,
+    11060,
+    11061,
+    11163,
+    12226,
+    12255
+  ],
+  "changed_corrective_controls": 1310,
+  "maximum_added_corrective_mm": 2.0426643615741322,
+  "neutral_unchanged": true,
+  "whole_globe_and_non_skin_corrective_unchanged": true,
+  "closed_lid_endpoint_retargeted": true,
+  "canthus_geometry_sha256": "c9046b2d5df5b55d6ae9043e02d4ca5c44bf814843faf66e88c15d1538b311df",
+  "closed_lid_endpoint_changed_controls": 160,
+  "maximum_closed_lid_endpoint_retargeting_mm": 0.3052874588617144,
+  "no_clearance_inflation": true,
+  "medial_gap_coaptation": {
+    "constraint_file_sha256": "9acd224cf2cc6850f0d1e887638d207d19c9989149459f14bbd3cf57048ae3f0",
+    "constraint_rows": 26,
+    "native_donor_controls": 63,
+    "target_y_mm_range": [
+      -0.6848252657986844,
+      -0.17696505315973687
+    ],
+    "constraint_rmse_mm": 0.05593100882732814,
+    "maximum_added_y_mm": 0.899999999590231,
+    "forward_z_shift_mm": 0.0,
+    "method": "Bounded least squares on measured upper-rim S2 barycentric rows, quad-adjacency smoothing and fixed-collar fading; exact mirrored Y displacement."
+  },
+  "support": "Analytic field compensation uses native skin lid regions 6 and 7. Closed-endpoint retargeting uses the exact bounded canthus proposal, including its unlabeled wet return controls. Exact paired reflection; multiplied by blink in the existing app sculpt path.",
+  "trajectory_scope": "Corrects the discontinuous closure-anchor dependency, not the eye placement. Further surface clearance is assessed using actual S2 and eyelash geometry.",
+  "production_app_sha256": "915bcc03ceae64906b6e8fc558fb4951e42cb59b77401d8e2f6dc75d46ec2bfe",
+  "medial_oblique_coaptation": {
+    "parent_corrective_sha256": "a31d4aa1d7fef617048d789b75bf0613fa38adf5f530262df42126f4be0a8840",
+    "constraint_sha256": "eddbaaf338fc6b78c50f16293ece38591cd8cda2d3f68ca6ddbba7f0cd81d148",
+    "source_runtime_manifest_sha256": "b7663fe347fe77c7d9755bd08e1041ed5f332e8ca25dda31d2df4cd7f4628de0",
+    "fraction_of_measured_half_gap": 1.4,
+    "limit_mm": 0.9,
+    "upper_constraint_rows": 74,
+    "donor_native_controls": 91,
+    "maximum_added_y_mm": 0.8999999999999367,
+    "constraint_rmse_mm": 0.3142327476916686,
+    "xz_added_mm": 0.0,
+    "fixed_lower_wall_max_added_mm": 0.0,
+    "pinned_inner_return_ids": [
+      555,
+      558,
+      560,
+      561,
+      562,
+      564,
+      565,
+      5870,
+      5871,
+      5872,
+      5873,
+      6014,
+      6015,
+      6016,
+      6017,
+      6094,
+      6095,
+      6096,
+      6097
+    ],
+    "nonpenetration": {
+      "constraint_sha256": "717418415961158ea13dd5dfcf6d4cada78929e2855d06c394d4cf424c8369d3",
+      "rows": 115,
+      "minimum_bound_margin_mm": -4.017543676210211e-14,
+      "method": "Preserve the frozen05 Y ordering of actual opposing wet-rim triangles over their common XZ footprint. Only the existing forward upper-lid unknowns move.",
+      "constraint_file": "closure-medial-nonpenetration-v18.json"
+    },
+    "neutral_and_globes_unchanged": true,
+    "method": "Additional bounded least squares on actual forward upper-edge barycentric rows only, inverse-edge-length quad fairing plus fixed collar. Exact reflected Y field. This is added to frozen05, not substituted for its total corrective.",
+    "script_sha256": "93dd1752fe8e39e6aaa2e4cff1ac4f819ea7e4b610a03569738f1c7f2c78d9c3"
+  },
+  "selected_medial_candidate": "06",
+  "validation": {
+    "fullblink_new_skin_skin_contacts": 0,
+    "fullblink_contact_preflight_file": "closure-fullblink-contact-preflight-v18.json",
+    "fullblink_contact_preflight_sha256": "8aa47c3a8879aa2f7d3aa8333efd303776b05979afb46ac580fdf598efcd02c0",
+    "runtime_manifest_sha256": "915d223efe701ee20c79914cf8cde7ec2e98909721e2df16ba13aa1b05746e88",
+    "fullblink_preflight_eye_pixels": {
+      "front": 0,
+      "left_front": 0,
+      "left_profile": 0,
+      "medial": 453,
+      "under": 1,
+      "mirror_under": 1
+    },
+    "baseline_medial_eye_pixels": 537,
+    "source05_medial_eye_pixels": 1179,
+    "scope": "Actual exported fullblink skin-skin contact preflight passed. Visibility numbers are fixed-camera linear preflight; formal combined nine-state audit remains required."
+  },
+  "retired_medial_candidates": [
+    {
+      "candidate": "01",
+      "reason": "Insufficient medial closure."
+    },
+    {
+      "candidate": "02",
+      "reason": "14 deep inner-return self-crossing pairs and 54 opposing wet-rim crossing pairs."
+    },
+    {
+      "candidate": "03",
+      "reason": "Added nonpenetration constraints left medial visibility above baseline."
+    },
+    {
+      "candidate": "04",
+      "reason": "Two neighboring wet-rim crossing groups and one float-scale crossing remained."
+    },
+    {
+      "candidate": "05",
+      "reason": "Full neighbor constraints reintroduced excess medial visibility."
+    }
+  ],
+  "reproduction": {
+    "command": "python scripts/data/v18/eye-position/final/reproduce_medial_closure_v18.py",
+    "source05_manifest": "closure-source05/manifest-v18.json",
+    "front_constraints": "closure-front-gap-constraints-v18.json",
+    "medial_constraints": "closure-medial-gap-constraints-v18.json",
+    "nonpenetration_constraints": "closure-medial-nonpenetration-v18.json",
+    "documentation": "CLOSURE_REPRODUCTION.md"
+  }
+}

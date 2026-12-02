@@ -1,0 +1,23 @@
+{
+  "status": "neutral visual review complete",
+  "source": "Actual preview tab3 via browser screenshot; CPU compatibility renderer; no reference overlay. All shapes and expressions zero; gaze 0/0; S2; photo eyes and 168 default lashes.",
+  "native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+  "bind_sha256": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292",
+  "atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "app_sha256": "3198c1619c76b6849a16d89304efe009f3b94751c2aee13c3408782a61391624",
+  "captured_blink_corrective_sha256": "a31d4aa1d7fef617048d789b75bf0613fa38adf5f530262df42126f4be0a8840",
+  "scope": "These are zero-blink captures. They validate neutral geometry/skin only and do not accept the provisional blink corrective; final expression evidence is separate.",
+  "files": {
+    "candidate-eyes-front-skin.jpg": "a054ff8719973a69c09ca64a0dd4223be33f032a78f91b63bac73cc008a133fc",
+    "candidate-eyes-front-clay.jpg": "a1490de72d1ec5fe071421fccb8af0042b20ab7d659287ea07a9a8026716e970",
+    "candidate-nose-front-clay.jpg": "aa0e470f1e2ecc7e388b599c67b7f5ab3c2e87577454caba49bfd38a74fd7fbb",
+    "candidate-nose-under-clay.jpg": "8194669d090c222b3b6c17307a04fe39f1be8bd4ad02bf3869da3c67ccc89783",
+    "candidate-nose-under-skin.jpg": "3854f27774171efa04d0028888e84c4f91e09172dd7465149bfd48ba45493fec",
+    "candidate-nose-oblique-skin.jpg": "f8354aed4cf41b2c062587855c83739ed602f4a80b904cde25d62721a0f4bee2",
+    "candidate-nose-oblique-clay.jpg": "d92a900e8080b1dec73416d2701c697f86dd822bb06dc7a06649378999cb4087",
+    "candidate-nose-right-oblique-clay.jpg": "770d6b9bb401370e1fac491cf879082e5592afac60743dcee9829be5320d7002",
+    "candidate-left-profile-skin.jpg": "6b46b7ae72bc672197602f40b688a97ebe5cd6f05764fb57b17c28ab0708af0a",
+    "candidate-left-front-skin.jpg": "a04bde9b3e7e15378f65f92be8ba750403b87aa8947be9f5ad7b9d1d5d0f52d5",
+    "candidate-front-skin.jpg": "1467370d96d279192f1243cdf99e287c6d304d79f146273049897479eb43e9ae"
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "view": 0,
+    "name": "jaw_angle_screen_left",
+    "reason": "The annotated apparent jaw angle is not the same anatomical point as the old fixed GNM landmark. Jaw shape is instead constrained by its measured silhouette."
+  },
+  {
+    "view": 0,
+    "name": "jaw_angle_screen_right",
+    "reason": "The annotated apparent jaw angle is not the same anatomical point as the old fixed GNM landmark. Jaw shape is instead constrained by its measured silhouette."
+  },
+  {
+    "view": 1,
+    "name": "jaw_angle",
+    "reason": "The annotated apparent jaw angle is not the same anatomical point as the old fixed GNM landmark. Jaw shape is instead constrained by its measured silhouette."
+  },
+  {
+    "view": 2,
+    "name": "nose_root",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 2,
+    "name": "nose_base",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 2,
+    "name": "lip_upper_tip",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 2,
+    "name": "lip_seam",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 2,
+    "name": "lip_lower_tip",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 2,
+    "name": "chin_front",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 2,
+    "name": "jaw_angle",
+    "reason": "The annotated apparent jaw angle is not the same anatomical point as the old fixed GNM landmark. Jaw shape is instead constrained by its measured silhouette."
+  },
+  {
+    "view": 4,
+    "name": "nose_root",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 4,
+    "name": "nose_base",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 4,
+    "name": "lip_upper_tip",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 4,
+    "name": "lip_seam",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 4,
+    "name": "lip_lower_tip",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 4,
+    "name": "chin_front",
+    "reason": "Profile outline annotation has no stable point correspondence; replaced by silhouette constraints."
+  },
+  {
+    "view": 4,
+    "name": "jaw_angle",
+    "reason": "The annotated apparent jaw angle is not the same anatomical point as the old fixed GNM landmark. Jaw shape is instead constrained by its measured silhouette."
+  },
+  {
+    "view": 5,
+    "name": "jaw_angle",
+    "reason": "The annotated apparent jaw angle is not the same anatomical point as the old fixed GNM landmark. Jaw shape is instead constrained by its measured silhouette."
+  }
+]

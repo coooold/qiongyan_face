@@ -1,0 +1,75 @@
+{
+  "reference_file": "dist/assets/reference.png",
+  "reference_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+  "source_view_policy": "Original front=0, left-front=1, left-profile=2; no mirrored or synthetic image used as independent evidence.",
+  "profile_iris_rows_y_front_edge_back_edge_px": [
+    [
+      223.0,
+      114.8,
+      119.8
+    ],
+    [
+      225.0,
+      115.1,
+      119.7
+    ],
+    [
+      227.0,
+      115.2,
+      119.7
+    ],
+    [
+      229.0,
+      115.4,
+      119.7
+    ],
+    [
+      231.0,
+      115.8,
+      119.6
+    ],
+    [
+      233.0,
+      116.1,
+      119.1
+    ]
+  ],
+  "profile_edge_uncertainty_px": 0.8,
+  "profile_visible_iris_top_bottom_y_px": [
+    221.5,
+    234.0
+  ],
+  "profile_visible_iris_vertical_uncertainty_px": 1.0,
+  "profile_cornea_or_limbus_front_edge_midrows_x_px": [
+    114.5,
+    115.5
+  ],
+  "front_original_pupil_centres_px": [
+    [
+      324.0,
+      227.5
+    ],
+    [
+      228.5,
+      227.7
+    ]
+  ],
+  "front_guard_policy": "Keep the accepted front-projected anatomical iris axes within 1 original source pixel; report measured photo error separately.",
+  "left_front_original_visible_iris_centre_px": [
+    223.6,
+    229.5
+  ],
+  "left_front_centre_uncertainty_px": 1.2,
+  "left_front_guard_policy": "Report visible iris and ocular exposure, including any residual cross-view inconsistency. Do not move camera or use an atlas shift.",
+  "old_v14_profile_detector_target_px": [
+    121.19894,
+    226.87408
+  ],
+  "old_v14_positive_globe_translation_mm": [
+    -2.0848979415802193,
+    0.6700556088107815,
+    -5.5
+  ],
+  "old_target_diagnosis": "At the original profile mid-iris rows, x=121.20 lies behind the brown iris band, in the pale scleral region. The v14 fit hit its -5.5 mm depth bound.",
+  "annotation_method": "Manual review of unmodified original source pixel crops with coordinate grid. Edges have finite pixel uncertainty; these are fitting observations, not held-out validation."
+}

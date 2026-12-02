@@ -1,0 +1,23 @@
+{
+  "version": 18,
+  "status": "accepted",
+  "reviewer": "independent face_detail_audit_v18",
+  "native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+  "atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "reviewed_images": {
+    "scripts/data/v18/validation/merged-neutral-v18-canthus-diagnosis.jpg": "671087a3cf2256da8883102cfc35dda71fe01a3bea31b739c2a518883bbbf49a",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-front-clay.png": "de0ac3acb5a1e06ea2eebe64ceec0a77443718c000f3de0965e5889deaf004ec",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-front-skin.png": "1d0890cbc0765f4ecf533e7482029a85502ed168e9013bfa446a1a14583c11d0",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low60-skin.png": "6b944bb5b97f06dae0b4d2f97d940f384a74ac0b8fc1cb5c787252f31f3bb85c",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-left-clay.png": "3b720b5f35b4774ffda8b9ee1b2622275d4e2f521f0ce8aee4e0fd1b7162847b",
+    "scripts/data/v18/validation/merged-neutral-v18-nose-low-right-clay.png": "fe5b6acd53e0e24739e92108df4a88bace51b7a0d0b1aa6d54503dbbdb6d8917"
+  },
+  "findings": [
+    "The actual merged S2 neutral canthal skin maintains a continuous material-0 caruncle surface. The short anterior wet-fold ridge is smoother in frontal, profile and oblique white-clay views; the forward complete globe reduces the previously overexposed inner bag without adding a detached skin flap.",
+    "The nasal-root transverse groove is reduced in white clay. A shallow crease and cavity-related shading remain; this is a local improvement rather than an assertion that all shading is flat or removed.",
+    "Both nostril rims form continuous narrowed, rounded openings with real recessed vestibular surfaces. Under and mirrored oblique views retain cavity depth and bilateral contour correspondence; the nasal bridge, tip and external alar shape remain consistent with the protected geometry.",
+    "The nasal color correction follows the current cavity surface and remains confined to the exact nasal UV support. The dark inner cavity remains distinct from the columella and root instead of being painted over.",
+    "The source-profile iris boundary fit improves, but the original left-front visible iris-centroid residual increases. This known multi-view compromise and the remaining model/texture simplification are retained explicitly in the numerical source audit; no whole-photo pixel equivalence is claimed."
+  ],
+  "scope": "Neutral geometry and atlas only. The separate final actual-runtime audit must decide blink, extreme gaze, coaptation contacts and all lashes; this visual acceptance does not accept a rejected closure candidate."
+}

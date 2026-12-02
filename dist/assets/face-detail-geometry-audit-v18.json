@@ -1,0 +1,436 @@
+{
+  "version": 18,
+  "status": "pass",
+  "checks": {
+    "frozen_v17_baseline_files_unchanged": true,
+    "finite_native_and_bind": true,
+    "same_native_and_bind_increment": true,
+    "nonempty_geometry_repair": true,
+    "changed_only_in_independent_canthus_or_nasal_domain": true,
+    "all_eleven_mouth_rings_preserved": true,
+    "complete_ears_and_root_preserved": true,
+    "neck_chest_and_chin_below_238mm_preserved": true,
+    "all_oral_non_skin_components_preserved": true,
+    "both_complete_globes_are_rigid_transforms": true,
+    "complete_both_layer_globes_are_mirrored": true,
+    "l0_global_contacts_match_v17_exact_pairs": true,
+    "l0_continuous_path_nondegenerate": true,
+    "l0_no_reversed_triangles": true,
+    "l1_global_contacts_match_v17_exact_pairs": true,
+    "l1_continuous_path_nondegenerate": true,
+    "l1_no_reversed_triangles": true,
+    "l2_global_contacts_match_v17_exact_pairs": true,
+    "l2_continuous_path_nondegenerate": true,
+    "l2_no_reversed_triangles": true,
+    "entire_changed_support_symmetric": true,
+    "complete_ears_s2_preserved": true,
+    "no_new_isolated_severe_s2_crease": true,
+    "both_medial_and_lateral_eye_landmarks_preserved": true,
+    "nasal_tip_and_dorsum_anchors_preserved": true,
+    "nasal_outer_profile_outside_authorized_root_transition_preserved": true,
+    "deep_nostril_vestibule_anchors_preserved": true,
+    "nose-low60_actual_cavity_remains_visible": true,
+    "nose-low-left_actual_cavity_remains_visible": true,
+    "nose-low-right_actual_cavity_remains_visible": true,
+    "positive_genuine_cavity_depth_retained": true,
+    "negative_genuine_cavity_depth_retained": true
+  },
+  "baseline_native_sha256": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+  "candidate_native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+  "candidate_bind_sha256": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292",
+  "audit_script_sha256": "7cb768afdec94ac924cdf1498cbba652735e409a4af80e83d9c4cbd6d8654562",
+  "runtime_hashes": {
+    "dist/vendor/EyeGaze.js": "1193098b9b52c2d69c18badbd9e4a161ede268ae0ed37674fe32148ff750c7b0",
+    "dist/vendor/EyeAppearance.js": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2",
+    "dist/vendor/EyelashGeometry.js": "347ede81b2a3f6312cbbefc30cd7cd3bddb70edca9f2f7790b6d7d33a88bb482",
+    "dist/vendor/GNMModel.js": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f",
+    "dist/vendor/SubdivisionSurface.js": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652",
+    "dist/vendor/SymmetricDeformation.js": "a2ed988db98deabfe935304abbfc8bba83866bfee26cbdcc4e64f7ef36d987d8",
+    "dist/app.js": "3198c1619c76b6849a16d89304efe009f3b94751c2aee13c3408782a61391624"
+  },
+  "changed_native_vertices": 1938,
+  "changed_canthus_vertices": 1174,
+  "changed_nose_vertices": 236,
+  "native_change_mm": {
+    "count": 1938,
+    "min": 1.862645149230957e-06,
+    "mean": 2.8580905624675648,
+    "p95": 3.5402242617354696,
+    "max": 3.5402242617354696
+  },
+  "landmark_changes_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.008742181988541375,
+    0.2420905593001066,
+    0.040559023570141406,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "same_native_bind_max_error_m": 1.4901161193847656e-08,
+  "s2_changed_support_symmetry_mm": {
+    "count": 10941,
+    "min": 0.0,
+    "mean": 1.9488055241589246e-07,
+    "p95": 2.9103830456733704e-07,
+    "max": 2.971905360693583e-07
+  },
+  "levels": {
+    "0": {
+      "skin_triangles": 24820,
+      "changed_triangles": 1018,
+      "minimum_continuous_path_area_m2": 3.432786629281131e-09,
+      "degenerate_continuous_path_triangles": 0,
+      "normal_turns_over_90_degrees": 0,
+      "affected_area_ratio": {
+        "count": 1018,
+        "min": 0.3623636699626911,
+        "mean": 0.9795523499694934,
+        "p95": 1.2685016751462042,
+        "max": 3.435119450875257
+      },
+      "global_nonadjacent_contacts": 18,
+      "same_exact_contact_pairs_as_v17": true
+    },
+    "1": {
+      "skin_triangles": 99280,
+      "changed_triangles": 5232,
+      "minimum_continuous_path_area_m2": 1.453160209732226e-09,
+      "degenerate_continuous_path_triangles": 0,
+      "normal_turns_over_90_degrees": 0,
+      "affected_area_ratio": {
+        "count": 5232,
+        "min": 0.6596761597194101,
+        "mean": 0.9837255170844819,
+        "p95": 1.1658484334352044,
+        "max": 2.307248965120693
+      },
+      "global_nonadjacent_contacts": 0,
+      "same_exact_contact_pairs_as_v17": true
+    },
+    "2": {
+      "skin_triangles": 397120,
+      "changed_triangles": 22656,
+      "minimum_continuous_path_area_m2": 2.480209830982661e-10,
+      "degenerate_continuous_path_triangles": 0,
+      "normal_turns_over_90_degrees": 0,
+      "affected_area_ratio": {
+        "count": 22656,
+        "min": 0.6656791864982369,
+        "mean": 0.9857262890466348,
+        "p95": 1.1506639722986876,
+        "max": 2.8008852199941607
+      },
+      "global_nonadjacent_contacts": 0,
+      "same_exact_contact_pairs_as_v17": true
+    }
+  },
+  "local_curvature_probes": {
+    "canthus": {
+      "affected_edge_count": 15088,
+      "before_dihedral_deg": {
+        "count": 15088,
+        "min": 0.002416981169567015,
+        "mean": 3.664476947154926,
+        "p95": 11.363144704804613,
+        "max": 49.91170904078968
+      },
+      "after_dihedral_deg": {
+        "count": 15088,
+        "min": 0.0007571465716181134,
+        "mean": 2.9851869758621294,
+        "p95": 9.445498442459883,
+        "max": 25.918749193696296
+      },
+      "before_edges_over_40deg": 14,
+      "after_edges_over_40deg": 0,
+      "new_isolated_severe_crease_edges": 0
+    },
+    "nose": {
+      "affected_edge_count": 19572,
+      "before_dihedral_deg": {
+        "count": 19572,
+        "min": 1.079947731352768e-05,
+        "mean": 3.3004128046185945,
+        "p95": 8.99485739987365,
+        "max": 20.852013620033784
+      },
+      "after_dihedral_deg": {
+        "count": 19572,
+        "min": 0.001319074481129913,
+        "mean": 3.201814623024209,
+        "p95": 9.103953735606572,
+        "max": 22.981529415571934
+      },
+      "before_edges_over_40deg": 0,
+      "after_edges_over_40deg": 0,
+      "new_isolated_severe_crease_edges": 0
+    }
+  },
+  "complete_globe_rigid_transform_probes": {
+    "1": {
+      "vertices": 771,
+      "rotation_matrix_row_vector": [
+        [
+          0.9999999999999998,
+          -4.3689804266407665e-11,
+          8.904330486807298e-10
+        ],
+        [
+          4.36898823897325e-11,
+          1.0000000000000002,
+          -3.538737395592824e-14
+        ],
+        [
+          -8.904330505354172e-10,
+          3.52802212574066e-14,
+          1.0000000000000002
+        ]
+      ],
+      "rotation_degrees": 0.0,
+      "center_translation_mm": [
+        -0.11050059724642541,
+        0.520557165145874,
+        3.4999996423721313
+      ],
+      "rigid_fit_residual_mm": {
+        "count": 771,
+        "min": 8.170646138840552e-07,
+        "mean": 9.193753719730422e-07,
+        "p95": 1.0432342334701202e-06,
+        "max": 1.045422776646211e-06
+      },
+      "maximum_vertex_motion_mm": 3.5402242617354696
+    },
+    "2": {
+      "vertices": 771,
+      "rotation_matrix_row_vector": [
+        [
+          0.9999999999999999,
+          3.910592386104668e-11,
+          1.8412628622092997e-10
+        ],
+        [
+          -3.910600310956645e-11,
+          1.0000000000000002,
+          -1.826417844326085e-14
+        ],
+        [
+          -1.8412628503510687e-10,
+          1.7287122547004923e-14,
+          1.0000000000000002
+        ]
+      ],
+      "rotation_degrees": 0.0,
+      "center_translation_mm": [
+        0.11050057791937157,
+        0.520557165145874,
+        3.4999996423721313
+      ],
+      "rigid_fit_residual_mm": {
+        "count": 771,
+        "min": 8.417299463549708e-07,
+        "mean": 9.234208374085759e-07,
+        "p95": 1.0197463933269714e-06,
+        "max": 1.0208734842818674e-06
+      },
+      "maximum_vertex_motion_mm": 3.5402242617354696
+    },
+    "mirror": {
+      "fixed_baseline_bijection_vertices": 771,
+      "final_error_mm": {
+        "count": 771,
+        "min": 2.9103830456733704e-07,
+        "mean": 3.158010967587992e-07,
+        "p95": 2.9103830456733704e-07,
+        "max": 2.153683453798294e-06
+      }
+    }
+  },
+  "allowed_eye_position_change": true,
+  "nasal_outer_shape_and_cavity_probes": {
+    "source_fixed_semantic_cup_labels": "scripts/data/v15/nostril/final/nostril-support-v15.npz",
+    "source_sha256": "96451d3c8a0f5d744782ae7f65b35df07816b1fb62668a8f30bf20d9ba66a659",
+    "retained_anchor_counts": {
+      "deep_native": 26,
+      "tip_dorsum_native": 60,
+      "profile_native": 213,
+      "inside_native": 148,
+      "rim_native": 46
+    },
+    "visible_true_cavity": [
+      {
+        "view": "nose-low60",
+        "stage": "before",
+        "visible_true_cavity_pixels": 12354,
+        "visible_true_cavity_area_mm2": 83.13162231445314
+      },
+      {
+        "view": "nose-low60",
+        "stage": "after",
+        "visible_true_cavity_pixels": 10942,
+        "visible_true_cavity_area_mm2": 73.63009643554689
+      },
+      {
+        "view": "nose-low-left",
+        "stage": "before",
+        "visible_true_cavity_pixels": 8562,
+        "visible_true_cavity_area_mm2": 57.61477661132814
+      },
+      {
+        "view": "nose-low-left",
+        "stage": "after",
+        "visible_true_cavity_pixels": 7485,
+        "visible_true_cavity_area_mm2": 50.36750793457032
+      },
+      {
+        "view": "nose-low-right",
+        "stage": "before",
+        "visible_true_cavity_pixels": 8562,
+        "visible_true_cavity_area_mm2": 57.61477661132814
+      },
+      {
+        "view": "nose-low-right",
+        "stage": "after",
+        "visible_true_cavity_pixels": 7485,
+        "visible_true_cavity_area_mm2": 50.36750793457032
+      }
+    ],
+    "depth_probes": [
+      {
+        "side": 1,
+        "rim_controls": 23,
+        "deep_controls": 13,
+        "baseline_plane_normal": [
+          -0.7292743412738739,
+          0.5558615164210698,
+          -0.39896981053912617
+        ],
+        "before_deep_anchor_distance_to_rim_plane_mm": {
+          "count": 13,
+          "min": 0.8096077914589973,
+          "mean": 2.2026222534309983,
+          "p95": 3.8065702194949624,
+          "max": 4.0197791953375726
+        },
+        "after_deep_anchor_distance_to_rim_plane_mm": {
+          "count": 13,
+          "min": 0.8213907549719214,
+          "mean": 2.214405216943922,
+          "p95": 3.8183531830078863,
+          "max": 4.031562158850496
+        }
+      },
+      {
+        "side": -1,
+        "rim_controls": 23,
+        "deep_controls": 13,
+        "baseline_plane_normal": [
+          0.7292743313687899,
+          0.5558615275056834,
+          -0.3989698132010145
+        ],
+        "before_deep_anchor_distance_to_rim_plane_mm": {
+          "count": 13,
+          "min": 0.8096076646996186,
+          "mean": 2.2026223463381895,
+          "p95": 3.806570404046082,
+          "max": 4.019779392560109
+        },
+        "after_deep_anchor_distance_to_rim_plane_mm": {
+          "count": 13,
+          "min": 0.8213906146588326,
+          "mean": 2.2144052962974037,
+          "p95": 3.8183533540052967,
+          "max": 4.031562342519323
+        }
+      }
+    ],
+    "full_legacy_profile_changed_controls": 44,
+    "protected_outer_nasal_profile_controls": 162,
+    "authorized_subnasal_profile_change_mm": {
+      "count": 213,
+      "min": 0.0,
+      "mean": 0.029409505391905587,
+      "p95": 0.20270049571990956,
+      "max": 0.5132555961608887
+    },
+    "limits": "Cup semantic rim is a fixed interior label boundary, not a claim that it equals every apparent outer nostril lip. New nostril rim shape is permitted; nasal outer profile, deep vestibule and tip/dorsum remain protected."
+  },
+  "historical_contact_provenance": {
+    "0": {
+      "path": "scripts/data/v17/validation/global-contact-l0.json",
+      "sha256": "3fb6abf9d94dcdfe442fc5dd422901b7359ebf6635ba7fdc137ad7c9138eb2f2"
+    },
+    "1": {
+      "path": "scripts/data/v17/validation/global-contact-l1.json",
+      "sha256": "b5d71dc5788861330cf5df4bbc50bf1c33d5dc3c4a3650cfd449db69c4bdbc3f"
+    },
+    "2": {
+      "path": "scripts/data/v17/validation/global-contact-l2.json",
+      "sha256": "3ab54c9112d4b37e33344e90313a7446b42ec34f13993c96579b0d5700f36f8a"
+    }
+  },
+  "scope": "Full neutral skin at L0/S1/S2, complete exact baseline contact-pair comparison, linear-path triangle degeneracy, protected anatomy and symmetric changed support. This report alone does not claim texture correctness, blink, gaze or lash clearance."
+}

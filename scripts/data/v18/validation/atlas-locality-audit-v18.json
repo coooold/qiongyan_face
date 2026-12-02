@@ -1,0 +1,53 @@
+{
+  "version": 18,
+  "status": "pass",
+  "checks": {
+    "same_atlas_dimensions": true,
+    "all_actual_changed_texels_have_skin_material_uv_ownership": true,
+    "all_actual_changed_texels_map_to_canthus_or_nose": true,
+    "complete_ears_and_root_atlas_pixels_preserved": true,
+    "complete_eleven_mouth_rings_atlas_pixels_preserved": true,
+    "inner_eye_skin_atlas_pixels_preserved": true,
+    "actual_changed_texels_equal_declared_exact_mask": true,
+    "actual_changes_inside_declared_uv_support": true,
+    "proposal_rgb_values_match_current_atlas": true,
+    "atlas_source_geometry_hash_verified": true,
+    "merged_actual_baked_surface_is_exactly_unchanged": true,
+    "atlas_support_bound_to_frozen_base_texture": true,
+    "bilateral_actual_uv_correction_agrees_with_quantization": true
+  },
+  "candidate_native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+  "atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "baseline_atlas_sha256": "9cb25520ccff2e920fda0e67ca6d804285108aea69fdf9f7e7875898b0c8d726",
+  "changed_skin_texels": 17249,
+  "max_rgb_delta": 16,
+  "actual_changed_skin_position_bounds_m": {
+    "min": [
+      -0.01177273504436016,
+      0.25143498182296753,
+      0.12321975082159042
+    ],
+    "max": [
+      0.011141806840896606,
+      0.2600637376308441,
+      0.13787046074867249
+    ]
+  },
+  "actual_changed_canthus_texels": 0,
+  "actual_changed_nose_texels": 17249,
+  "bilateral_correction_rgb_error": {
+    "count": 52368,
+    "min": 0.0,
+    "mean": 0.011634803964228061,
+    "p95": 0.040981203317187465,
+    "max": 0.9573296010494232
+  },
+  "support": {
+    "path": "scripts/data/v18/nose/final/atlas-change-mask-v18.npz",
+    "sha256": "8da4f98666fa9fdbe385184be0c6a1244758a35db1d7f0f82ac7095e81e8ccd5",
+    "surface_vertices": 5186,
+    "declared_uv_pixels": 28446
+  },
+  "audit_script_sha256": "7cb768afdec94ac924cdf1498cbba652735e409a4af80e83d9c4cbd6d8654562",
+  "scope": "Original official material-0 UV inverse mapping on the actual candidate S2 surface, complete oral ring and ear-root UV preservation, exact pixel comparison, and reflected actual UV correction sampling. Eye materials use their separate unchanged atlas. This mechanical report is complemented by independent white-clay/skin visual review."
+}

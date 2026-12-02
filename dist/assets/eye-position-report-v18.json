@@ -1,0 +1,496 @@
+{
+  "version": 18,
+  "status": "candidate frozen for closure-corrected joint runtime audit",
+  "baseline_native_sha256": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+  "baseline_bind_sha256": "f2e0fdc3cfb38e6eec78cd358b70c6aa01bc95a621235ec44586cc7f1b21af43",
+  "native_sha256": "90b741707155f5c9d3986ebd702a082cc29b67339f231daefcb291683373955d",
+  "bind_sha256": "75f52da0c9cbcef051f38e20cde3733d9b96750a8bc27d426583799ff26afdc0",
+  "native_delta_sha256": "43bfde24d60412a8292da2c79a1ad387b2e2db9f6ddd4c5fab1a3f91239a1bf7",
+  "support_sha256": "d30c5083b47ecce91f9d4061f9bfafbc4e9a2aea77e52075cbe06ce1a46153e0",
+  "reference_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+  "method": "Original profile visible iris front/back boundaries over six measured source-image rows; bounded full-globe translation sweep, exact main front-axis constraint, paired reflection. Cameras, iris atlas, eye shape and scale stay fixed.",
+  "positive_eye_translation_mm": [
+    -0.11050130534806103,
+    0.5205448272907344,
+    3.5
+  ],
+  "candidate_depths_mm": [
+    0,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5,
+    4,
+    4.5
+  ],
+  "selected_depth_mm": 3.5,
+  "selection_reason": "3.5mm is the selected safety-constrained whole-globe correction. 4mm improves the profile edge residual but independently measured neutral and upper-diagonal lash roots enter the globe (-0.0213 and -0.1736mm), so it is rejected. 4.5mm is not pursued. The selected value retains a larger positive margin while substantially improving profile position; final closure-only correction and nine-state audit are separate.",
+  "source_observations": {
+    "reference_file": "dist/assets/reference.png",
+    "reference_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "source_view_policy": "Original front=0, left-front=1, left-profile=2; no mirrored or synthetic image used as independent evidence.",
+    "profile_iris_rows_y_front_edge_back_edge_px": [
+      [
+        223.0,
+        114.8,
+        119.8
+      ],
+      [
+        225.0,
+        115.1,
+        119.7
+      ],
+      [
+        227.0,
+        115.2,
+        119.7
+      ],
+      [
+        229.0,
+        115.4,
+        119.7
+      ],
+      [
+        231.0,
+        115.8,
+        119.6
+      ],
+      [
+        233.0,
+        116.1,
+        119.1
+      ]
+    ],
+    "profile_edge_uncertainty_px": 0.8,
+    "profile_visible_iris_top_bottom_y_px": [
+      221.5,
+      234.0
+    ],
+    "profile_visible_iris_vertical_uncertainty_px": 1.0,
+    "profile_cornea_or_limbus_front_edge_midrows_x_px": [
+      114.5,
+      115.5
+    ],
+    "front_original_pupil_centres_px": [
+      [
+        324.0,
+        227.5
+      ],
+      [
+        228.5,
+        227.7
+      ]
+    ],
+    "front_guard_policy": "Keep the accepted front-projected anatomical iris axes within 1 original source pixel; report measured photo error separately.",
+    "left_front_original_visible_iris_centre_px": [
+      223.6,
+      229.5
+    ],
+    "left_front_centre_uncertainty_px": 1.2,
+    "left_front_guard_policy": "Report visible iris and ocular exposure, including any residual cross-view inconsistency. Do not move camera or use an atlas shift.",
+    "old_v14_profile_detector_target_px": [
+      121.19894,
+      226.87408
+    ],
+    "old_v14_positive_globe_translation_mm": [
+      -2.0848979415802193,
+      0.6700556088107815,
+      -5.5
+    ],
+    "old_target_diagnosis": "At the original profile mid-iris rows, x=121.20 lies behind the brown iris band, in the pale scleral region. The v14 fit hit its -5.5 mm depth bound.",
+    "annotation_method": "Manual review of unmodified original source pixel crops with coordinate grid. Edges have finite pixel uncertainty; these are fitting observations, not held-out validation."
+  },
+  "views_before": {
+    "0": {
+      "visible_iris_bounds_xyxy_px": [
+        313.40234375,
+        224.5,
+        333.546875,
+        235.6796875
+      ],
+      "visible_iris_centroid_px": [
+        324.10887827200304,
+        229.85441317336873
+      ],
+      "visible_iris_area_source_px2": 183.2622528076172,
+      "visible_sclera_area_source_px2": 65.04002380371094,
+      "visible_globe_area_source_px2": 248.30227661132815,
+      "iris_rows_y_front_back_px": [
+        [
+          223.0,
+          null,
+          null
+        ],
+        [
+          225.0,
+          319.8359375,
+          333.3359375
+        ],
+        [
+          227.0,
+          315.6171875,
+          333.546875
+        ],
+        [
+          229.0,
+          314.3515625,
+          333.44140625
+        ],
+        [
+          231.0,
+          313.5078125,
+          332.9140625
+        ],
+        [
+          233.0,
+          314.87890625,
+          331.75390625
+        ]
+      ]
+    },
+    "1": {
+      "visible_iris_bounds_xyxy_px": [
+        215.296875,
+        224.609375,
+        233.33203125,
+        235.89453125
+      ],
+      "visible_iris_centroid_px": [
+        224.50305508172008,
+        229.94417917922883
+      ],
+      "visible_iris_area_source_px2": 175.2532196044922,
+      "visible_sclera_area_source_px2": 76.13031005859375,
+      "visible_globe_area_source_px2": 251.38352966308597,
+      "iris_rows_y_front_back_px": [
+        [
+          223.0,
+          null,
+          null
+        ],
+        [
+          225.0,
+          217.1953125,
+          232.69921875
+        ],
+        [
+          227.0,
+          216.140625,
+          233.12109375
+        ],
+        [
+          229.0,
+          215.61328125,
+          233.2265625
+        ],
+        [
+          231.0,
+          215.40234375,
+          232.91015625
+        ],
+        [
+          233.0,
+          216.45703125,
+          232.171875
+        ]
+      ]
+    },
+    "2": {
+      "visible_iris_bounds_xyxy_px": [
+        121.0234375,
+        221.9140625,
+        127.94140625,
+        232.60546875
+      ],
+      "visible_iris_centroid_px": [
+        124.63703834111966,
+        226.99830451083542
+      ],
+      "visible_iris_area_source_px2": 51.40185546875001,
+      "visible_sclera_area_source_px2": 16.813766479492188,
+      "visible_globe_area_source_px2": 68.21562194824219,
+      "iris_rows_y_front_back_px": [
+        [
+          223.0,
+          121.0234375,
+          124.52734375
+        ],
+        [
+          225.0,
+          121.11328125,
+          127.671875
+        ],
+        [
+          227.0,
+          121.5625,
+          127.8515625
+        ],
+        [
+          229.0,
+          122.37109375,
+          127.94140625
+        ],
+        [
+          231.0,
+          123.80859375,
+          127.671875
+        ],
+        [
+          233.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "views_after": {
+    "0": {
+      "visible_iris_bounds_xyxy_px": [
+        312.875,
+        224.18359375,
+        333.546875,
+        237.47265625
+      ],
+      "visible_iris_centroid_px": [
+        323.64519627390655,
+        230.378996879409
+      ],
+      "visible_iris_area_source_px2": 212.8734283447266,
+      "visible_sclera_area_source_px2": 165.8203582763672,
+      "visible_globe_area_source_px2": 378.69378662109375,
+      "iris_rows_y_front_back_px": [
+        [
+          223.0,
+          null,
+          null
+        ],
+        [
+          225.0,
+          319.203125,
+          333.3359375
+        ],
+        [
+          227.0,
+          314.45703125,
+          333.546875
+        ],
+        [
+          229.0,
+          312.98046875,
+          333.44140625
+        ],
+        [
+          231.0,
+          313.5078125,
+          332.9140625
+        ],
+        [
+          233.0,
+          314.5625,
+          331.75390625
+        ]
+      ]
+    },
+    "1": {
+      "visible_iris_bounds_xyxy_px": [
+        211.921875,
+        224.29296875,
+        230.484375,
+        237.6875
+      ],
+      "visible_iris_centroid_px": [
+        221.58807974282598,
+        230.46360743727973
+      ],
+      "visible_iris_area_source_px2": 198.85762023925784,
+      "visible_sclera_area_source_px2": 168.17857360839844,
+      "visible_globe_area_source_px2": 367.03619384765625,
+      "iris_rows_y_front_back_px": [
+        [
+          223.0,
+          null,
+          null
+        ],
+        [
+          225.0,
+          215.61328125,
+          230.0625
+        ],
+        [
+          227.0,
+          212.66015625,
+          230.37890625
+        ],
+        [
+          229.0,
+          212.02734375,
+          230.484375
+        ],
+        [
+          231.0,
+          212.66015625,
+          230.16796875
+        ],
+        [
+          233.0,
+          213.71484375,
+          229.32421875
+        ]
+      ]
+    },
+    "2": {
+      "visible_iris_bounds_xyxy_px": [
+        115.36328125,
+        220.56640625,
+        122.28125,
+        234.4921875
+      ],
+      "visible_iris_centroid_px": [
+        119.20875015111218,
+        226.53541125181334
+      ],
+      "visible_iris_area_source_px2": 66.770751953125,
+      "visible_sclera_area_source_px2": 71.51702880859375,
+      "visible_globe_area_source_px2": 138.28778076171875,
+      "iris_rows_y_front_back_px": [
+        [
+          223.0,
+          115.36328125,
+          121.921875
+        ],
+        [
+          225.0,
+          115.54296875,
+          122.1015625
+        ],
+        [
+          227.0,
+          115.9921875,
+          122.19140625
+        ],
+        [
+          229.0,
+          116.98046875,
+          122.28125
+        ],
+        [
+          231.0,
+          118.41796875,
+          122.28125
+        ],
+        [
+          233.0,
+          120.125,
+          122.1015625
+        ]
+      ]
+    }
+  },
+  "profile_iris_boundary_measurement": {
+    "method": "Actual S2 visible triangle hits and original axial iris UV boundary at radius1.03 of0.161. Fixed calibrated camera and fixed skin04; reported in original source pixels.",
+    "common_rows_y_px": [
+      223.0,
+      225.0,
+      227.0,
+      229.0,
+      231.0
+    ],
+    "before_common_rows_rmse_px": 7.166089156664849,
+    "after_common_rows_rmse_px": 2.020436194130065,
+    "after_all_six_rows_rmse_px": 2.3457697135289117,
+    "baseline_row233_has_no_visible_iris": true,
+    "after_row233_has_visible_iris": true,
+    "observation_uncertainty_px": 0.8
+  },
+  "front_anatomical_axis_delta_px": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.34350832225780437,
+      -0.007703449448058564
+    ]
+  ],
+  "rigid_globe_preservation": [
+    {
+      "component": 1,
+      "native_controls": 771,
+      "translation_mm": [
+        -0.1105005972464261,
+        0.520557165145874,
+        3.4999996423721313
+      ],
+      "maximum_deviation_from_rigid_translation_mm": 1.0364134487965155e-06,
+      "scleral_pivot_before_m": [
+        0.030455288992715327,
+        0.29658356777003797,
+        0.0940327681497175
+      ],
+      "scleral_pivot_after_m": [
+        0.030344788499665022,
+        0.29710412493961547,
+        0.09753276787111392
+      ],
+      "scleral_radius_before_mm": 14.574255618461175,
+      "scleral_radius_after_mm": 14.574256113776855,
+      "whole_globe_two_layers": true
+    },
+    {
+      "component": 2,
+      "native_controls": 771,
+      "translation_mm": [
+        0.11050057791936876,
+        0.520557165145874,
+        3.4999996423721313
+      ],
+      "maximum_deviation_from_rigid_translation_mm": 1.0170863914672973e-06,
+      "scleral_pivot_before_m": [
+        -0.03109048824150509,
+        0.2965835677700377,
+        0.09403276814971756
+      ],
+      "scleral_pivot_after_m": [
+        -0.03097998774845595,
+        0.29710412493961574,
+        0.09753276787111402
+      ],
+      "scleral_radius_before_mm": 14.574255618457364,
+      "scleral_radius_after_mm": 14.574256113778757,
+      "whole_globe_two_layers": true
+    }
+  ],
+  "unchanged_non_eye_native_max_mm": 0.0,
+  "native_bind_increment_max_difference_mm": 1.234002411365509e-05,
+  "absolute_eye_mirror_error_max_mm": 2.153683453798294e-06,
+  "atlas_and_uv": "All unchanged; no iris-only move, no rescale, no atlas shift.",
+  "canthus_dependency": {
+    "selected_native_sha256": "c9046b2d5df5b55d6ae9043e02d4ca5c44bf814843faf66e88c15d1538b311df",
+    "independent_delta": true,
+    "occlusion_evidence_uses": "canthus04 plus full-globe translation"
+  },
+  "blink_dependency": {
+    "corrective_file": "blink-clearance-corrective-v18.bin",
+    "corrective_sha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "report_file": "blink-clearance-corrective-v18.json",
+    "selected_medial_candidate": "06",
+    "neutral_geometry_unchanged": true,
+    "status": "Actual fullblink new skin-skin contacts zero; combined final nine-state validation pending"
+  },
+  "limitations": [
+    "The reference views are not a calibrated scan; a single fixed geometry/gaze and unchanged cameras cannot remove all cross-view appearance inconsistency.",
+    "The left-front visible iris centroid shifts from about(224.51,229.94) to(221.59,230.46), while the manually reviewed photographed centroid is about(223.6,229.5). This residual is retained, not hidden by texture warping or view-specific eye movement.",
+    "Boundary values are fitting observations at finite original-photo resolution, not held-out accuracy or whole-image pixel identity.",
+    "Default nine-state runtime safety and final browser rendering are reviewed separately; arbitrary sculpt sliders are outside this fixed calibration claim."
+  ],
+  "retired_candidates": [
+    {
+      "depth_mm": 4.0,
+      "reason": "Actual production neutral root front clearance -0.0213mm and upperDiagonal root -0.1736mm; free lash body remained positive but root penetration was unacceptable.",
+      "evidence": ".work/v18/validation/closure-depth4p0/lash-clearance.json"
+    }
+  ],
+  "reproduction": "python scripts/refine_eye_position_v18.py --out .work/v18/eye-position/selected-03p5 --depths 0 3.5 --canthus .work/v18/canthus/candidate-04"
+}

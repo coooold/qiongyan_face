@@ -1,0 +1,28 @@
+{
+  "source_commit": "43798cf734fd0c2d1bfbdb5e69e89a8c4acd3be3",
+  "model_revision": "2026-12-02-ear-attachment-v17",
+  "files": {
+    "blink-clearance-corrective.bin": "803214645eb8e9fccd98aac9d962af9c1590ada09f17c07bbee389dbd8bb08ef",
+    "eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797",
+    "eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "eye-studio-v16.png": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
+    "face-animation-symmetry-v17.json": "b8c35d3b2fd7839a5e613993b8c07ffc2917ded166604277016bc02ef9b6390a",
+    "fitted-displacement.bin": "f2e0fdc3cfb38e6eec78cd358b70c6aa01bc95a621235ec44586cc7f1b21af43",
+    "fitted-vertices.bin": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+    "fitted.json": "60068f7c8004b91f95e17a65f925b8c75896745963696ade475a55cc287ddc25",
+    "skin-reference-v16.png": "9cb25520ccff2e920fda0e67ca6d804285108aea69fdf9f7e7875898b0c8d726"
+  },
+  "source_inputs": {
+    "dist/assets/gnm_head_web.bin.gz": "b20e0d22a773a14c44f48437d0e8ce6c2852d2b1ca58e9d73b148629e5a8c6ee",
+    "dist/assets/gnm_head_uvs.bin": "5c396e14fb429e794b2d520377b392426e70c24af8c3fd4adb2475f02b83cb9a",
+    "dist/assets/reference.png": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "dist/assets/reference-symmetric-v10.png": "c0ab9ad6d6fb34937f177daef918f5e4e492b250898e594cd427461e960b4a86",
+    "dist/vendor/EyeGaze.js": "1193098b9b52c2d69c18badbd9e4a161ede268ae0ed37674fe32148ff750c7b0",
+    "dist/vendor/EyeAppearance.js": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2",
+    "dist/vendor/EyelashGeometry.js": "347ede81b2a3f6312cbbefc30cd7cd3bddb70edca9f2f7790b6d7d33a88bb482",
+    "dist/vendor/GNMModel.js": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f",
+    "dist/vendor/SubdivisionSurface.js": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652",
+    "dist/vendor/SymmetricDeformation.js": "a2ed988db98deabfe935304abbfc8bba83866bfee26cbdcc4e64f7ef36d987d8",
+    "dist/app.js": "915bcc03ceae64906b6e8fc558fb4951e42cb59b77401d8e2f6dc75d46ec2bfe"
+  }
+}

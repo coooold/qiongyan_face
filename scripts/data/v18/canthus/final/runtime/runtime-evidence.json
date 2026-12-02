@@ -1,0 +1,221 @@
+{
+  "source_before": "/workspace/sites/gnm-head-studio/.sites-checkout/.work/v18/runtime/baseline",
+  "source_after": ".work/v18/runtime/final",
+  "before_manifest_sha256": "35a26cddb87b2fbca5b8c33e2c11550e8028fb4c4adc1ce51cdc14eef04971f3",
+  "after_manifest_sha256": "54d13a1e091753f38f65c844a055de521dda397d8de0357777d7472850731f42",
+  "native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+  "states": [
+    "neutral",
+    "blinkHalf",
+    "blinkFull",
+    "yawLeft",
+    "yawRight",
+    "pitchUp",
+    "pitchDown",
+    "upperDiagonal",
+    "lowerDiagonal"
+  ],
+  "cameras": [
+    {
+      "name": "front",
+      "camera": {
+        "name": "front",
+        "yaw": -0.031561317764711876,
+        "pitch": 0.14757235293769091,
+        "roll": 0.017779843861275027,
+        "scale": 15927.97831595018,
+        "tx": -161.16965229564173,
+        "ty": 4598.302895201897,
+        "R": [
+          [
+            0.9992615116876211,
+            -0.01758566722291676,
+            0.03416395129511555
+          ],
+          [
+            0.022409240306419005,
+            0.9889746076506898,
+            -0.1463798188653521
+          ],
+          [
+            -0.03121309354516726,
+            0.14703730727434094,
+            0.9886383429044474
+          ]
+        ]
+      },
+      "source_view": 0,
+      "source_crop": [
+        294,
+        211,
+        344,
+        261
+      ]
+    },
+    {
+      "name": "left-front",
+      "camera": {
+        "name": "left_three_quarter",
+        "yaw": 0.4888537398533586,
+        "pitch": 0.12138040235326938,
+        "roll": 0.07549951846556227,
+        "scale": 16189.865292756736,
+        "tx": 965.2304762598983,
+        "ty": 4698.595742922225,
+        "R": [
+          [
+            0.8846456541190951,
+            -0.07487284740254171,
+            -0.46021312820261234
+          ],
+          [
+            0.009892975739764378,
+            0.9898146636649187,
+            -0.1420178179839295
+          ],
+          [
+            0.46615898112040144,
+            0.1210825681745304,
+            0.8763759558574444
+          ]
+        ]
+      },
+      "source_view": 1,
+      "source_crop": [
+        200,
+        209,
+        250,
+        259
+      ]
+    },
+    {
+      "name": "left-profile",
+      "camera": {
+        "name": "left_profile",
+        "yaw": 1.424276735793553,
+        "pitch": 0.05188992694446902,
+        "roll": 0.08593029448576814,
+        "scale": 16429.553448305418,
+        "tx": 2393.0332873405673,
+        "ty": 4830.659967431828,
+        "R": [
+          [
+            0.14986095693007395,
+            -0.085709063563018,
+            -0.9849851014158302
+          ],
+          [
+            -0.03859154156414591,
+            0.9949692496112552,
+            -0.0924493658589317
+          ],
+          [
+            0.9879536358087384,
+            0.05186664391655149,
+            0.14579939897382407
+          ]
+        ]
+      },
+      "source_view": 2,
+      "source_crop": [
+        95,
+        208,
+        145,
+        258
+      ]
+    },
+    {
+      "name": "inner-oblique",
+      "camera": {
+        "R": [
+          [
+            0.8924127761526155,
+            -0.0,
+            0.4512199429985135
+          ],
+          [
+            -0.022593781919925345,
+            0.9987455776692331,
+            0.04468547979718568
+          ],
+          [
+            -0.4506539226259288,
+            -0.050072658069547644,
+            0.891293313637948
+          ]
+        ],
+        "scale": 19000,
+        "tx": -1063.643277506987,
+        "ty": 5913.310148968651
+      },
+      "source_view": null,
+      "source_crop": null
+    },
+    {
+      "name": "under-medial",
+      "camera": {
+        "R": [
+          [
+            0.9728062146853668,
+            0.0,
+            -0.23162052730603971
+          ],
+          [
+            0.11606589011035609,
+            0.865387276662815,
+            0.4874767384634956
+          ],
+          [
+            0.2004414573445789,
+            -0.5011036433614473,
+            0.8418541208472314
+          ]
+        ],
+        "scale": 19000,
+        "tx": 350.96773210412726,
+        "ty": 6164.303086743304
+      },
+      "source_view": null,
+      "source_crop": null
+    },
+    {
+      "name": "medial-close",
+      "camera": {
+        "R": [
+          [
+            0.7599620028497625,
+            -0.0,
+            0.6499675024372968
+          ],
+          [
+            -0.03245620943949516,
+            0.9987524633981265,
+            0.037948798729255884
+          ],
+          [
+            -0.6491566441879781,
+            -0.04993512647599832,
+            0.7590139224351744
+          ]
+        ],
+        "scale": 20480.0,
+        "tx": -1515.0218511211106,
+        "ty": 6303.780311040382
+      },
+      "source_view": null,
+      "source_crop": null
+    }
+  ],
+  "texture_sources": {
+    "/workspace/sites/gnm-head-studio/.sites-checkout/.work/v18/runtime/baseline": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/baseline-v17/skin-reference-v16.png",
+      "sha256": "9cb25520ccff2e920fda0e67ca6d804285108aea69fdf9f7e7875898b0c8d726"
+    },
+    ".work/v18/runtime/final": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/skin-reference-v18.png",
+      "sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74"
+    }
+  },
+  "eye_texture_sha256": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+  "rendering": "Actual exported production S2 positions / normals / lash tubes; fixed diagnostic diffuse shader and each runtime manifest's exact texture atlas. Not a substitute photograph."
+}

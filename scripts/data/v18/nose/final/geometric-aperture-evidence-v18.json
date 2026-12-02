@@ -1,0 +1,227 @@
+{
+  "method": "Measure visible labelled inner surfaces with actual z-buffer hits.\n\n    These values describe the visible anatomical vestibule, not dark texels\n    and not a claim that a label boundary is the whole outer aperture rim.\n    ",
+  "views": [
+    {
+      "view": "front",
+      "baseline": {
+        "visible_inner_surface_pixels": 4034,
+        "visible_inner_surface_projected_mm2": 30.299822222222218,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 32.147555555555556,
+          "0.5": 30.299822222222218,
+          "0.65": 28.301866666666665
+        },
+        "bbox_xyxy_px": [
+          192,
+          327,
+          408,
+          376
+        ]
+      },
+      "candidate": {
+        "visible_inner_surface_pixels": 3564,
+        "visible_inner_surface_projected_mm2": 26.769599999999997,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 28.55724444444444,
+          "0.5": 26.769599999999997,
+          "0.65": 24.90684444444444
+        },
+        "bbox_xyxy_px": [
+          195,
+          330,
+          405,
+          376
+        ]
+      }
+    },
+    {
+      "view": "under30",
+      "baseline": {
+        "visible_inner_surface_pixels": 10018,
+        "visible_inner_surface_projected_mm2": 75.24631111111111,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 77.6048,
+          "0.5": 75.24631111111111,
+          "0.65": 73.20328888888888
+        },
+        "bbox_xyxy_px": [
+          192,
+          302,
+          408,
+          383
+        ]
+      },
+      "candidate": {
+        "visible_inner_surface_pixels": 8640,
+        "visible_inner_surface_projected_mm2": 64.896,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 67.11928888888887,
+          "0.5": 64.896,
+          "0.65": 62.97315555555554
+        },
+        "bbox_xyxy_px": [
+          195,
+          305,
+          405,
+          379
+        ]
+      }
+    },
+    {
+      "view": "under60",
+      "baseline": {
+        "visible_inner_surface_pixels": 11040,
+        "visible_inner_surface_projected_mm2": 82.92266666666666,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 87.72977777777777,
+          "0.5": 82.92266666666666,
+          "0.65": 78.07048888888887
+        },
+        "bbox_xyxy_px": [
+          192,
+          279,
+          408,
+          387
+        ]
+      },
+      "candidate": {
+        "visible_inner_surface_pixels": 9786,
+        "visible_inner_surface_projected_mm2": 73.50373333333333,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 77.99537777777778,
+          "0.5": 73.50373333333333,
+          "0.65": 69.0271111111111
+        },
+        "bbox_xyxy_px": [
+          195,
+          279,
+          405,
+          386
+        ]
+      }
+    },
+    {
+      "view": "underleft",
+      "baseline": {
+        "visible_inner_surface_pixels": 7670,
+        "visible_inner_surface_projected_mm2": 57.61022222222222,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 60.07386666666666,
+          "0.5": 57.61022222222222,
+          "0.65": 55.14657777777777
+        },
+        "bbox_xyxy_px": [
+          238,
+          291,
+          432,
+          395
+        ]
+      },
+      "candidate": {
+        "visible_inner_surface_pixels": 6694,
+        "visible_inner_surface_projected_mm2": 50.279377777777775,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 52.51017777777777,
+          "0.5": 50.279377777777775,
+          "0.65": 48.041066666666666
+        },
+        "bbox_xyxy_px": [
+          241,
+          296,
+          427,
+          393
+        ]
+      }
+    },
+    {
+      "view": "underright",
+      "baseline": {
+        "visible_inner_surface_pixels": 7670,
+        "visible_inner_surface_projected_mm2": 57.61022222222222,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 60.07386666666666,
+          "0.5": 57.61022222222222,
+          "0.65": 55.14657777777777
+        },
+        "bbox_xyxy_px": [
+          168,
+          291,
+          362,
+          395
+        ]
+      },
+      "candidate": {
+        "visible_inner_surface_pixels": 6694,
+        "visible_inner_surface_projected_mm2": 50.279377777777775,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 52.51017777777777,
+          "0.5": 50.279377777777775,
+          "0.65": 48.041066666666666
+        },
+        "bbox_xyxy_px": [
+          173,
+          296,
+          359,
+          393
+        ]
+      }
+    },
+    {
+      "view": "side",
+      "baseline": {
+        "visible_inner_surface_pixels": 3882,
+        "visible_inner_surface_projected_mm2": 29.158133333333332,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 30.419999999999998,
+          "0.5": 29.158133333333332,
+          "0.65": 27.768577777777775
+        },
+        "bbox_xyxy_px": [
+          255,
+          327,
+          368,
+          376
+        ]
+      },
+      "candidate": {
+        "visible_inner_surface_pixels": 3452,
+        "visible_inner_surface_projected_mm2": 25.92835555555555,
+        "inner_label_sensitivity_projected_mm2": {
+          "0.35": 27.23528888888889,
+          "0.5": 25.92835555555555,
+          "0.65": 24.598888888888887
+        },
+        "bbox_xyxy_px": [
+          256,
+          330,
+          366,
+          376
+        ]
+      }
+    }
+  ],
+  "subnasal_normal_curvature": {
+    "baseline": {
+      "edges": 2878,
+      "normal_turn_rad_per_mm_percentiles": [
+        0.1765902849762923,
+        0.4432516736153822,
+        0.5446158701308099,
+        0.7514747550439682,
+        1.0870345063463542
+      ]
+    },
+    "candidate": {
+      "edges": 2878,
+      "normal_turn_rad_per_mm_percentiles": [
+        0.15191466573434587,
+        0.34631364176479823,
+        0.44435002804953916,
+        0.6667047424465202,
+        0.8137243867166291
+      ]
+    }
+  },
+  "uses_texture_or_pixel_darkness": false,
+  "camera_parameters_unchanged": true
+}

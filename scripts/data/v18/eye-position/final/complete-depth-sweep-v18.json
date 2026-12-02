@@ -1,0 +1,1565 @@
+{
+  "source_observations": {
+    "reference_file": "dist/assets/reference.png",
+    "reference_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "source_view_policy": "Original front=0, left-front=1, left-profile=2; no mirrored or synthetic image used as independent evidence.",
+    "profile_iris_rows_y_front_edge_back_edge_px": [
+      [
+        223.0,
+        114.8,
+        119.8
+      ],
+      [
+        225.0,
+        115.1,
+        119.7
+      ],
+      [
+        227.0,
+        115.2,
+        119.7
+      ],
+      [
+        229.0,
+        115.4,
+        119.7
+      ],
+      [
+        231.0,
+        115.8,
+        119.6
+      ],
+      [
+        233.0,
+        116.1,
+        119.1
+      ]
+    ],
+    "profile_edge_uncertainty_px": 0.8,
+    "profile_visible_iris_top_bottom_y_px": [
+      221.5,
+      234.0
+    ],
+    "profile_visible_iris_vertical_uncertainty_px": 1.0,
+    "profile_cornea_or_limbus_front_edge_midrows_x_px": [
+      114.5,
+      115.5
+    ],
+    "front_original_pupil_centres_px": [
+      [
+        324.0,
+        227.5
+      ],
+      [
+        228.5,
+        227.7
+      ]
+    ],
+    "front_guard_policy": "Keep the accepted front-projected anatomical iris axes within 1 original source pixel; report measured photo error separately.",
+    "left_front_original_visible_iris_centre_px": [
+      223.6,
+      229.5
+    ],
+    "left_front_centre_uncertainty_px": 1.2,
+    "left_front_guard_policy": "Report visible iris and ocular exposure, including any residual cross-view inconsistency. Do not move camera or use an atlas shift.",
+    "old_v14_profile_detector_target_px": [
+      121.19894,
+      226.87408
+    ],
+    "old_v14_positive_globe_translation_mm": [
+      -2.0848979415802193,
+      0.6700556088107815,
+      -5.5
+    ],
+    "old_target_diagnosis": "At the original profile mid-iris rows, x=121.20 lies behind the brown iris band, in the pale scleral region. The v14 fit hit its -5.5 mm depth bound.",
+    "annotation_method": "Manual review of unmodified original source pixel crops with coordinate grid. Edges have finite pixel uncertainty; these are fitting observations, not held-out validation."
+  },
+  "canthus_policy": "First sweeps use03 for diagnosis; selected final comparison uses04. Final combined runtime audited separately.",
+  "candidates": [
+    {
+      "candidate": "baseline",
+      "positive_eye_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_sha256": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+      "bind_sha256": "f2e0fdc3cfb38e6eec78cd358b70c6aa01bc95a621235ec44586cc7f1b21af43",
+      "views": {
+        "0": {
+          "visible_iris_bounds_xyxy_px": [
+            313.5078125,
+            224.5,
+            333.546875,
+            235.6796875
+          ],
+          "visible_iris_centroid_px": [
+            324.115028564379,
+            229.85384100744002
+          ],
+          "visible_iris_area_source_px2": 183.15101623535156,
+          "visible_sclera_area_source_px2": 64.79530334472656,
+          "visible_globe_area_source_px2": 247.94631958007815,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              319.8359375,
+              333.3359375
+            ],
+            [
+              227.0,
+              315.6171875,
+              333.546875
+            ],
+            [
+              229.0,
+              314.3515625,
+              333.44140625
+            ],
+            [
+              231.0,
+              313.5078125,
+              332.9140625
+            ],
+            [
+              233.0,
+              314.87890625,
+              331.75390625
+            ]
+          ]
+        },
+        "1": {
+          "visible_iris_bounds_xyxy_px": [
+            215.40234375,
+            224.609375,
+            233.33203125,
+            235.89453125
+          ],
+          "visible_iris_centroid_px": [
+            224.50815633732375,
+            229.94361812126888
+          ],
+          "visible_iris_area_source_px2": 175.15310668945312,
+          "visible_sclera_area_source_px2": 75.97457885742188,
+          "visible_globe_area_source_px2": 251.12768554687503,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              217.1953125,
+              232.69921875
+            ],
+            [
+              227.0,
+              216.140625,
+              233.12109375
+            ],
+            [
+              229.0,
+              215.61328125,
+              233.2265625
+            ],
+            [
+              231.0,
+              215.40234375,
+              232.91015625
+            ],
+            [
+              233.0,
+              216.5625,
+              232.171875
+            ]
+          ]
+        },
+        "2": {
+          "visible_iris_bounds_xyxy_px": [
+            121.0234375,
+            221.9140625,
+            127.94140625,
+            232.60546875
+          ],
+          "visible_iris_centroid_px": [
+            124.63703834111966,
+            226.99830451083542
+          ],
+          "visible_iris_area_source_px2": 51.40185546875001,
+          "visible_sclera_area_source_px2": 16.813766479492188,
+          "visible_globe_area_source_px2": 68.21562194824219,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              121.0234375,
+              124.52734375
+            ],
+            [
+              225.0,
+              121.11328125,
+              127.671875
+            ],
+            [
+              227.0,
+              121.5625,
+              127.8515625
+            ],
+            [
+              229.0,
+              122.37109375,
+              127.94140625
+            ],
+            [
+              231.0,
+              123.80859375,
+              127.671875
+            ],
+            [
+              233.0,
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "front_anatomical_axis_delta_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "profile_iris_edge_rmse_px": 7.166089156664849,
+      "profile_iris_edge_valid_rows": 5
+    },
+    {
+      "candidate": "depth-1p0",
+      "positive_eye_translation_mm": [
+        -0.03157180152801744,
+        0.14872709351163838,
+        1.0
+      ],
+      "native_sha256": "ba37eb6686c13e077c4b03fb624b4d21888bb5e807605b791a5246ffb5310ef4",
+      "bind_sha256": "a1ba29db878899186a3cd3d0dfe18f9256cedf370331f47e4e3337dfe2295f54",
+      "views": {
+        "0": {
+          "visible_iris_bounds_xyxy_px": [
+            312.875,
+            224.5,
+            333.546875,
+            236.734375
+          ],
+          "visible_iris_centroid_px": [
+            323.705980115959,
+            230.2734008795716
+          ],
+          "visible_iris_area_source_px2": 204.08573913574222,
+          "visible_sclera_area_source_px2": 91.28073120117188,
+          "visible_globe_area_source_px2": 295.36647033691406,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              319.8359375,
+              333.3359375
+            ],
+            [
+              227.0,
+              314.5625,
+              333.546875
+            ],
+            [
+              229.0,
+              312.98046875,
+              333.44140625
+            ],
+            [
+              231.0,
+              313.5078125,
+              332.9140625
+            ],
+            [
+              233.0,
+              314.5625,
+              331.75390625
+            ]
+          ]
+        },
+        "1": {
+          "visible_iris_bounds_xyxy_px": [
+            213.92578125,
+            224.609375,
+            232.48828125,
+            237.0546875
+          ],
+          "visible_iris_centroid_px": [
+            223.5084557974362,
+            230.34136222066635
+          ],
+          "visible_iris_area_source_px2": 192.63949584960938,
+          "visible_sclera_area_source_px2": 100.74696350097658,
+          "visible_globe_area_source_px2": 293.38645935058594,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              217.08984375,
+              232.06640625
+            ],
+            [
+              227.0,
+              214.55859375,
+              232.3828125
+            ],
+            [
+              229.0,
+              213.92578125,
+              232.48828125
+            ],
+            [
+              231.0,
+              214.55859375,
+              232.171875
+            ],
+            [
+              233.0,
+              215.61328125,
+              231.328125
+            ]
+          ]
+        },
+        "2": {
+          "visible_iris_bounds_xyxy_px": [
+            119.40625,
+            221.46484375,
+            126.32421875,
+            233.32421875
+          ],
+          "visible_iris_centroid_px": [
+            123.13672367729502,
+            226.95322026103713
+          ],
+          "visible_iris_area_source_px2": 57.593002319335945,
+          "visible_sclera_area_source_px2": 28.59873962402344,
+          "visible_globe_area_source_px2": 86.19174194335939,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              119.40625,
+              124.52734375
+            ],
+            [
+              225.0,
+              119.49609375,
+              126.14453125
+            ],
+            [
+              227.0,
+              119.9453125,
+              126.234375
+            ],
+            [
+              229.0,
+              120.84375,
+              126.32421875
+            ],
+            [
+              231.0,
+              122.28125,
+              126.32421875
+            ],
+            [
+              233.0,
+              123.8984375,
+              124.9765625
+            ]
+          ]
+        }
+      },
+      "front_anatomical_axis_delta_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.09814523493079719,
+          -0.0022009855566125225
+        ]
+      ],
+      "profile_iris_edge_rmse_px": 5.95626428208135,
+      "profile_iris_edge_valid_rows": 6
+    },
+    {
+      "candidate": "depth-1p5",
+      "positive_eye_translation_mm": [
+        -0.04735770229202616,
+        0.22309064026745754,
+        1.5
+      ],
+      "native_sha256": "ae554ce3e14c60c6720e71e5bef88013089f87911bd9500716a03cd8866f4270",
+      "bind_sha256": "fca9bde90b9eb82b0fdc2c77890c133c42362b77101b4baaa389d0dff5455f00",
+      "views": {
+        "0": {
+          "visible_iris_bounds_xyxy_px": [
+            312.875,
+            224.5,
+            333.546875,
+            237.26171875
+          ],
+          "visible_iris_centroid_px": [
+            323.65884656346213,
+            230.4294735043529
+          ],
+          "visible_iris_area_source_px2": 209.5474548339844,
+          "visible_sclera_area_source_px2": 109.01184082031251,
+          "visible_globe_area_source_px2": 318.5592956542969,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              319.8359375,
+              333.3359375
+            ],
+            [
+              227.0,
+              314.5625,
+              333.546875
+            ],
+            [
+              229.0,
+              312.98046875,
+              333.44140625
+            ],
+            [
+              231.0,
+              313.5078125,
+              332.9140625
+            ],
+            [
+              233.0,
+              314.5625,
+              331.75390625
+            ]
+          ]
+        },
+        "1": {
+          "visible_iris_bounds_xyxy_px": [
+            213.3984375,
+            224.609375,
+            232.06640625,
+            237.58203125
+          ],
+          "visible_iris_centroid_px": [
+            223.09776648044104,
+            230.49861122845556
+          ],
+          "visible_iris_area_source_px2": 197.48941040039065,
+          "visible_sclera_area_source_px2": 116.08648681640626,
+          "visible_globe_area_source_px2": 313.5758972167969,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              217.08984375,
+              231.64453125
+            ],
+            [
+              227.0,
+              213.71484375,
+              231.9609375
+            ],
+            [
+              229.0,
+              213.609375,
+              232.06640625
+            ],
+            [
+              231.0,
+              214.13671875,
+              231.75
+            ],
+            [
+              233.0,
+              215.19140625,
+              230.90625
+            ]
+          ]
+        },
+        "2": {
+          "visible_iris_bounds_xyxy_px": [
+            118.59765625,
+            221.28515625,
+            125.515625,
+            233.59375
+          ],
+          "visible_iris_centroid_px": [
+            122.37450569058642,
+            226.90883005401236
+          ],
+          "visible_iris_area_source_px2": 60.15179443359376,
+          "visible_sclera_area_source_px2": 35.629364013671875,
+          "visible_globe_area_source_px2": 95.78115844726564,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              118.59765625,
+              124.52734375
+            ],
+            [
+              225.0,
+              118.6875,
+              125.3359375
+            ],
+            [
+              227.0,
+              119.2265625,
+              125.42578125
+            ],
+            [
+              229.0,
+              120.03515625,
+              125.515625
+            ],
+            [
+              231.0,
+              121.47265625,
+              125.515625
+            ],
+            [
+              233.0,
+              123.1796875,
+              124.9765625
+            ]
+          ]
+        }
+      },
+      "front_anatomical_axis_delta_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.14721785239621,
+          -0.0033014783347198318
+        ]
+      ],
+      "profile_iris_edge_rmse_px": 5.303595272351286,
+      "profile_iris_edge_valid_rows": 6
+    },
+    {
+      "candidate": "depth-2p0",
+      "positive_eye_translation_mm": [
+        -0.06314360305603488,
+        0.29745418702327675,
+        2.0
+      ],
+      "native_sha256": "b7c699858fbebb6700e59ddcac0f49c2c858ef6c25550f90fe6f17ff28cc9735",
+      "bind_sha256": "71b7c3e7e5edc83927014fd5534c55f51be813ae88a93eae6f1156b93823079e",
+      "views": {
+        "0": {
+          "visible_iris_bounds_xyxy_px": [
+            312.875,
+            224.5,
+            333.546875,
+            237.47265625
+          ],
+          "visible_iris_centroid_px": [
+            323.6574618781424,
+            230.45034648716592
+          ],
+          "visible_iris_area_source_px2": 210.18150329589847,
+          "visible_sclera_area_source_px2": 129.5349884033203,
+          "visible_globe_area_source_px2": 339.71649169921875,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              319.8359375,
+              333.3359375
+            ],
+            [
+              227.0,
+              314.5625,
+              333.546875
+            ],
+            [
+              229.0,
+              312.98046875,
+              333.44140625
+            ],
+            [
+              231.0,
+              313.5078125,
+              332.9140625
+            ],
+            [
+              233.0,
+              314.5625,
+              331.75390625
+            ]
+          ]
+        },
+        "1": {
+          "visible_iris_bounds_xyxy_px": [
+            212.9765625,
+            224.609375,
+            231.75,
+            237.6875
+          ],
+          "visible_iris_centroid_px": [
+            222.73713592746026,
+            230.532632445257
+          ],
+          "visible_iris_area_source_px2": 197.3559265136719,
+          "visible_sclera_area_source_px2": 134.0734405517578,
+          "visible_globe_area_source_px2": 331.4293670654297,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              217.08984375,
+              231.328125
+            ],
+            [
+              227.0,
+              213.1875,
+              231.5390625
+            ],
+            [
+              229.0,
+              213.1875,
+              231.64453125
+            ],
+            [
+              231.0,
+              213.8203125,
+              231.328125
+            ],
+            [
+              233.0,
+              214.875,
+              230.58984375
+            ]
+          ]
+        },
+        "2": {
+          "visible_iris_bounds_xyxy_px": [
+            117.7890625,
+            221.10546875,
+            124.70703125,
+            233.953125
+          ],
+          "visible_iris_centroid_px": [
+            121.60245379802096,
+            226.8453117926206
+          ],
+          "visible_iris_area_source_px2": 62.403854370117195,
+          "visible_sclera_area_source_px2": 43.386459350585945,
+          "visible_globe_area_source_px2": 105.79031372070314,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              117.7890625,
+              124.34765625
+            ],
+            [
+              225.0,
+              117.87890625,
+              124.52734375
+            ],
+            [
+              227.0,
+              118.41796875,
+              124.6171875
+            ],
+            [
+              229.0,
+              119.31640625,
+              124.70703125
+            ],
+            [
+              231.0,
+              120.6640625,
+              124.70703125
+            ],
+            [
+              233.0,
+              122.37109375,
+              124.6171875
+            ]
+          ]
+        }
+      },
+      "front_anatomical_axis_delta_px": [
+        [
+          0.0,
+          5.684341886080802e-14
+        ],
+        [
+          0.1962904698616228,
+          -0.004401971113111358
+        ]
+      ],
+      "profile_iris_edge_rmse_px": 4.610592353370481,
+      "profile_iris_edge_valid_rows": 6
+    },
+    {
+      "candidate": "depth-2p5",
+      "positive_eye_translation_mm": [
+        -0.0789295038200436,
+        0.3718177337790958,
+        2.5
+      ],
+      "native_sha256": "bb08eab99412ef61a4f4e2fb36090d48ec5f4ee35bf82e3cdd13b1a96211df9f",
+      "bind_sha256": "5c302ef77ee66010047bb840c2e8ac6f501db05f8b03da86d9cc913ab2df8ca0",
+      "views": {
+        "0": {
+          "visible_iris_bounds_xyxy_px": [
+            312.875,
+            224.5,
+            333.546875,
+            237.47265625
+          ],
+          "visible_iris_centroid_px": [
+            323.6574828998201,
+            230.450031587373
+          ],
+          "visible_iris_area_source_px2": 210.19262695312503,
+          "visible_sclera_area_source_px2": 148.7010498046875,
+          "visible_globe_area_source_px2": 358.8936767578125,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              319.8359375,
+              333.3359375
+            ],
+            [
+              227.0,
+              314.5625,
+              333.546875
+            ],
+            [
+              229.0,
+              312.98046875,
+              333.44140625
+            ],
+            [
+              231.0,
+              313.5078125,
+              332.9140625
+            ],
+            [
+              233.0,
+              314.5625,
+              331.75390625
+            ]
+          ]
+        },
+        "1": {
+          "visible_iris_bounds_xyxy_px": [
+            212.66015625,
+            224.609375,
+            231.328125,
+            237.6875
+          ],
+          "visible_iris_centroid_px": [
+            222.3783294838108,
+            230.5416092769961
+          ],
+          "visible_iris_area_source_px2": 196.8553619384766,
+          "visible_sclera_area_source_px2": 149.3573455810547,
+          "visible_globe_area_source_px2": 346.21270751953125,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              216.87890625,
+              230.90625
+            ],
+            [
+              227.0,
+              213.1875,
+              231.22265625
+            ],
+            [
+              229.0,
+              212.765625,
+              231.328125
+            ],
+            [
+              231.0,
+              213.3984375,
+              230.90625
+            ],
+            [
+              233.0,
+              214.453125,
+              230.16796875
+            ]
+          ]
+        },
+        "2": {
+          "visible_iris_bounds_xyxy_px": [
+            116.98046875,
+            220.92578125,
+            123.8984375,
+            234.3125
+          ],
+          "visible_iris_centroid_px": [
+            120.81826905708093,
+            226.76748780708093
+          ],
+          "visible_iris_area_source_px2": 64.23617553710938,
+          "visible_sclera_area_source_px2": 51.95881652832032,
+          "visible_globe_area_source_px2": 116.1949920654297,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              116.98046875,
+              123.5390625
+            ],
+            [
+              225.0,
+              117.16015625,
+              123.71875
+            ],
+            [
+              227.0,
+              117.609375,
+              123.80859375
+            ],
+            [
+              229.0,
+              118.5078125,
+              123.8984375
+            ],
+            [
+              231.0,
+              119.9453125,
+              123.8984375
+            ],
+            [
+              233.0,
+              121.65234375,
+              123.71875
+            ]
+          ]
+        }
+      },
+      "front_anatomical_axis_delta_px": [
+        [
+          0.0,
+          5.684341886080802e-14
+        ],
+        [
+          0.24536308732700718,
+          -0.005502463891446041
+        ]
+      ],
+      "profile_iris_edge_rmse_px": 3.8397285874134397,
+      "profile_iris_edge_valid_rows": 6
+    },
+    {
+      "candidate": "depth-3p0",
+      "positive_eye_translation_mm": [
+        -0.09471540458405232,
+        0.44618128053491507,
+        3.0
+      ],
+      "native_sha256": "8e573b0be139f751cb6d2a1bc31493eac9ef471ed9adf62151986894ba9bb2cf",
+      "bind_sha256": "1fcf496cdc1162edd5739810f711e598e43e4d3c42a7eaf44f157f0282d774df",
+      "views": {
+        "0": {
+          "visible_iris_bounds_xyxy_px": [
+            312.875,
+            224.39453125,
+            333.546875,
+            237.47265625
+          ],
+          "visible_iris_centroid_px": [
+            323.6545852572559,
+            230.43387223779683
+          ],
+          "visible_iris_area_source_px2": 210.7933044433594,
+          "visible_sclera_area_source_px2": 160.69235229492188,
+          "visible_globe_area_source_px2": 371.48565673828125,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              319.73046875,
+              333.3359375
+            ],
+            [
+              227.0,
+              314.5625,
+              333.546875
+            ],
+            [
+              229.0,
+              312.98046875,
+              333.44140625
+            ],
+            [
+              231.0,
+              313.5078125,
+              332.9140625
+            ],
+            [
+              233.0,
+              314.5625,
+              331.75390625
+            ]
+          ]
+        },
+        "1": {
+          "visible_iris_bounds_xyxy_px": [
+            212.23828125,
+            224.50390625,
+            230.90625,
+            237.6875
+          ],
+          "visible_iris_centroid_px": [
+            221.99439057915302,
+            230.51957070484426
+          ],
+          "visible_iris_area_source_px2": 197.13345336914065,
+          "visible_sclera_area_source_px2": 159.8580780029297,
+          "visible_globe_area_source_px2": 356.9915313720703,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              216.3515625,
+              230.484375
+            ],
+            [
+              227.0,
+              213.1875,
+              230.80078125
+            ],
+            [
+              229.0,
+              212.34375,
+              230.90625
+            ],
+            [
+              231.0,
+              212.9765625,
+              230.58984375
+            ],
+            [
+              233.0,
+              214.03125,
+              229.74609375
+            ]
+          ]
+        },
+        "2": {
+          "visible_iris_bounds_xyxy_px": [
+            116.171875,
+            220.8359375,
+            123.08984375,
+            234.4921875
+          ],
+          "visible_iris_centroid_px": [
+            120.0243153251845,
+            226.67228916820417
+          ],
+          "visible_iris_area_source_px2": 65.62454223632812,
+          "visible_sclera_area_source_px2": 61.33029174804688,
+          "visible_globe_area_source_px2": 126.95483398437501,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              116.171875,
+              122.73046875
+            ],
+            [
+              225.0,
+              116.3515625,
+              122.91015625
+            ],
+            [
+              227.0,
+              116.80078125,
+              123.0
+            ],
+            [
+              229.0,
+              117.69921875,
+              123.08984375
+            ],
+            [
+              231.0,
+              119.13671875,
+              123.08984375
+            ],
+            [
+              233.0,
+              120.84375,
+              122.91015625
+            ]
+          ]
+        }
+      },
+      "front_anatomical_axis_delta_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.29443570479242,
+          -0.006602956669723881
+        ]
+      ],
+      "profile_iris_edge_rmse_px": 3.0673591274256706,
+      "profile_iris_edge_valid_rows": 6
+    },
+    {
+      "candidate": "depth-3p5",
+      "positive_eye_translation_mm": [
+        -0.11050130534806103,
+        0.5205448272907344,
+        3.5
+      ],
+      "native_sha256": "90b741707155f5c9d3986ebd702a082cc29b67339f231daefcb291683373955d",
+      "bind_sha256": "75f52da0c9cbcef051f38e20cde3733d9b96750a8bc27d426583799ff26afdc0",
+      "views": {
+        "0": {
+          "visible_iris_bounds_xyxy_px": [
+            312.875,
+            224.18359375,
+            333.546875,
+            237.47265625
+          ],
+          "visible_iris_centroid_px": [
+            323.64519627390655,
+            230.378996879409
+          ],
+          "visible_iris_area_source_px2": 212.8734283447266,
+          "visible_sclera_area_source_px2": 164.60787963867188,
+          "visible_globe_area_source_px2": 377.48130798339844,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              319.203125,
+              333.3359375
+            ],
+            [
+              227.0,
+              314.45703125,
+              333.546875
+            ],
+            [
+              229.0,
+              312.98046875,
+              333.44140625
+            ],
+            [
+              231.0,
+              313.5078125,
+              332.9140625
+            ],
+            [
+              233.0,
+              314.5625,
+              331.75390625
+            ]
+          ]
+        },
+        "1": {
+          "visible_iris_bounds_xyxy_px": [
+            211.921875,
+            224.29296875,
+            230.484375,
+            237.6875
+          ],
+          "visible_iris_centroid_px": [
+            221.58754496622944,
+            230.46346286287616
+          ],
+          "visible_iris_area_source_px2": 198.8687438964844,
+          "visible_sclera_area_source_px2": 167.3331756591797,
+          "visible_globe_area_source_px2": 366.20191955566406,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              215.61328125,
+              230.0625
+            ],
+            [
+              227.0,
+              212.66015625,
+              230.37890625
+            ],
+            [
+              229.0,
+              212.02734375,
+              230.484375
+            ],
+            [
+              231.0,
+              212.66015625,
+              230.16796875
+            ],
+            [
+              233.0,
+              213.71484375,
+              229.32421875
+            ]
+          ]
+        },
+        "2": {
+          "visible_iris_bounds_xyxy_px": [
+            115.36328125,
+            220.56640625,
+            122.28125,
+            234.4921875
+          ],
+          "visible_iris_centroid_px": [
+            119.20875015111218,
+            226.53541125181334
+          ],
+          "visible_iris_area_source_px2": 66.770751953125,
+          "visible_sclera_area_source_px2": 71.51702880859375,
+          "visible_globe_area_source_px2": 138.28778076171875,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              115.36328125,
+              121.921875
+            ],
+            [
+              225.0,
+              115.54296875,
+              122.1015625
+            ],
+            [
+              227.0,
+              115.9921875,
+              122.19140625
+            ],
+            [
+              229.0,
+              116.98046875,
+              122.28125
+            ],
+            [
+              231.0,
+              118.41796875,
+              122.28125
+            ],
+            [
+              233.0,
+              120.125,
+              122.1015625
+            ]
+          ]
+        }
+      },
+      "front_anatomical_axis_delta_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.34350832225780437,
+          -0.007703449448058564
+        ]
+      ],
+      "profile_iris_edge_rmse_px": 2.3457697135289117,
+      "profile_iris_edge_valid_rows": 6
+    },
+    {
+      "candidate": "depth-4p0",
+      "positive_eye_translation_mm": [
+        -0.12628720611206976,
+        0.5949083740465535,
+        4.0
+      ],
+      "native_sha256": "4c06623d09028d9f319c8a564a41159e121405c78811236fb4cbdca110e2489f",
+      "bind_sha256": "c621f4be019fddd78ade3560bad3b47cba82b4881c903db8147395d13100fe75",
+      "views": {
+        "0": {
+          "visible_iris_bounds_xyxy_px": [
+            312.875,
+            223.8671875,
+            333.546875,
+            237.47265625
+          ],
+          "visible_iris_centroid_px": [
+            323.6406366233583,
+            230.2749389172481
+          ],
+          "visible_iris_area_source_px2": 216.82232666015628,
+          "visible_sclera_area_source_px2": 167.04396057128906,
+          "visible_globe_area_source_px2": 383.8662872314453,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              318.67578125,
+              333.3359375
+            ],
+            [
+              227.0,
+              314.24609375,
+              333.546875
+            ],
+            [
+              229.0,
+              312.98046875,
+              333.44140625
+            ],
+            [
+              231.0,
+              313.5078125,
+              332.9140625
+            ],
+            [
+              233.0,
+              314.5625,
+              331.75390625
+            ]
+          ]
+        },
+        "1": {
+          "visible_iris_bounds_xyxy_px": [
+            211.5,
+            223.9765625,
+            230.16796875,
+            237.6875
+          ],
+          "visible_iris_centroid_px": [
+            221.1735699021733,
+            230.35663177103342
+          ],
+          "visible_iris_area_source_px2": 202.68415832519534,
+          "visible_sclera_area_source_px2": 173.2064666748047,
+          "visible_globe_area_source_px2": 375.890625,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              214.76953125,
+              229.74609375
+            ],
+            [
+              227.0,
+              212.1328125,
+              229.95703125
+            ],
+            [
+              229.0,
+              211.60546875,
+              230.0625
+            ],
+            [
+              231.0,
+              212.23828125,
+              229.74609375
+            ],
+            [
+              233.0,
+              213.29296875,
+              229.0078125
+            ]
+          ]
+        },
+        "2": {
+          "visible_iris_bounds_xyxy_px": [
+            114.5546875,
+            220.20703125,
+            121.47265625,
+            234.40234375
+          ],
+          "visible_iris_centroid_px": [
+            118.38368738538216,
+            226.36491039472907
+          ],
+          "visible_iris_area_source_px2": 68.22369384765625,
+          "visible_sclera_area_source_px2": 82.08314514160158,
+          "visible_globe_area_source_px2": 150.3068389892578,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              114.5546875,
+              121.11328125
+            ],
+            [
+              225.0,
+              114.734375,
+              121.29296875
+            ],
+            [
+              227.0,
+              115.2734375,
+              121.3828125
+            ],
+            [
+              229.0,
+              116.171875,
+              121.47265625
+            ],
+            [
+              231.0,
+              117.609375,
+              121.47265625
+            ],
+            [
+              233.0,
+              119.31640625,
+              121.29296875
+            ]
+          ]
+        }
+      },
+      "front_anatomical_axis_delta_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.39258093972321717,
+          -0.00880394222645009
+        ]
+      ],
+      "profile_iris_edge_rmse_px": 1.6574712049036147,
+      "profile_iris_edge_valid_rows": 6
+    },
+    {
+      "candidate": "depth-4p5",
+      "positive_eye_translation_mm": [
+        -0.1420731068760785,
+        0.6692719208023725,
+        4.5
+      ],
+      "native_sha256": "4884a5ddd2ea1ab1b5c146a1294f51627cacc8041660454b16018d1c24846d1c",
+      "bind_sha256": "fc29a4ebc4619d0994f1b471e85a03c0090f3e7e269f6ddd54207b4988b2982e",
+      "views": {
+        "0": {
+          "visible_iris_bounds_xyxy_px": [
+            312.875,
+            223.33984375,
+            333.546875,
+            237.47265625
+          ],
+          "visible_iris_centroid_px": [
+            323.6528515625,
+            230.09368470149255
+          ],
+          "visible_iris_area_source_px2": 223.58551025390628,
+          "visible_sclera_area_source_px2": 168.67913818359375,
+          "visible_globe_area_source_px2": 392.26464843750006,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              317.9375,
+              333.3359375
+            ],
+            [
+              227.0,
+              313.9296875,
+              333.546875
+            ],
+            [
+              229.0,
+              312.98046875,
+              333.44140625
+            ],
+            [
+              231.0,
+              313.5078125,
+              332.9140625
+            ],
+            [
+              233.0,
+              314.5625,
+              331.75390625
+            ]
+          ]
+        },
+        "1": {
+          "visible_iris_bounds_xyxy_px": [
+            211.078125,
+            223.34375,
+            229.74609375,
+            237.6875
+          ],
+          "visible_iris_centroid_px": [
+            220.77162929332215,
+            230.16055641156055
+          ],
+          "visible_iris_area_source_px2": 209.1358795166016,
+          "visible_sclera_area_source_px2": 178.8127899169922,
+          "visible_globe_area_source_px2": 387.94866943359375,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              null,
+              null
+            ],
+            [
+              225.0,
+              213.92578125,
+              229.32421875
+            ],
+            [
+              227.0,
+              211.60546875,
+              229.640625
+            ],
+            [
+              229.0,
+              211.18359375,
+              229.74609375
+            ],
+            [
+              231.0,
+              211.81640625,
+              229.32421875
+            ],
+            [
+              233.0,
+              212.87109375,
+              228.5859375
+            ]
+          ]
+        },
+        "2": {
+          "visible_iris_bounds_xyxy_px": [
+            113.74609375,
+            219.578125,
+            120.6640625,
+            234.40234375
+          ],
+          "visible_iris_centroid_px": [
+            117.54357177315609,
+            226.11991093124644
+          ],
+          "visible_iris_area_source_px2": 70.58876037597656,
+          "visible_sclera_area_source_px2": 93.00442504882814,
+          "visible_globe_area_source_px2": 163.59318542480472,
+          "iris_rows_y_front_back_px": [
+            [
+              223.0,
+              113.74609375,
+              120.3046875
+            ],
+            [
+              225.0,
+              113.92578125,
+              120.484375
+            ],
+            [
+              227.0,
+              114.46484375,
+              120.57421875
+            ],
+            [
+              229.0,
+              115.36328125,
+              120.6640625
+            ],
+            [
+              231.0,
+              116.890625,
+              120.6640625
+            ],
+            [
+              233.0,
+              118.59765625,
+              120.484375
+            ]
+          ]
+        }
+      },
+      "front_anatomical_axis_delta_px": [
+        [
+          0.0,
+          5.684341886080802e-14
+        ],
+        [
+          0.44165355718863,
+          -0.009904435004671086
+        ]
+      ],
+      "profile_iris_edge_rmse_px": 1.1572745408039407,
+      "profile_iris_edge_valid_rows": 6
+    }
+  ]
+}

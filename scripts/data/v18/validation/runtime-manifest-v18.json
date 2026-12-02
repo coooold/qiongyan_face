@@ -1,0 +1,661 @@
+{
+  "version": 18,
+  "source": "Actual production app composeExpression/sculpt, GNM model, symmetry, S2, EyeGazeRig and EyelashGeometry.",
+  "modelRevision": "2026-12-02-canthus-nose-eye-v18",
+  "level": 2,
+  "nativeVertices": 17821,
+  "renderVertices": 285662,
+  "weldedVertices": 283198,
+  "headTriangles": 565184,
+  "inputs": {
+    "native": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/fitted-vertices.bin",
+      "sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe"
+    },
+    "bind": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/fitted-displacement.bin",
+      "sha256": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292"
+    },
+    "atlas": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/skin-reference-v18.png",
+      "sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74"
+    },
+    "fit": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/fitted.json",
+      "sha256": "59de7a1f705c1350f34c5bc76183fd36dbed061e775825096476f31515e36e56"
+    },
+    "symmetry": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/face-animation-symmetry-v18.json",
+      "sha256": "c6d82965a344694b508a48f7e6e895fec306d360cd75ef1e3c72c3ee40399255"
+    },
+    "blinkCorrective": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/blink-clearance-corrective-v18.bin",
+      "sha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86"
+    }
+  },
+  "moduleSha256": {
+    "dist/app.js": "3198c1619c76b6849a16d89304efe009f3b94751c2aee13c3408782a61391624",
+    "dist/vendor/GNMModel.js": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f",
+    "dist/vendor/SubdivisionSurface.js": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652",
+    "dist/vendor/SymmetricDeformation.js": "a2ed988db98deabfe935304abbfc8bba83866bfee26cbdcc4e64f7ef36d987d8",
+    "dist/vendor/EyeGaze.js": "1193098b9b52c2d69c18badbd9e4a161ede268ae0ed37674fe32148ff750c7b0",
+    "dist/vendor/EyelashGeometry.js": "347ede81b2a3f6312cbbefc30cd7cd3bddb70edca9f2f7790b6d7d33a88bb482"
+  },
+  "gazeLimits": {
+    "yaw": 28,
+    "up": 18,
+    "down": 22,
+    "vergence": 1.6
+  },
+  "states": [
+    {
+      "name": "neutral",
+      "expression": {
+        "smile": 0,
+        "mouthOpen": 0,
+        "blink": 0
+      },
+      "requestedGaze": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "appliedPose": {
+        "yaw": 0,
+        "pitch": 0,
+        "vergence": 0,
+        "eyes": [
+          {
+            "yaw": 0,
+            "pitch": 0
+          },
+          {
+            "yaw": 0,
+            "pitch": 0
+          }
+        ]
+      },
+      "headVertices": 285662,
+      "lashVertices": 5376
+    },
+    {
+      "name": "blinkHalf",
+      "expression": {
+        "smile": 0,
+        "mouthOpen": 0,
+        "blink": 0.5
+      },
+      "requestedGaze": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "appliedPose": {
+        "yaw": 0,
+        "pitch": 0,
+        "vergence": 0,
+        "eyes": [
+          {
+            "yaw": 0,
+            "pitch": 0
+          },
+          {
+            "yaw": 0,
+            "pitch": 0
+          }
+        ]
+      },
+      "headVertices": 285662,
+      "lashVertices": 5376
+    },
+    {
+      "name": "blinkFull",
+      "expression": {
+        "smile": 0,
+        "mouthOpen": 0,
+        "blink": 1
+      },
+      "requestedGaze": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "appliedPose": {
+        "yaw": 0,
+        "pitch": 0,
+        "vergence": 0,
+        "eyes": [
+          {
+            "yaw": 0,
+            "pitch": 0
+          },
+          {
+            "yaw": 0,
+            "pitch": 0
+          }
+        ]
+      },
+      "headVertices": 285662,
+      "lashVertices": 5376
+    },
+    {
+      "name": "yawLeft",
+      "expression": {
+        "smile": 0,
+        "mouthOpen": 0,
+        "blink": 0
+      },
+      "requestedGaze": {
+        "yaw": -28,
+        "pitch": 0
+      },
+      "appliedPose": {
+        "yaw": -28,
+        "pitch": 0,
+        "vergence": 0,
+        "eyes": [
+          {
+            "yaw": -28,
+            "pitch": 0
+          },
+          {
+            "yaw": -28,
+            "pitch": 0
+          }
+        ]
+      },
+      "headVertices": 285662,
+      "lashVertices": 5376
+    },
+    {
+      "name": "yawRight",
+      "expression": {
+        "smile": 0,
+        "mouthOpen": 0,
+        "blink": 0
+      },
+      "requestedGaze": {
+        "yaw": 28,
+        "pitch": 0
+      },
+      "appliedPose": {
+        "yaw": 28,
+        "pitch": 0,
+        "vergence": 0,
+        "eyes": [
+          {
+            "yaw": 28,
+            "pitch": 0
+          },
+          {
+            "yaw": 28,
+            "pitch": 0
+          }
+        ]
+      },
+      "headVertices": 285662,
+      "lashVertices": 5376
+    },
+    {
+      "name": "pitchUp",
+      "expression": {
+        "smile": 0,
+        "mouthOpen": 0,
+        "blink": 0
+      },
+      "requestedGaze": {
+        "yaw": 0,
+        "pitch": 18
+      },
+      "appliedPose": {
+        "yaw": 0,
+        "pitch": 18,
+        "vergence": 0,
+        "eyes": [
+          {
+            "yaw": 0,
+            "pitch": 18
+          },
+          {
+            "yaw": 0,
+            "pitch": 18
+          }
+        ]
+      },
+      "headVertices": 285662,
+      "lashVertices": 5376
+    },
+    {
+      "name": "pitchDown",
+      "expression": {
+        "smile": 0,
+        "mouthOpen": 0,
+        "blink": 0
+      },
+      "requestedGaze": {
+        "yaw": 0,
+        "pitch": -22
+      },
+      "appliedPose": {
+        "yaw": 0,
+        "pitch": -22,
+        "vergence": 0,
+        "eyes": [
+          {
+            "yaw": 0,
+            "pitch": -22
+          },
+          {
+            "yaw": 0,
+            "pitch": -22
+          }
+        ]
+      },
+      "headVertices": 285662,
+      "lashVertices": 5376
+    },
+    {
+      "name": "upperDiagonal",
+      "expression": {
+        "smile": 0,
+        "mouthOpen": 0,
+        "blink": 0
+      },
+      "requestedGaze": {
+        "yaw": 28,
+        "pitch": 18
+      },
+      "appliedPose": {
+        "yaw": 19.79898987322333,
+        "pitch": 12.727922061357855,
+        "vergence": 0,
+        "eyes": [
+          {
+            "yaw": 19.79898987322333,
+            "pitch": 12.727922061357855
+          },
+          {
+            "yaw": 19.79898987322333,
+            "pitch": 12.727922061357855
+          }
+        ]
+      },
+      "headVertices": 285662,
+      "lashVertices": 5376
+    },
+    {
+      "name": "lowerDiagonal",
+      "expression": {
+        "smile": 0,
+        "mouthOpen": 0,
+        "blink": 0
+      },
+      "requestedGaze": {
+        "yaw": -28,
+        "pitch": -22
+      },
+      "appliedPose": {
+        "yaw": -19.79898987322333,
+        "pitch": -15.556349186104045,
+        "vergence": 0,
+        "eyes": [
+          {
+            "yaw": -19.79898987322333,
+            "pitch": -15.556349186104045
+          },
+          {
+            "yaw": -19.79898987322333,
+            "pitch": -15.556349186104045
+          }
+        ]
+      },
+      "headVertices": 285662,
+      "lashVertices": 5376
+    }
+  ],
+  "maximumNeutralCoordinateErrorMetres": 2.9802322387695312e-8,
+  "lashes": {
+    "generator": "GNM surface-bound affine eyelash tubes",
+    "geometryVersion": "gnm-lashes-symmetric-photo-fan-v13",
+    "settings": {
+      "enabled": true,
+      "density": 1,
+      "length": 1,
+      "curl": 0.7
+    },
+    "defaults": {
+      "enabled": true,
+      "density": 1,
+      "length": 1,
+      "curl": 0.7
+    },
+    "allowedRanges": {
+      "density": [
+        0,
+        2
+      ],
+      "length": [
+        0.25,
+        2
+      ],
+      "curl": [
+        0,
+        1
+      ]
+    },
+    "binding": {
+      "version": "gnm3-mirrored-lid-surface-v13",
+      "nativeVertices": 17821,
+      "sourceFitRevision": "2026-12-02-canthus-nose-eye-v18",
+      "sourceVerticesSha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+      "source": "Positive-X eyelid L2 attachment stencils transferred through verified native skin and oriented-quad eye mirror correspondence. Both eyes retain the same deterministic fan styling.",
+      "historicalDonorBinding": {
+        "version": "gnm3-lid-surface-v1",
+        "bindingSha256": "31d7e99feb73af8e63e7e67341b336e553752ba11289e810a90d0c013c7dcf55",
+        "nativeVertices": 17821,
+        "sourceFitRevision": "2026-12-01-profile-lips-v3",
+        "sourceVerticesSha256": "c1f5a483dc32b851af1d055cbf2a0380addd4bfbc5a8f3d3ca9f2b57b05caeba",
+        "surfaceLevel": 2,
+        "source": "Official GNM68 eye rim landmarks; adjacent visible dry skin triangles; exact L2 barycentric-to-native Catmull-Clark stencils. Roots clear the actual globe over nine samples of the fixed blink trajectory.",
+        "generator": "scripts/build_eyelash_bindings.py",
+        "diagnostics": [
+          {
+            "name": "negative_upper",
+            "samples": 81,
+            "skinward_offset_mm_minmax": [
+              0.35,
+              2.33
+            ],
+            "min_root_front_globe_clearance_mm": 0.14347882027287984
+          },
+          {
+            "name": "negative_lower",
+            "samples": 81,
+            "skinward_offset_mm_minmax": [
+              0.27999999999999997,
+              1.42
+            ],
+            "min_root_front_globe_clearance_mm": 0.12024696508948496
+          },
+          {
+            "name": "positive_upper",
+            "samples": 81,
+            "skinward_offset_mm_minmax": [
+              0.35,
+              3.4699999999999998
+            ],
+            "min_root_front_globe_clearance_mm": 0.12157153308506308
+          },
+          {
+            "name": "positive_lower",
+            "samples": 81,
+            "skinward_offset_mm_minmax": [
+              0.27999999999999997,
+              1.8399999999999996
+            ],
+            "min_root_front_globe_clearance_mm": 0.1276153754529441
+          }
+        ]
+      }
+    },
+    "vertexCount": 5376,
+    "triangleCount": 10080,
+    "lashCount": 168,
+    "upperLashes": 128,
+    "lowerLashes": 40,
+    "outerBundles": 30,
+    "layout": "Paired deterministic fans: shorter fine inner lashes, swept outer groups of three or four with staggered tapered tips, and fine sparse lower lashes. Both eyes share the same local styling.",
+    "sides": 5,
+    "curveSegments": 6,
+    "expressionMapping": "Fixed affine native-control weights. Use identical settings and neutral constructor state for every GLB morph endpoint.",
+    "offsetFrame": "Stable native globe diameter axes plus bounded linear root-to-globe radial follow; no animated frame normalization.",
+    "materialInfo": {
+      "name": "Natural brown-black eyelash fibers",
+      "color": 2365718,
+      "roughness": 0.78,
+      "metalness": 0,
+      "opacity": 1,
+      "transparent": false,
+      "doubleSided": false
+    }
+  },
+  "files": {
+    "blinkFull-head-normal.bin": {
+      "sha256": "3cfa08241593d0392ea56b0a1104e90b5c061e02931884e209362853e9178e6a",
+      "bytes": 3427944
+    },
+    "blinkFull-head-position.bin": {
+      "sha256": "8619e58e92a30f0526336a69a7a5f6b57ff6b26043fe4251bca9a1fa23123342",
+      "bytes": 3427944
+    },
+    "blinkFull-lash-normal.bin": {
+      "sha256": "c1855a6021556694e4a60def6c5924c0e46704406decacc5b0cc580f08e46d43",
+      "bytes": 64512
+    },
+    "blinkFull-lash-position.bin": {
+      "sha256": "d66cad602e0fb294f145c990420b7105714fb3c59afba3b05051e2ef6426fac3",
+      "bytes": 64512
+    },
+    "blinkFull-native-ungazed.bin": {
+      "sha256": "70050fb6e3d1c8f332f6e8be2791c3a304917e914c18c408fcba015f18998690",
+      "bytes": 213852
+    },
+    "blinkFull-native.bin": {
+      "sha256": "70050fb6e3d1c8f332f6e8be2791c3a304917e914c18c408fcba015f18998690",
+      "bytes": 213852
+    },
+    "blinkHalf-head-normal.bin": {
+      "sha256": "3f400a2697bdc0e5e3cf2e10071264fb5a5b989775cdd7b0771bc8df790e0c69",
+      "bytes": 3427944
+    },
+    "blinkHalf-head-position.bin": {
+      "sha256": "0be0653d4158b33bb790c50d4c046e4099f480e65bb4e56f02fa67d49e33adc7",
+      "bytes": 3427944
+    },
+    "blinkHalf-lash-normal.bin": {
+      "sha256": "3728b2e3434738b09d6284fc900fc8322eb7364595595f06797ace576b97d55b",
+      "bytes": 64512
+    },
+    "blinkHalf-lash-position.bin": {
+      "sha256": "44a03c44ad8ca691ec4b25f7c25d527023ab4bd5f3a96069457655f6c195a5ca",
+      "bytes": 64512
+    },
+    "blinkHalf-native-ungazed.bin": {
+      "sha256": "4eb3bb1bd69e7807fcf28542e62b5297decf7226999f0147d4ef2938c6933e76",
+      "bytes": 213852
+    },
+    "blinkHalf-native.bin": {
+      "sha256": "4eb3bb1bd69e7807fcf28542e62b5297decf7226999f0147d4ef2938c6933e76",
+      "bytes": 213852
+    },
+    "head-components.bin": {
+      "sha256": "9c9e81dea92c7f9b2fca3a67c677f0524d2c69b34592c83c318132dc5c3f917d",
+      "bytes": 285662
+    },
+    "head-indices.bin": {
+      "sha256": "bede56826f9937dc8767c3b5849a7410ca0920d73c96afe3f085481e07f638aa",
+      "bytes": 6782208
+    },
+    "head-render-to-welded.bin": {
+      "sha256": "1a1abd1adb7f09358e531857eae8e84326c84fb2b7b080a66a2d78244aa7baa1",
+      "bytes": 1142648
+    },
+    "head-uv.bin": {
+      "sha256": "32bec69dd9759bd6bc40836ac09de50b7071765007f892c12f60dd0ed8fe2f6e",
+      "bytes": 2285296
+    },
+    "lash-indices.bin": {
+      "sha256": "a6e7700be75f7cf643d79317a2a755d7268e807b0b11629bffd92412cb26b911",
+      "bytes": 120960
+    },
+    "lash-root-bindings.json": {
+      "sha256": "ee73b15a9543e210b0c74453857126278d487fc76ec8e62d794df0074b0d8693",
+      "bytes": 70672
+    },
+    "lowerDiagonal-head-normal.bin": {
+      "sha256": "e1398ce9ec291b94cb4683e8049a3b435966c83ddaa4ee17572056852fe5471a",
+      "bytes": 3427944
+    },
+    "lowerDiagonal-head-position.bin": {
+      "sha256": "3320d04a74eaafa972d0c6b236278b093a07a036bff12a4f90c2a515a0f415b7",
+      "bytes": 3427944
+    },
+    "lowerDiagonal-lash-normal.bin": {
+      "sha256": "e9d7da5b5d5cc58a1de6f95c3e7f38ad303b0d820d53bd4056e7cc2dd841987f",
+      "bytes": 64512
+    },
+    "lowerDiagonal-lash-position.bin": {
+      "sha256": "b1ae94499274d949a2878b369fcd1a4720c5490f808291fddc458c732aedb2af",
+      "bytes": 64512
+    },
+    "lowerDiagonal-native-ungazed.bin": {
+      "sha256": "a681ff367c1ca8ea4480e10d2bfc97082feaeb23bce6e78d7d2360efc289d46e",
+      "bytes": 213852
+    },
+    "lowerDiagonal-native.bin": {
+      "sha256": "f7033781730c063e172e97b3827aea922d6fd7d5ca1e4bef0ea059037a1ba045",
+      "bytes": 213852
+    },
+    "neutral-head-normal.bin": {
+      "sha256": "b5faa0b15c6138f170e952e827b6207ebb5df3d8655ef4504a80357a959d8145",
+      "bytes": 3427944
+    },
+    "neutral-head-position.bin": {
+      "sha256": "3207b8e893443f664480693d32c88773263b3048380c66f6a3b59bbe01f30a02",
+      "bytes": 3427944
+    },
+    "neutral-lash-normal.bin": {
+      "sha256": "e9d7da5b5d5cc58a1de6f95c3e7f38ad303b0d820d53bd4056e7cc2dd841987f",
+      "bytes": 64512
+    },
+    "neutral-lash-position.bin": {
+      "sha256": "b1ae94499274d949a2878b369fcd1a4720c5490f808291fddc458c732aedb2af",
+      "bytes": 64512
+    },
+    "neutral-native-ungazed.bin": {
+      "sha256": "a681ff367c1ca8ea4480e10d2bfc97082feaeb23bce6e78d7d2360efc289d46e",
+      "bytes": 213852
+    },
+    "neutral-native.bin": {
+      "sha256": "a681ff367c1ca8ea4480e10d2bfc97082feaeb23bce6e78d7d2360efc289d46e",
+      "bytes": 213852
+    },
+    "pitchDown-head-normal.bin": {
+      "sha256": "553fac7de803afb956575d810177419c9adab54e55ac9dd2de0e574d2d8b6134",
+      "bytes": 3427944
+    },
+    "pitchDown-head-position.bin": {
+      "sha256": "aa611540d3caca9a860b50acb1f11affd90f52e7ee7c08fbf503350c35c2cb3c",
+      "bytes": 3427944
+    },
+    "pitchDown-lash-normal.bin": {
+      "sha256": "e9d7da5b5d5cc58a1de6f95c3e7f38ad303b0d820d53bd4056e7cc2dd841987f",
+      "bytes": 64512
+    },
+    "pitchDown-lash-position.bin": {
+      "sha256": "b1ae94499274d949a2878b369fcd1a4720c5490f808291fddc458c732aedb2af",
+      "bytes": 64512
+    },
+    "pitchDown-native-ungazed.bin": {
+      "sha256": "a681ff367c1ca8ea4480e10d2bfc97082feaeb23bce6e78d7d2360efc289d46e",
+      "bytes": 213852
+    },
+    "pitchDown-native.bin": {
+      "sha256": "1e1dd8f532421b9934cbf6f69126093bdfd4478f588de4b6279ea6a495b37960",
+      "bytes": 213852
+    },
+    "pitchUp-head-normal.bin": {
+      "sha256": "3e442b46236075ff58f67ed10f86c564862ff05d86378b6ff98e82088c141a1e",
+      "bytes": 3427944
+    },
+    "pitchUp-head-position.bin": {
+      "sha256": "3a13fb151d42fcc0abab3facd6f0b021aa986ac52aecc0a3aeecaf6e044adeb0",
+      "bytes": 3427944
+    },
+    "pitchUp-lash-normal.bin": {
+      "sha256": "e9d7da5b5d5cc58a1de6f95c3e7f38ad303b0d820d53bd4056e7cc2dd841987f",
+      "bytes": 64512
+    },
+    "pitchUp-lash-position.bin": {
+      "sha256": "b1ae94499274d949a2878b369fcd1a4720c5490f808291fddc458c732aedb2af",
+      "bytes": 64512
+    },
+    "pitchUp-native-ungazed.bin": {
+      "sha256": "a681ff367c1ca8ea4480e10d2bfc97082feaeb23bce6e78d7d2360efc289d46e",
+      "bytes": 213852
+    },
+    "pitchUp-native.bin": {
+      "sha256": "6e335cb066b5d4656e45291c94d33c0aa8e5e4c4ee04bdff453d0308138f3e68",
+      "bytes": 213852
+    },
+    "upperDiagonal-head-normal.bin": {
+      "sha256": "50920dadad11e4d22991b41b8cf2eada50b857a83281a1ac29d9f1ccb7aa752d",
+      "bytes": 3427944
+    },
+    "upperDiagonal-head-position.bin": {
+      "sha256": "551c2c415e1f01699c6bb5ca9e96edfb4189a65214637ccc1601db141047908e",
+      "bytes": 3427944
+    },
+    "upperDiagonal-lash-normal.bin": {
+      "sha256": "e9d7da5b5d5cc58a1de6f95c3e7f38ad303b0d820d53bd4056e7cc2dd841987f",
+      "bytes": 64512
+    },
+    "upperDiagonal-lash-position.bin": {
+      "sha256": "b1ae94499274d949a2878b369fcd1a4720c5490f808291fddc458c732aedb2af",
+      "bytes": 64512
+    },
+    "upperDiagonal-native-ungazed.bin": {
+      "sha256": "a681ff367c1ca8ea4480e10d2bfc97082feaeb23bce6e78d7d2360efc289d46e",
+      "bytes": 213852
+    },
+    "upperDiagonal-native.bin": {
+      "sha256": "1ef0f392924edcb3b96af0b8f8bec30bec3db807d0cc2670ffb8237c15362adb",
+      "bytes": 213852
+    },
+    "yawLeft-head-normal.bin": {
+      "sha256": "66b4b1e8ce8713f7a96d47b26294d8d75c47aac98043b84ccbeb50298e01f2d8",
+      "bytes": 3427944
+    },
+    "yawLeft-head-position.bin": {
+      "sha256": "bf909635e5ceee3499fe5b156b6d51cc4f7a075de1d68d475a0bd9582d305043",
+      "bytes": 3427944
+    },
+    "yawLeft-lash-normal.bin": {
+      "sha256": "e9d7da5b5d5cc58a1de6f95c3e7f38ad303b0d820d53bd4056e7cc2dd841987f",
+      "bytes": 64512
+    },
+    "yawLeft-lash-position.bin": {
+      "sha256": "b1ae94499274d949a2878b369fcd1a4720c5490f808291fddc458c732aedb2af",
+      "bytes": 64512
+    },
+    "yawLeft-native-ungazed.bin": {
+      "sha256": "a681ff367c1ca8ea4480e10d2bfc97082feaeb23bce6e78d7d2360efc289d46e",
+      "bytes": 213852
+    },
+    "yawLeft-native.bin": {
+      "sha256": "07654f71971d40653961b3940c673d953af5dba53eb539aa7fdc695446fb8c39",
+      "bytes": 213852
+    },
+    "yawRight-head-normal.bin": {
+      "sha256": "39392ea53c51b9ffe378152163313e65057b0f734c8059e97e8a12eca5017fed",
+      "bytes": 3427944
+    },
+    "yawRight-head-position.bin": {
+      "sha256": "f810f91374203fe2c53ce9357574c07d82b01befd19ec99f49adbfd163ce10b3",
+      "bytes": 3427944
+    },
+    "yawRight-lash-normal.bin": {
+      "sha256": "e9d7da5b5d5cc58a1de6f95c3e7f38ad303b0d820d53bd4056e7cc2dd841987f",
+      "bytes": 64512
+    },
+    "yawRight-lash-position.bin": {
+      "sha256": "b1ae94499274d949a2878b369fcd1a4720c5490f808291fddc458c732aedb2af",
+      "bytes": 64512
+    },
+    "yawRight-native-ungazed.bin": {
+      "sha256": "a681ff367c1ca8ea4480e10d2bfc97082feaeb23bce6e78d7d2360efc289d46e",
+      "bytes": 213852
+    },
+    "yawRight-native.bin": {
+      "sha256": "f1ca2c4d9b1b9cd326dee2ce57867cf66c96fdf8866270b7b9e2c510a1439883",
+      "bytes": 213852
+    }
+  }
+}

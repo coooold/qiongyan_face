@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": {
+    "corrective_byte_identical": true,
+    "source05_native_identical": true,
+    "source05_bind_identical": true
+  },
+  "corrective_sha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+  "reproduction_script_sha256": "b2e6511ac819442cc52f7be261a9f7d56ac98c2f739dd7c2023f14bcd908684b",
+  "medial_solver_sha256": "93dd1752fe8e39e6aaa2e4cff1ac4f819ea7e4b610a03569738f1c7f2c78d9c3",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "command": "python scripts/data/v18/eye-position/final/reproduce_medial_closure_v18.py --out .work/v18/closure/reproduction-verification06 --skip-final-runtime",
+  "scope": "Restored source05 from durable frozen files, exported its actual production buffers anew, then reproduced selected corrective exactly. Formal final combined nine-state audit is separate."
+}

@@ -1,0 +1,115 @@
+{
+  "version": 18,
+  "status": "candidate-04 frozen for joint integration; final closure-corrected production runtime audit pending",
+  "baseline_native_sha256": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+  "native_sha256": "c9046b2d5df5b55d6ae9043e02d4ca5c44bf814843faf66e88c15d1538b311df",
+  "method": "Bounded native medial mucosal fairing on original quad connectivity, dry margin fixed, exact reflected donor deltas.",
+  "parameters": {
+    "strength": 0.32,
+    "iterations": 16,
+    "limit_mm": 0.42,
+    "z_support_start_mm": 108.4,
+    "z_support_full_mm": 109.25,
+    "z_support_end_mm": 113.0,
+    "pin_distance_fade_mm": 0.8,
+    "closed_return_pins": [
+      555,
+      558,
+      561,
+      562,
+      609,
+      1039,
+      5870,
+      5871,
+      5872,
+      5873,
+      6094,
+      6095,
+      6096,
+      6097,
+      6098
+    ]
+  },
+  "changed_native": 160,
+  "max_delta_mm": 0.30528700687828275,
+  "non_skin_max_mm": 0.0,
+  "protected_lash_control_max_mm": 0.0,
+  "landmark_42_delta_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "geometry": {
+    "0": {
+      "changed_vertices": 160,
+      "affected_skin_faces": 414,
+      "degenerate_faces": 0,
+      "normal_turn_over_90": 0,
+      "affected_min_area_ratio": 0.5696068041015111,
+      "affected_max_normal_change_deg": 56.689612982251624
+    },
+    "1": {
+      "changed_vertices": 998,
+      "affected_skin_faces": 2232,
+      "degenerate_faces": 0,
+      "normal_turn_over_90": 0,
+      "affected_min_area_ratio": 0.6596761597194101,
+      "affected_max_normal_change_deg": 47.66072248725324
+    },
+    "2": {
+      "changed_vertices": 4704,
+      "affected_skin_faces": 9888,
+      "degenerate_faces": 0,
+      "normal_turn_over_90": 0,
+      "affected_min_area_ratio": 0.6656791864982369,
+      "affected_max_normal_change_deg": 45.74971154568117
+    }
+  },
+  "baseline_bind_sha256": "f2e0fdc3cfb38e6eec78cd358b70c6aa01bc95a621235ec44586cc7f1b21af43",
+  "bind_sha256": "bda202e71c8eb288a507a209b094a2f548ed948223e7b2169f7bd0384f617068",
+  "native_delta_sha256": "fb039abe76fd910863ef74b02cb9882e1a2c86ffd4833a0ddaec12719f9ce33c",
+  "support_sha256": "d8ee928037960215cc7cad4b721b32f311e912c6cfddfdd83015fb3982e1da7a",
+  "reproduction": "python scripts/refine_inner_canthus_v18.py --diagnose; python scripts/refine_inner_canthus_v18.py --candidate --out .work/v18/canthus/candidate-04 --limit-mm .42",
+  "causal_diagnosis": {
+    "reference_views": [
+      0,
+      1,
+      2
+    ],
+    "actual_surface": "Native GNM controls and actual welded S2 surface, fixed original-photo cameras and two independent oblique cameras.",
+    "findings": [
+      "Medial canthal wet skin has small dense folded native controls that produce corrugated normals and an excessively creased tear-lake transition.",
+      "Material ownership identifies continuous material-0 skin; the visible recess is not a background hole or missing eye material.",
+      "Current globe depth exposes a broad medial wet lid. Eye placement is a separate subsequent task; no texture alteration is used to disguise that occlusion error."
+    ],
+    "geometry_policy": "Fair only bounded medial wet skin on original quad adjacency. Exact native canthus rows, all 81-sample lash root/skinward source controls, and independently identified thin upper return controls are fixed; exclude the deep globe-contact bag. Mirror the donor displacement through the accepted plane.",
+    "texture_policy": "No atlas changes. Existing pink tear-lake colour and external eyeliner are preserved pending the separately requested eye-position correction."
+  },
+  "preservation": {
+    "eyeball_controls_max_delta_mm": 0.0,
+    "all_root_and_skinward_lash_binding_contributors_max_delta_mm": 0.0,
+    "native_canthus_landmark_delta_mm": 0.0,
+    "source_cameras": "unchanged",
+    "native_topology_and_uv": "unchanged",
+    "native_plus_bind": "same local increment",
+    "nose_mouth_ears_neck_chest": "outside compact support; unchanged",
+    "geometry_support": "Smooth volume-bounded native displacement, including the adjoining wet return surface; no triangle filling and no painted black cover.",
+    "all_closed_return_pins_max_delta_mm": 0.0
+  },
+  "native_bind_increment_max_difference_mm": 1.4901161193847656e-05,
+  "mirror_delta_max_mm": 0.0,
+  "limitations": [
+    "No whole-photo pixel-identity claim. Source canthus detail is limited by the original 512-pixel view resolution.",
+    "The new requested whole-globe fit is deliberately separate, so the visible amount of medial wet lid is not treated as an atlas defect.",
+    "Only final combined production runtime and independent contact validation can establish final acceptance."
+  ],
+  "selected_candidate": "candidate-04",
+  "retired_candidates": [
+    {
+      "candidate": "03",
+      "native_sha256": "5e29f27e34abe2924c161ece9b78775adde3d15a59bbff7dc06ea46325f56034",
+      "reason": "Independent production-state audit identified deep wet-return contact boundary movement and an extremely thin upper return fold during full blink. Although neutral geometry passed, this candidate was not accepted.",
+      "replacement": "04 raises the deep support fade start to z=108.4 mm and fixes every identified thin upper-return control, with a continuous 0.8 mm fade from those pins."
+    }
+  ]
+}

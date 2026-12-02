@@ -1,0 +1,889 @@
+{
+  "assets-gnm/gnm_head_web.bin": {
+    "bytes": 34937952,
+    "sha256": "fd19f46eef6f8bfb725fceab581e1bc8837209997ca3fd43f3c1735003c86961"
+  },
+  "gnm_head_web.bin.gz": {
+    "bytes": 9930135,
+    "sha256": "b20e0d22a773a14c44f48437d0e8ce6c2852d2b1ca58e9d73b148629e5a8c6ee"
+  },
+  "assets-gnm/gnm_samplers_web.bin": {
+    "bytes": 2731824,
+    "sha256": "827fc7850022cbc62d4401c6f6782b876c4dfa48f2a6f446d9644b0ba2b8122b"
+  },
+  "assets-gnm/gnm_head_uvs.bin": {
+    "bytes": 396732,
+    "sha256": "5c396e14fb429e794b2d520377b392426e70c24af8c3fd4adb2475f02b83cb9a"
+  },
+  "GNM": {
+    "repository": "https://github.com/google/GNM",
+    "commit": "8f424d928940b3f7b2418f95f54284cb7fe27bd2",
+    "license": "Apache-2.0"
+  },
+  "xrblocks": {
+    "repository": "https://github.com/google/xrblocks",
+    "commit": "92f905bdbc046148a3022088b9e0d35b08b8719a",
+    "license": "Apache-2.0"
+  },
+  "assets-gnm": {
+    "repository": "https://github.com/xrblocks/assets-gnm",
+    "commit": "134feb02b11fa642a43ff5e7e880246255a74e86",
+    "license": "Apache-2.0"
+  },
+  "reference_fit_v2": {
+    "method": "Joint GNM identity/expression/camera inversion; protected local refinement and oral-clearance solve; Catmull-Clark surface and visibility-tested photo UV bake",
+    "reference_tile_pixels": 512,
+    "hair": false,
+    "files": {
+      "fitted-vertices.bin": {
+        "bytes": 213852,
+        "sha256": "7d7fa85f9f7f20c9c13367534041d67bc85775332d32fe35da7b98de4183ff44"
+      },
+      "fitted-displacement.bin": {
+        "bytes": 213852,
+        "sha256": "8d2b89d258d41ae736f8df100c73115301f7a930fbd305df451d341ffa1b474a"
+      },
+      "skin-reference.jpg": {
+        "bytes": 1337231,
+        "sha256": "c3bc528978d44da7a741b022e81675dd0aee0bf6432b642f93bccfcaac8ef081"
+      },
+      "eye-reference.png": {
+        "bytes": 64746,
+        "sha256": "a7f150aa685ffa466d29e02ca6ac12526c9fd774ed21ccb081bf53ac9a0229d7"
+      }
+    },
+    "blink_corrective": {
+      "file": "blink-clearance-corrective.bin",
+      "sha256": "803214645eb8e9fccd98aac9d962af9c1590ada09f17c07bbee389dbd8bb08ef",
+      "scope": "Current reference identity; linear in blink, zero at neutral; native eye geometry retained."
+    },
+    "historical": true,
+    "source_commit": "1b9361edc3e56f46217b1d85bb23be80c47ba809",
+    "status": "historical"
+  },
+  "current_fit": "reference_fit_v8",
+  "reference_fit_v3": {
+    "model_revision": "2026-12-01-profile-lips-v3",
+    "method": "V2 multi-view native GNM fit followed by bounded two-profile camera refinement, 150 native lower-face expression coefficients, ordered visible profile constraints, and a shared sparse bind-space neck correction with native/L1/L2 orientation guards.",
+    "baseline_commit": "1b9361edc3e56f46217b1d85bb23be80c47ba809",
+    "reference_tile_pixels": 512,
+    "hair": false,
+    "surface_level_for_acceptance": 2,
+    "reference_image_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "files": {
+      "fitted.json": {
+        "bytes": 62894,
+        "sha256": "3daa8f0683848644b7e23053731bf704cb53d7ce3abe508a63ad81ca15c30d0b"
+      },
+      "fitted-vertices.bin": {
+        "bytes": 213852,
+        "sha256": "c1f5a483dc32b851af1d055cbf2a0380addd4bfbc5a8f3d3ca9f2b57b05caeba"
+      },
+      "fitted-displacement.bin": {
+        "bytes": 213852,
+        "sha256": "1e500340ce34534422161b1d1b186e77cd6b7fbb57361aac52b598e317960e7a"
+      },
+      "skin-reference.jpg": {
+        "bytes": 1337770,
+        "sha256": "499c5415833bc8923508e3e75be84fcedd07371638f862588abf087a9975db18"
+      },
+      "skin-reference.json": {
+        "bytes": 3626,
+        "sha256": "8c1dd88cb3340634d0d7791f09e0a48100d5b52e2e59f56ba4c244b1d7e08926"
+      },
+      "eye-reference.png": {
+        "bytes": 64746,
+        "sha256": "a7f150aa685ffa466d29e02ca6ac12526c9fd774ed21ccb081bf53ac9a0229d7"
+      },
+      "blink-clearance-corrective.bin": {
+        "bytes": 213852,
+        "sha256": "803214645eb8e9fccd98aac9d962af9c1590ada09f17c07bbee389dbd8bb08ef"
+      },
+      "profile-fit-metrics.json": {
+        "bytes": 34055,
+        "sha256": "355af6750d4bf413a2a911d3bbdfb2b6e69adf3ee6136092cd77f0f28efbe898"
+      },
+      "appearance-comparison.json": {
+        "bytes": 113078,
+        "sha256": "ad2db6eb250b7e5592e86b6a1a8b8e5c65752281bd76744860b3d31787738b27"
+      },
+      "texture-validation-v3.json": {
+        "bytes": 3084,
+        "sha256": "7eb28634301041356161327eb8ff01708e78a25e88c327865e81e30e8c913eb8"
+      }
+    },
+    "scope": "Historical published v3. Hashes describe its original assets, not current overwritten fitted geometry.",
+    "status": "historical"
+  },
+  "reference_fit_v4": {
+    "model_revision": "2026-12-01-chin-eyes-v4",
+    "method": "V2 multi-view native GNM fit followed by bounded two-profile camera refinement, 150 native lower-face expression coefficients, ordered visible profile constraints, and a shared sparse bind-space neck correction with native/L1/L2 orientation guards. V4 adds bounded bilateral chin rounding with protected mouth geometry and skin UVs; source-derived eye appearance and eyelid-bound tube eyelashes.",
+    "baseline_commit": "fb3545206f12166969b66c868f722fe6e95102b2",
+    "reference_tile_pixels": 512,
+    "hair": false,
+    "scalp_hair": false,
+    "eyelashes": true,
+    "surface_level_for_acceptance": 2,
+    "reference_image_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "files": {
+      "fitted.json": {
+        "bytes": 67277,
+        "sha256": "71e75a320e066a9738a8f5a3cdb3fe6e6bd8d8986270792daca5fe2de1f67069"
+      },
+      "fitted-vertices.bin": {
+        "bytes": 213852,
+        "sha256": "ca6c6b62640c608be6de360660f41abe551fedb80ea4baf7ed329d6fefe8263c"
+      },
+      "fitted-displacement.bin": {
+        "bytes": 213852,
+        "sha256": "930ba646e6cd5870f706f1664fc60831efc9890c3a31cd663d0aefd8370851cf"
+      },
+      "skin-reference.png": {
+        "bytes": 4328661,
+        "sha256": "39ea76469fb0b1c39f24459a5d6c73c462d0454576533e27cf3fede56429b842"
+      },
+      "skin-reference-v4.json": {
+        "bytes": 4901,
+        "sha256": "61574616d6791e948ff97033bac685b9f8209861303b3115aa3115c70a8f59a0"
+      },
+      "eye-reference-v4.png": {
+        "bytes": 77313,
+        "sha256": "453dec08fc0e4bf533393dd90b96fdd0f8a72004d813c81ff4334d8b377f446f"
+      },
+      "eye-studio-v4.png": {
+        "bytes": 76079,
+        "sha256": "ffdce9b25fae4d10db7844c2513906e0411482e59ecbab69fc0ce2e4f4640d3f"
+      },
+      "eye-appearance-v4.json": {
+        "bytes": 2189,
+        "sha256": "2fea64a246a1cce9ce5d10736b397fe4ec994eeb5902ae0a69d50b6802a3adef"
+      },
+      "blink-clearance-corrective.bin": {
+        "bytes": 213852,
+        "sha256": "803214645eb8e9fccd98aac9d962af9c1590ada09f17c07bbee389dbd8bb08ef"
+      },
+      "profile-fit-metrics-v4.json": {
+        "bytes": 41726,
+        "sha256": "7a1521fe7ccb1efca1d4bd0503bd30f3675eb950e29bd92e450c152d47fbccd0"
+      },
+      "chin-audit-v4.json": {
+        "bytes": 41726,
+        "sha256": "7a1521fe7ccb1efca1d4bd0503bd30f3675eb950e29bd92e450c152d47fbccd0"
+      },
+      "chin-rounding-v4.json": {
+        "bytes": 4895,
+        "sha256": "4fec6dbcbc4d17e34e27e5892d43456b947d8c61f76bb97da93130498f63dd64"
+      },
+      "chin-texture-v4.json": {
+        "bytes": 1031,
+        "sha256": "dba94145d67ffb2c7b421ac8888f0869830248d50de191c513b9b3cfc3f1d2ea"
+      },
+      "appearance-preservation-v4.json": {
+        "bytes": 1453,
+        "sha256": "746989df9b7b6f9cbd65467c4f150801182d5489e2296d8502815020867d6ee4"
+      },
+      "eye-appearance-comparison-v4.json": {
+        "bytes": 4190,
+        "sha256": "bc85203dd9bca06cbec588df9e08053627f7d33443f62ae75d7c089853ff019a"
+      },
+      "eyelash-runtime-validation-v4.json": {
+        "bytes": 5026,
+        "sha256": "f00663ead1f6d4f925494cb89346a91b6bc53c0d2b15b9568b3b9777fef7bfdc"
+      },
+      "eyelash-surface-validation-v4.json": {
+        "bytes": 3371,
+        "sha256": "06b9452a1445391202e46f9f19d3fb710368bae2705bc67ce0b51081721e3cb2"
+      },
+      "browser-export-audit-v4.json": {
+        "bytes": 3767,
+        "sha256": "88dd7dcb6e83e5c4f54d6e91f60a93f13e7e4c0c166fbb532de3980a2443fb03"
+      }
+    },
+    "source_modules": {
+      "EyeAppearance.js": {
+        "bytes": 12094,
+        "sha256": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2"
+      },
+      "EyelashGeometry.js": {
+        "bytes": 15940,
+        "sha256": "edf9d15121321eaa102e26eedf5555cb76a71880ceee629a9202027f92d39c7b"
+      },
+      "EyelashBindings.js": {
+        "bytes": 187430,
+        "sha256": "250606bdf7c7e1b97f207d7a9c6f20064d84ed25c88b920bd9bfdfd867e06545"
+      },
+      "SoftwareRenderer.js": {
+        "bytes": 16935,
+        "sha256": "8045e0f3be198cc94f2b281f669f545e5e37daa9683e852cbc1249295ada9ea6"
+      }
+    },
+    "validation_scope": {
+      "chin": "Fixed cameras and GNM coefficients; bounded local rounding, all mouth and upper face controls preserved.",
+      "eyes": "Source appearance only; native globe and eyelid opening not refitted.",
+      "eyelashes": "Actual tube geometry, affine blink and morph sharing; scalp hair absent.",
+      "browser": "Actual software-rendered UI and downloaded GLBs, not a hardware WebGL benchmark."
+    },
+    "historical": true,
+    "source_commit": "0a0e1e583c68a416f819a474b74457da2fd045ac",
+    "status": "historical"
+  },
+  "reference_fit_v5": {
+    "model_revision": "2026-12-01-underchin-smooth-v5",
+    "method": "Bounded screened biharmonic fairing of actual chin/throat surface with fixed mouth and three silhouette-normal updates; local continuous appearance completion of poorly observed underside.",
+    "baseline_commit": "0a0e1e583c68a416f819a474b74457da2fd045ac",
+    "reference_tile_pixels": 512,
+    "hair": false,
+    "scalp_hair": false,
+    "eyelashes": true,
+    "surface_level_for_acceptance": 2,
+    "reference_image_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "files": {
+      "fitted.json": {
+        "bytes": 48023,
+        "sha256": "1b62700dbe768b300fba9d8a685b466bd0361b240d0f01ce38fe82630f449712"
+      },
+      "fitted-vertices.bin": {
+        "bytes": 213852,
+        "sha256": "f668f3b9e768d46ced5ef709baa768e6603d7dee3605c2d1b7393d5c766d00c7"
+      },
+      "fitted-displacement.bin": {
+        "bytes": 213852,
+        "sha256": "f99e3753c6e6a0fa40dbc57f624791dd3812467cda5a1bf966508b389ea05765"
+      },
+      "skin-reference-v5.png": {
+        "bytes": 4104967,
+        "sha256": "eeb713c2e664db4324d3af44e6e9b4322748e376b7166b9042af07d47ca35cf3"
+      },
+      "skin-reference-v5.json": {
+        "bytes": 2567,
+        "sha256": "c632780f47b7d1b8a2205505381d7dddc2272a11d7eba26a814b44c4df87b92b"
+      },
+      "appearance-render-audit-v5.json": {
+        "bytes": 6010,
+        "sha256": "9b9d8541a9d22de20c9f60612afaf6487c30a2d7fa491f88fa835e51ccfa7a82"
+      },
+      "chin-surface-fairing-v5.json": {
+        "bytes": 9186,
+        "sha256": "a693f85d529c2854cb3bf54043ae7ccb0818f53dff02e2f2350694337e7980b6"
+      },
+      "chin-surface-audit-v5.json": {
+        "bytes": 46354,
+        "sha256": "2490f478812b28f559bd60ac77461ac92b88554bdc5aa83033fd78a0b9583c64"
+      },
+      "profile-fit-metrics-v5.json": {
+        "bytes": 34503,
+        "sha256": "ce766a0d35ac31d143c8f7322fbac2618404242a0239b6fd0f1fed430f349802"
+      },
+      "browser-export-audit-v5.json": {
+        "bytes": 27635,
+        "sha256": "fc5b7a76088335e7799a169ac90a97229cef82018f5b239a770e32ca2a8b525d"
+      },
+      "eye-reference-v4.png": {
+        "bytes": 77313,
+        "sha256": "453dec08fc0e4bf533393dd90b96fdd0f8a72004d813c81ff4334d8b377f446f"
+      },
+      "eye-studio-v4.png": {
+        "bytes": 76079,
+        "sha256": "ffdce9b25fae4d10db7844c2513906e0411482e59ecbab69fc0ce2e4f4640d3f"
+      },
+      "eye-appearance-v4.json": {
+        "bytes": 2189,
+        "sha256": "2fea64a246a1cce9ce5d10736b397fe4ec994eeb5902ae0a69d50b6802a3adef"
+      }
+    },
+    "source_modules": {
+      "dist/app.js": {
+        "bytes": 48297,
+        "sha256": "8816e6245d43bb4fc4393cde683bac8131383d646d4eabb75ab61d612f7cba68"
+      },
+      "dist/vendor/EyeAppearance.js": {
+        "bytes": 12094,
+        "sha256": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2"
+      },
+      "dist/vendor/EyelashGeometry.js": {
+        "bytes": 15940,
+        "sha256": "edf9d15121321eaa102e26eedf5555cb76a71880ceee629a9202027f92d39c7b"
+      },
+      "dist/vendor/EyelashBindings.js": {
+        "bytes": 187430,
+        "sha256": "250606bdf7c7e1b97f207d7a9c6f20064d84ed25c88b920bd9bfdfd867e06545"
+      },
+      "dist/vendor/SoftwareRenderer.js": {
+        "bytes": 16935,
+        "sha256": "8045e0f3be198cc94f2b281f669f545e5e37daa9683e852cbc1249295ada9ea6"
+      }
+    },
+    "validation_scope": {
+      "geometry": "Current v5 vs immutable published v4, identical GNM coefficients and cameras; three surface levels checked for flips/degeneracy.",
+      "mouth": "Protected native support and L2 lip anchors exactly unchanged; actual five-view texture protection is reported separately.",
+      "eyes_and_lashes": "Retains v4 assets and controls; new underside deformation leaves all upper-face and non-skin controls unchanged.",
+      "appearance": "Underside observations are incomplete; reconstructed smooth local color is an appearance completion, not recovered photographic detail.",
+      "browser": "Actual software-rendered UI and downloaded L2 GLB; no hardware WebGL performance claim."
+    },
+    "reproduction": [
+      "scripts/CHIN_SURFACE_V5.md",
+      "scripts/data/v5/appearance/README.md"
+    ],
+    "browser_export_sha256": "192f81039fd928e3672c4e3e7752eb85ac3dd610592c7491f46dc5d8800e286f",
+    "local_surface_smoothness_energy_reduction_fraction": 0.7301680963379514,
+    "status": "historical",
+    "published_commit": "ea14e4bc569e93206f75fc6aab5e7b1e09a9c17c",
+    "file_scope": "Recorded at the published-v5 commit; shared asset paths now hold the current revision."
+  },
+  "reference_fit_v6": {
+    "status": "historical",
+    "model_revision": "2026-12-01-underchin-detail-v6",
+    "method": "Fixed-camera native GNM multiview fit followed by convex transverse chin section reconstruction, C2 upper-neck transition reconstruction and a low-frequency section-depth compensation. Actual L2 lip/lining constraints replace the overly broad mouth-control freeze. The published-v5 cameras, identity and expression coefficients remain fixed. Appearance removes old underside shadow constraints, completes a continuous low-contrast color field and restores reliably observed anterior/lateral chin colors through bounded support. V4 eye and eyelash behavior is retained.",
+    "baseline_commit": "ea14e4bc569e93206f75fc6aab5e7b1e09a9c17c",
+    "reference_tile_pixels": 512,
+    "surface_level_for_acceptance": 2,
+    "hair": false,
+    "scalp_hair": false,
+    "eyelashes": true,
+    "reference_image_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "files": {
+      "fitted.json": {
+        "bytes": 51126,
+        "sha256": "95a9a18fa3c0406ec80345df4d47fdd849e93afc1c1c345223148e6a25bd927e"
+      },
+      "fitted-vertices.bin": {
+        "bytes": 213852,
+        "sha256": "b31b911c1a6ecd2786b9f0b17685a24945d301635426339e0cbc08efa27267fb"
+      },
+      "fitted-displacement.bin": {
+        "bytes": 213852,
+        "sha256": "f89005f19c82aee660a0dae428d41636f3b634b536891ee20d84798e7f3e7f4c"
+      },
+      "skin-reference-v6.png": {
+        "bytes": 3541390,
+        "sha256": "81143ecbb9139936764728c05b501072b1776c51258c325d2f46b4419f942f8a"
+      },
+      "skin-reference-v6.json": {
+        "bytes": 7390,
+        "sha256": "4beda719fbc031e1e5d4bc4bd4ed3f6422da4e7c821e7bc6c18c65e389b83779"
+      },
+      "appearance-render-audit-v6.json": {
+        "bytes": 10599,
+        "sha256": "9963e4b171b1896e34e83793aadcbe7f8ceaa91542883b800e957a2639c9cc26"
+      },
+      "appearance-summary-v6.json": {
+        "bytes": 8302,
+        "sha256": "dd04627af56109bd24913e7be0243bf5545f180652a95c7bfc6be61f2c7e4b53"
+      },
+      "five-mouths-audit-v6.json": {
+        "bytes": 13436,
+        "sha256": "c72e94fba577aaf4afecf048539977e9a83a4bb3ca9db3a677eafd7a6f23dd30"
+      },
+      "chin-surface-refinement-v6.json": {
+        "bytes": 25375,
+        "sha256": "50ef75e49383686d755bce92da9c213b5bae7628a47dc7ccf701353495f5f7dd"
+      },
+      "chin-surface-audit-v6.json": {
+        "bytes": 46303,
+        "sha256": "8af8a633c620b0c1383dea185a47628b89fa961acd3599088d606026b0c80e9a"
+      },
+      "profile-fit-metrics-v6.json": {
+        "bytes": 46303,
+        "sha256": "8af8a633c620b0c1383dea185a47628b89fa961acd3599088d606026b0c80e9a"
+      },
+      "chin-local-feature-audit-v6.json": {
+        "bytes": 14277,
+        "sha256": "dac34436fb5949f77520113f28773dd795f97c47d82bd99b0c9f0aa19aa2bf9a"
+      },
+      "maximum-update-localization.json": {
+        "bytes": 6820,
+        "sha256": "3c070c8c3c75898127e1b38985c25d37daa8fcbac39c8019eb9c7dd7e4d45dc4"
+      },
+      "browser-export-audit-v6.json": {
+        "bytes": 4886,
+        "sha256": "3aa4a8df714f36d3aeabb212f727e56f24fa472c811993929f77d928356db80a"
+      },
+      "browser-visual-check-v6.json": {
+        "bytes": 2843,
+        "sha256": "f0b60a3e033e91d046866662498d1792c04dafa2d3ef073929cc2bf840029df3"
+      },
+      "eye-reference-v4.png": {
+        "bytes": 77313,
+        "sha256": "453dec08fc0e4bf533393dd90b96fdd0f8a72004d813c81ff4334d8b377f446f"
+      },
+      "eye-studio-v4.png": {
+        "bytes": 76079,
+        "sha256": "ffdce9b25fae4d10db7844c2513906e0411482e59ecbab69fc0ce2e4f4640d3f"
+      },
+      "eye-appearance-v4.json": {
+        "bytes": 2189,
+        "sha256": "2fea64a246a1cce9ce5d10736b397fe4ec994eeb5902ae0a69d50b6802a3adef"
+      }
+    },
+    "source_modules": {
+      "dist/app.js": {
+        "bytes": 48336,
+        "sha256": "023237f4d436aad0fc7bdf57e205114f778eca81cba807e2797a287753fd6b55"
+      },
+      "dist/index.html": {
+        "bytes": 21437,
+        "sha256": "23427e952999c31871e1e746c4bcde232f253ab742cf654a09f5bec6a06d6fe8"
+      },
+      "dist/vendor/EyeAppearance.js": {
+        "bytes": 12094,
+        "sha256": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2"
+      },
+      "dist/vendor/EyelashGeometry.js": {
+        "bytes": 15940,
+        "sha256": "edf9d15121321eaa102e26eedf5555cb76a71880ceee629a9202027f92d39c7b"
+      },
+      "dist/vendor/EyelashBindings.js": {
+        "bytes": 187430,
+        "sha256": "250606bdf7c7e1b97f207d7a9c6f20064d84ed25c88b920bd9bfdfd867e06545"
+      },
+      "dist/vendor/SoftwareRenderer.js": {
+        "bytes": 16935,
+        "sha256": "8045e0f3be198cc94f2b281f669f545e5e37daa9683e852cbc1249295ada9ea6"
+      },
+      "scripts/audit_browser_glb_v4.py": {
+        "bytes": 20725,
+        "sha256": "0490f80c6ec892fb969a5b61a1a6ad810c88c19408d8e3e6d2479af586e2bdc1"
+      },
+      "scripts/audit_final_browser_glb_v6.py": {
+        "bytes": 8733,
+        "sha256": "b7ef014d89ddc4310aef4c7a899161bb191cf8c03dfd2595e81ee23fe73f7fab"
+      },
+      "scripts/audit_lips_appearance_v6.py": {
+        "bytes": 4081,
+        "sha256": "6c57502f8befdc8324bc92e8e0c5ed9dd9247f7ad8d59841e30e24f44b8151ae"
+      },
+      "scripts/audit_underchin_features_v6.py": {
+        "bytes": 11010,
+        "sha256": "7c141765273f5b8267298a758f4cafbf430fab6969631defe1a7db77ee462b3a"
+      },
+      "scripts/audit_underchin_v6.py": {
+        "bytes": 7645,
+        "sha256": "9368019feaedde00a169824b0c6057b572caea35e3e03019e1c09f2f74466296"
+      },
+      "scripts/compare_chin_support_appearance_v6.py": {
+        "bytes": 5818,
+        "sha256": "a5ba15e0de1e15fc6610224abdcdabed04c74b10e0df1b29c71a7315f97afe22"
+      },
+      "scripts/compensate_neck_profile_v6.py": {
+        "bytes": 5995,
+        "sha256": "27e78ba1c1446131019bc8dab256015442a5837091d534489e7d49affba1082f"
+      },
+      "scripts/diagnose_chin_appearance_v6.py": {
+        "bytes": 9551,
+        "sha256": "c3034a0461d88cae953295cd50aaa68362338bf0cbb2c46837ecbaa5d6811324"
+      },
+      "scripts/join_neck_sections_v6.py": {
+        "bytes": 4591,
+        "sha256": "21bdb1745b8a5fd65d361ebf42e33277815f449d9d747f9e3fa4dc2d6bc98274"
+      },
+      "scripts/rebuild_chin_appearance_v6.py": {
+        "bytes": 14494,
+        "sha256": "00b7d187be1c4cce14a7cfab72134da18b8d9b453b30e129338cdfd5a26c3b46"
+      },
+      "scripts/refine_chin_sections_v6.py": {
+        "bytes": 10455,
+        "sha256": "2c05b712deee3b17917ea0481a341c501515bb521ebaf83ce1535547a3df8ecb"
+      },
+      "scripts/render_chin_appearance_v6.py": {
+        "bytes": 8530,
+        "sha256": "aa849e8a4e2389203d7b4206960a713defb21deac450959cd084f9dfd740d4f0"
+      },
+      "scripts/replay_underchin_v6.py": {
+        "bytes": 2080,
+        "sha256": "e53e520c13d2ebfcd68a6fe1a6dfd28a5232194e9f1ef828760ba30750da6ebf"
+      }
+    },
+    "validation_scope": {
+      "geometry": "Final v6 versus immutable published v5. Fixed cameras and native GNM coefficients, fresh fixed 158-point and ordered-profile measurements on L1/L2, and native/L1/L2 orientation/area guards.",
+      "local_surface": "Actual named defects use fixed native bindings, principal curvature/normal checks, true single-branch sections and an independent lower-neck transition check. No mean-curvature percentage is used to claim that all defects disappeared.",
+      "mouth": "20 official L2 lip anchors unchanged; 11421 actual L2 lip/margin vertices move at most 0.0001302 mm. Mouth lining and non-skin components unchanged; five neutral mouth depth views show no internal component exposure.",
+      "eyes_and_lashes": "V4 assets and controls retained. Actual final browser GLB validates 168 lashes, neutral eye texture and three shared morph targets.",
+      "appearance": "Continuous underside/neck illumination completion with C2 bounded anterior/lateral chin preservation. Five actual red-lip, two-pixel lip-rim and upper-face renders are unchanged. Some observed lower-face/neck source RGB errors increase; no underside-photo ground truth or pixel-perfect claim.",
+      "browser": "Actual L2 software-rendered browser screenshots, mouth-open and blink UI checks, and actual downloaded GLB/settings. No hardware WebGL performance claim."
+    },
+    "geometric_tradeoffs": {
+      "incremental_surface_change_mm": {
+        "median": 0.0,
+        "p95": 0.46772594774144827,
+        "max": 10.97876254572104
+      },
+      "cumulative_bind_displacement_mm": {
+        "median": 0.8688332438468933,
+        "p95": 2.662475824356079,
+        "max": 11.487003326416016
+      },
+      "l2_jaw_neck": {
+        "leftRMSE": 3.852809498603693,
+        "rightRMSE": 2.8071318048299445,
+        "beforeLeftRMSE": 2.9556327934179905,
+        "beforeRightRMSE": 2.8006331070972474,
+        "samplesPerSide": 81,
+        "definition": "完整颌下与喉颈有序曲线按采样数合并的二维欧氏 RMSE；不含额头、鼻部和嘴唇"
+      },
+      "fixed_158_l2_rmse_px": {
+        "before": 2.499778132829778,
+        "after": 2.523381243279462
+      }
+    },
+    "appearance_tradeoffs": [
+      {
+        "view": 0,
+        "name": "front",
+        "pixels": 14056,
+        "published_v5_rgb_mae_255": 6.070076835515082,
+        "final_geometry_old_atlas_rgb_mae_255": 6.177029975336748,
+        "wide_rgb_mae_255": 8.98740751280592,
+        "bounded_rgb_mae_255": 8.657939669891862
+      },
+      {
+        "view": 1,
+        "name": "left_three_quarter",
+        "pixels": 15891,
+        "published_v5_rgb_mae_255": 5.362511274725736,
+        "final_geometry_old_atlas_rgb_mae_255": 5.779770520000839,
+        "wide_rgb_mae_255": 12.650116418098294,
+        "bounded_rgb_mae_255": 11.269418748557884
+      },
+      {
+        "view": 2,
+        "name": "left_profile",
+        "pixels": 20393,
+        "published_v5_rgb_mae_255": 3.8555386652282646,
+        "final_geometry_old_atlas_rgb_mae_255": 4.27837983621831,
+        "wide_rgb_mae_255": 10.1566060249432,
+        "bounded_rgb_mae_255": 9.096536393206819
+      },
+      {
+        "view": 4,
+        "name": "right_profile",
+        "pixels": 22348,
+        "published_v5_rgb_mae_255": 6.329962412743869,
+        "final_geometry_old_atlas_rgb_mae_255": 6.384046297953582,
+        "wide_rgb_mae_255": 10.464515840343655,
+        "bounded_rgb_mae_255": 9.711055426287214
+      },
+      {
+        "view": 5,
+        "name": "right_three_quarter",
+        "pixels": 16244,
+        "published_v5_rgb_mae_255": 7.943384223918575,
+        "final_geometry_old_atlas_rgb_mae_255": 7.641077731264877,
+        "wide_rgb_mae_255": 8.473815973077238,
+        "bounded_rgb_mae_255": 8.349564967577772
+      }
+    ],
+    "browser_export_sha256": "21860f71d6058c0ba1ff94ab6a9be27295877520224511ae1811b5b7c6113595",
+    "browser_export_bytes": 47313756,
+    "reproduction": [
+      "scripts/UNDERCHIN_REFINEMENT_V6.md",
+      "scripts/data/v6/appearance/README.md",
+      "scripts/data/v6/diagnosis/README.md",
+      "scripts/data/v6/browser/README.md"
+    ],
+    "visual_evidence": "scripts/data/v6/browser/underchin-v6-before-after.png",
+    "historical": true,
+    "source_commit": "a7189ca3f255c7e300ef58e2c1b595651d2e1d36",
+    "scope": "Historical published-v6 geometry and appearance. Its unchanged skin atlas remains an appearance input to v7; its geometry measurements do not describe v7."
+  },
+  "reference_fit_v7": {
+    "status": "historical",
+    "model_revision": "2026-12-01-jaw-symmetry-v7",
+    "method": "Published-v6 GNM surface with user-selected negative-X jaw mirrored onto the positive-X side through a face-centered plane using exact topological pairs. C2 transition weights, a 12 mm center correction band, 16 mm YZ fairing support and localized ear-root transition fairing preserve actual L2 lips, oral lining, ears and upper face. Six cameras and GNM identity/expression coefficients stay fixed. The exact v6 skin atlas and v4 eye/lash assets are retained.",
+    "baseline_commit": "a7189ca3f255c7e300ef58e2c1b595651d2e1d36",
+    "hair": false,
+    "scalp_hair": false,
+    "eyelashes": true,
+    "surface_level_for_acceptance": 2,
+    "reference_tile_pixels": 512,
+    "reference_image_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "geometry_sha256": "c7e42f1d5c755f69908b5f0d0626d9b9490ccb272f5708858cddb6169d868d5c",
+    "source_side": "negative canonical X; screen-left in strict frontal view",
+    "objective": "User-requested aesthetic lower-jaw symmetry with smooth center, cheek and neck joins. Source-photo residuals are diagnostic.",
+    "symmetry_report": "jaw-independent-audit-v7.json",
+    "appearance_report": "appearance-preservation-v7.json",
+    "browser_report": "browser-export-audit-v7.json",
+    "files": {
+      "fitted.json": {
+        "bytes": 46238,
+        "sha256": "612981d3de246c25ac5240da4a7d57fe68f62a156e23c941a11bb22164a4a9c8"
+      },
+      "fitted-vertices.bin": {
+        "bytes": 213852,
+        "sha256": "c7e42f1d5c755f69908b5f0d0626d9b9490ccb272f5708858cddb6169d868d5c"
+      },
+      "fitted-displacement.bin": {
+        "bytes": 213852,
+        "sha256": "638c950ef97eb67a079b50d1418ac81abe741c785cb0fb70f3063089dac700ca"
+      },
+      "skin-reference-v6.png": {
+        "bytes": 3541390,
+        "sha256": "81143ecbb9139936764728c05b501072b1776c51258c325d2f46b4419f942f8a"
+      },
+      "skin-reference-v6.json": {
+        "bytes": 7390,
+        "sha256": "4beda719fbc031e1e5d4bc4bd4ed3f6422da4e7c821e7bc6c18c65e389b83779"
+      },
+      "eye-reference-v4.png": {
+        "bytes": 77313,
+        "sha256": "453dec08fc0e4bf533393dd90b96fdd0f8a72004d813c81ff4334d8b377f446f"
+      },
+      "eye-studio-v4.png": {
+        "bytes": 76079,
+        "sha256": "ffdce9b25fae4d10db7844c2513906e0411482e59ecbab69fc0ce2e4f4640d3f"
+      },
+      "eye-appearance-v4.json": {
+        "bytes": 2189,
+        "sha256": "2fea64a246a1cce9ce5d10736b397fe4ec994eeb5902ae0a69d50b6802a3adef"
+      },
+      "blink-clearance-corrective.bin": {
+        "bytes": 213852,
+        "sha256": "803214645eb8e9fccd98aac9d962af9c1590ada09f17c07bbee389dbd8bb08ef"
+      },
+      "blink-clearance-corrective.json": {
+        "bytes": 1718,
+        "sha256": "e1c0a48cea63722793c3023766b85e33c513194f86f8a0b34dab463b6944e96c"
+      },
+      "expressions.json": {
+        "bytes": 32509,
+        "sha256": "d53276675ccacb1777be14bc48101db1709112f5c07675038eeaf70034d07117"
+      },
+      "appearance-preservation-v7.json": {
+        "bytes": 19559,
+        "sha256": "8a7adfbb6f66bb85e80d50941d0ba1c49904b94cad78808859dac8923594506a"
+      },
+      "appearance-summary-v7.json": {
+        "bytes": 6764,
+        "sha256": "a09de52a38707c5bb70884d74feca7d0239283ad3fb0fc1603fe005ce35cbef7"
+      },
+      "browser-export-audit-v7.json": {
+        "bytes": 18624,
+        "sha256": "9ba08e87156523c2c225b0759b06e3194f8f242bf0b012a7a4f9d2fdd1c4b78b"
+      },
+      "jaw-center-join-audit-v7.json": {
+        "bytes": 9359,
+        "sha256": "9226ade287c5c46fa0a1944d8c515e0225b2be9e1f683ed0467f0ea476196ca5"
+      },
+      "jaw-ear-edge-comparison-v7.json": {
+        "bytes": 5905,
+        "sha256": "6e888eecc8a12f1f4af1d0561536b5d108e07251dda7ead5d442de9624757380"
+      },
+      "jaw-ear-join-audit-v7.json": {
+        "bytes": 4805,
+        "sha256": "4926dc064aee784294133ec0563a0173d93be982a1d5a0767635de042d1b7326"
+      },
+      "jaw-forward-parity-v7.json": {
+        "bytes": 439,
+        "sha256": "47fc173316d9d4268488a5e1ecd3554407affc5ab1d3dddc9fd02a4e5aaed938"
+      },
+      "jaw-independent-audit-v7.json": {
+        "bytes": 6729,
+        "sha256": "67e810a060279c6ebcdea5278403aee40c426ceac6fe48f9d18936a22b4fcc0c"
+      },
+      "jaw-mirror-report-v7.json": {
+        "bytes": 11600,
+        "sha256": "d0afe63994d5113777f504fd4f543f262d2fb768535a79972f33dbc4a8fde62c"
+      },
+      "jaw-replay-verification-v7.json": {
+        "bytes": 1136,
+        "sha256": "47ea9febed0cbddf380e2a12da78270222181fb6cee945bd2e5b163b3f6ed205"
+      },
+      "jaw-surface-audit-v7.json": {
+        "bytes": 18930,
+        "sha256": "cf1e0c314757e8c122eee4b769dec7d053b0add15037dc2e2eae39cbe6866f6d"
+      },
+      "jaw-symmetry-definition-v7.json": {
+        "bytes": 1384,
+        "sha256": "46d5bcf5863e6882ee32ecadd3b16967329d8846a5624dd73a8e53a36524a403"
+      },
+      "profile-fit-metrics-v7.json": {
+        "bytes": 34783,
+        "sha256": "814d78df9ea4984a57690a868590edc846b3e4d89be9c6b92b4fce103cb79611"
+      }
+    },
+    "runtime_files": {
+      "app.js": {
+        "bytes": 50328,
+        "sha256": "3e0f3f855a6f81561791fbea10b36c89f00165d132166b1b1194c2342e604521"
+      },
+      "index.html": {
+        "bytes": 21671,
+        "sha256": "862c188cecdaadb3826b6784847434430918fbee2adf0278b528c0172b82a874"
+      },
+      "styles.css": {
+        "bytes": 26006,
+        "sha256": "2dfe2d55c463935e92c733062947ba185dd062f1a22151e045e8bfc7a8e5b510"
+      },
+      "vendor/GNMModel.js": {
+        "bytes": 20105,
+        "sha256": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f"
+      },
+      "vendor/SubdivisionSurface.js": {
+        "bytes": 17481,
+        "sha256": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652"
+      },
+      "vendor/EyeAppearance.js": {
+        "bytes": 12094,
+        "sha256": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2"
+      },
+      "vendor/EyelashGeometry.js": {
+        "bytes": 15940,
+        "sha256": "edf9d15121321eaa102e26eedf5555cb76a71880ceee629a9202027f92d39c7b"
+      },
+      "vendor/SoftwareRenderer.js": {
+        "bytes": 16935,
+        "sha256": "8045e0f3be198cc94f2b281f669f545e5e37daa9683e852cbc1249295ada9ea6"
+      }
+    },
+    "published_commit": "1a3353e75824cbfec34c9e913063ef5eb0f0a889"
+  },
+  "reference_fit_v8": {
+    "status": "current",
+    "model_revision": "2026-12-01-ear-nose-refine-v8",
+    "method": "Immutable published-v7 GNM identity, expression, cameras and jaw body, with disjoint native bind-space anatomical ear and nasal-cavity residuals. Official same-topology ear prior restores concha, antihelix and lobule thickness; source three-quarter curves bound the outer lobule. Nasal region255 cups are recessed and their alar/columellar transitions rounded. One locally rebuilt photo-derived UV atlas is shared by all views, with documented completion for unobserved inner surfaces. Existing lips, eyes and eyelashes are retained.",
+    "baseline_commit": "1a3353e75824cbfec34c9e913063ef5eb0f0a889",
+    "hair": false,
+    "scalp_hair": false,
+    "eyelashes": true,
+    "surface_level_for_acceptance": 2,
+    "reference_tile_pixels": 512,
+    "reference_image_sha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+    "geometry_sha256": "d466a0a8afbaee9b443c11e18dca5bb004149a41a72a4f9a48d25108e513fce5",
+    "texture_sha256": "3fec6060bb28a919bf13c61f2254a71e10b85a7f52ea74cb7d5b109961ed9da0",
+    "objective": "Local anatomical ear/nose refinement with smooth appearance transitions; preserve the actual v7 jaw body, lips and eyes. Hidden nasal walls and small contaminated ear-root skin use documented completion.",
+    "geometry_report": "anatomy-geometry-audit-v8.json",
+    "appearance_report": "appearance-audit-v8.json",
+    "browser_report": "browser-export-audit-v8.json",
+    "files": {
+      "fitted.json": {
+        "bytes": 73406,
+        "sha256": "e8373200e9d974ebdfed40db71c08850512b7f308c43a48847cd300faac997d0"
+      },
+      "fitted-vertices.bin": {
+        "bytes": 213852,
+        "sha256": "d466a0a8afbaee9b443c11e18dca5bb004149a41a72a4f9a48d25108e513fce5"
+      },
+      "fitted-displacement.bin": {
+        "bytes": 213852,
+        "sha256": "32c3d5ed3a334bd5677985f98a24d62bc5b19f17b3d11dc45d028959a588d880"
+      },
+      "skin-reference-v8.png": {
+        "bytes": 3706941,
+        "sha256": "3fec6060bb28a919bf13c61f2254a71e10b85a7f52ea74cb7d5b109961ed9da0"
+      },
+      "eye-reference-v4.png": {
+        "bytes": 77313,
+        "sha256": "453dec08fc0e4bf533393dd90b96fdd0f8a72004d813c81ff4334d8b377f446f"
+      },
+      "eye-studio-v4.png": {
+        "bytes": 76079,
+        "sha256": "ffdce9b25fae4d10db7844c2513906e0411482e59ecbab69fc0ce2e4f4640d3f"
+      },
+      "eye-appearance-v4.json": {
+        "bytes": 2189,
+        "sha256": "2fea64a246a1cce9ce5d10736b397fe4ec994eeb5902ae0a69d50b6802a3adef"
+      },
+      "blink-clearance-corrective.bin": {
+        "bytes": 213852,
+        "sha256": "803214645eb8e9fccd98aac9d962af9c1590ada09f17c07bbee389dbd8bb08ef"
+      },
+      "blink-clearance-corrective.json": {
+        "bytes": 1718,
+        "sha256": "e1c0a48cea63722793c3023766b85e33c513194f86f8a0b34dab463b6944e96c"
+      },
+      "expressions.json": {
+        "bytes": 32509,
+        "sha256": "d53276675ccacb1777be14bc48101db1709112f5c07675038eeaf70034d07117"
+      },
+      "jaw-symmetry-definition-v7.json": {
+        "bytes": 1384,
+        "sha256": "46d5bcf5863e6882ee32ecadd3b16967329d8846a5624dd73a8e53a36524a403"
+      },
+      "browser-export-audit-v8.json": {
+        "bytes": 41180,
+        "sha256": "c4aad03eef68b2beb3e0aadb1e9067d9ff5c22b510346bdfdac759a9878d9887"
+      },
+      "anatomy-geometry-audit-v8.json": {
+        "bytes": 6559,
+        "sha256": "ffb305a0dc2fed0791a33db8929c025ae12c445d52860ad66a3554d3fa91f568"
+      },
+      "anatomy-intersection-audit-v8.json": {
+        "bytes": 16727,
+        "sha256": "6d6bcccab3df7b7327ba30ed806db6ab22896053a3fd6a7b6edef4c2d7857469"
+      },
+      "anatomy-forward-parity-v8.json": {
+        "bytes": 439,
+        "sha256": "c59756dd55e629fea262b9b49136c71782734ff95792c1ccd0cb41e16ccbde98"
+      },
+      "anatomy-replay-verification-v8.json": {
+        "bytes": 463,
+        "sha256": "ee32654e6455c571c58264745cb5dfca1915fb9c30c04f758e30721527c8e755"
+      },
+      "ear-geometry-refinement-v8.json": {
+        "bytes": 28019,
+        "sha256": "6789d592b67c739b781fdb1d91be38d6f6133084cb87cff890e263e0c584deb5"
+      },
+      "ear-shape-audit-v8.json": {
+        "bytes": 15739,
+        "sha256": "a8d2549257c0f2c8b5dc4d43a868a8cb0c3e7d5187c8ae3d62b97976862308db"
+      },
+      "ear-bottom-binding-audit-v8.json": {
+        "bytes": 3277,
+        "sha256": "d24db0b0c9f0ff651be8051155652a7ee4dcf2b44699268ead927f2ba255fa78"
+      },
+      "nose-geometry-refinement-v8.json": {
+        "bytes": 4866,
+        "sha256": "ee6f8a87eed5317ae8227de74605e1bac60d3c2500e890f8d25d740fb0025c2a"
+      },
+      "nose-geometry-audit-v8.json": {
+        "bytes": 6543,
+        "sha256": "36c1ab43b84dc67249ddc337ac56708d827818bc072be48706c13a0a2ce24d59"
+      },
+      "profile-fit-metrics-v8.json": {
+        "bytes": 34840,
+        "sha256": "eea81f52535f3e2c0f8b6ff8b4b8cccde40da4d826b7abaa4718ea5dc1ee9683"
+      },
+      "skin-reference-v8.json": {
+        "bytes": 17355,
+        "sha256": "0c80c95358c3aa52f06b8cdb998c8374985bc7ca256d89ba8c57816684b35ccd"
+      },
+      "appearance-audit-v8.json": {
+        "bytes": 33263,
+        "sha256": "7201355ec0669acd4b25e11f215f536f36a73456510dadce476777388630b73f"
+      }
+    },
+    "runtime_files": {
+      "app.js": {
+        "bytes": 52314,
+        "sha256": "103469a5fba7f5254bcdde6b8d07ffce4121551298b13b83a760443edb9518d2"
+      },
+      "index.html": {
+        "bytes": 22351,
+        "sha256": "0e1b9d457ebf65b62efcadb197049c1397c03a4d4d66734df26acaa11d2e247f"
+      },
+      "styles.css": {
+        "bytes": 26006,
+        "sha256": "2dfe2d55c463935e92c733062947ba185dd062f1a22151e045e8bfc7a8e5b510"
+      },
+      "vendor/GNMModel.js": {
+        "bytes": 20105,
+        "sha256": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f"
+      },
+      "vendor/SubdivisionSurface.js": {
+        "bytes": 17481,
+        "sha256": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652"
+      },
+      "vendor/EyeAppearance.js": {
+        "bytes": 12094,
+        "sha256": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2"
+      },
+      "vendor/EyelashGeometry.js": {
+        "bytes": 15940,
+        "sha256": "edf9d15121321eaa102e26eedf5555cb76a71880ceee629a9202027f92d39c7b"
+      },
+      "vendor/SoftwareRenderer.js": {
+        "bytes": 16935,
+        "sha256": "8045e0f3be198cc94f2b281f669f545e5e37daa9683e852cbc1249295ada9ea6"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "version": 18,
+  "modelRevision": "2026-12-02-canthus-nose-eye-v18",
+  "status": "validated",
+  "baselineCommit": "43798cf734fd0c2d1bfbdb5e69e89a8c4acd3be3",
+  "assets": {
+    "dist/assets/fitted.json": "0d8fd06e8b6209120fc22b348d3316c3041a1450bbe373ac4445f9616db72d0e",
+    "dist/assets/fitted-vertices.bin": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+    "dist/assets/fitted-displacement.bin": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292",
+    "dist/assets/skin-reference-v18.png": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+    "dist/assets/eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "dist/assets/eye-studio-v16.png": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
+    "dist/assets/eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797",
+    "dist/assets/face-animation-symmetry-v18.json": "c6d82965a344694b508a48f7e6e895fec306d360cd75ef1e3c72c3ee40399255",
+    "dist/assets/blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "dist/assets/blink-clearance-corrective-v18.json": "7393ba813d8005631159ef09b61f3d2de208e2b05a1d224b34e0c5cedea4c6f3",
+    "dist/app.js": "3198c1619c76b6849a16d89304efe009f3b94751c2aee13c3408782a61391624",
+    "dist/index.html": "75775475bbf3dd98e0c28019971bbb28d1ada0334374290d394985dad178f684"
+  },
+  "validation": {
+    "geometry": {
+      "file": "scripts/data/v18/validation/face-detail-geometry-audit-v18.json",
+      "sha256": "b11f4a41a6aaf85cad120acb4d2cc9ec5af9371274bd99d8083d9fcf2a526d8f",
+      "status": "pass",
+      "checks": 32
+    },
+    "appearance": {
+      "file": "scripts/data/v18/validation/face-detail-appearance-review-v18.json",
+      "sha256": "a7a8e84cefc5cdfec15c9c17293ef952cf743301af81199fbb554f7837ad89c9",
+      "status": "pass",
+      "checks": 38
+    },
+    "runtime": {
+      "file": "scripts/data/v18/validation/face-detail-runtime-audit-v18.json",
+      "sha256": "36fdd7d0b0310fc8feb79a79081639056e18ff863f4b435d91308fdea5cffa2b",
+      "status": "pass",
+      "checks": 84
+    },
+    "runtime_visual": {
+      "file": "scripts/data/v18/validation/face-detail-runtime-visual-review-v18.json",
+      "sha256": "7dac76f03572fcdd8c0689dd87d610f694d123c61d82fe6ef162b215cc55fee8",
+      "status": "accepted",
+      "checks": 0
+    },
+    "browser_export": {
+      "file": "scripts/data/v18/browser/browser-export-audit-v18.json",
+      "sha256": "fd9227e8512942105c804bb5131e41c14b47f1b363d929bd4bad9b971aa2b048",
+      "status": "pass",
+      "checks": 63
+    },
+    "browser_visual": {
+      "file": "scripts/data/v18/browser/browser-visual-review-v18.json",
+      "sha256": "68776943962d97065f7871416c3d9254c976da8e27a9cc4b98b2607775cf3c64",
+      "status": "pass",
+      "checks": 0
+    }
+  },
+  "checksPassed": 217,
+  "runtimeManifest": {
+    "file": "scripts/data/v18/validation/runtime-manifest-v18.json",
+    "sha256": "54d13a1e091753f38f65c844a055de521dda397d8de0357777d7472850731f42"
+  },
+  "exportFitSnapshot": {
+    "file": "scripts/data/v18/integration/final/export-fit-snapshot-v18.json",
+    "sha256": "59de7a1f705c1350f34c5bc76183fd36dbed061e775825096476f31515e36e56"
+  },
+  "browserExport": {
+    "sha256": "3008eb630a819760eea2a30598a43b7eebe1b3da78aae77b09ebd0834626ef0d",
+    "bytes": 48222328,
+    "settings_sha256": "80cc788b3fbe38ff83e8a57525547af6e9e63fd3eae65ccf7af5143c8721889f",
+    "metadataPolicy": "Export-time review status is recorded, not compared with the later publication status. Geometry hashes, inputs, pose and actual binary endpoints are hard checks."
+  },
+  "scope": {
+    "hardwareWebGLValidated": false,
+    "browserCompatibilityRendererValidated": true,
+    "wholeImagePixelIdentity": false,
+    "sourceRightViewsIndependent": false,
+    "outerNoseShapePreserved": true,
+    "authorizedSubnasalRootTransitionMaxMm": 0.5132555961608887,
+    "nostrilShapeIsUserRequestedAestheticChange": true,
+    "neutralNativeControlsChanged": 1938,
+    "skinTexelsChanged": 17249,
+    "bothEyeAtlasesUnchanged": true,
+    "allNineStatesNewSkinSkinContacts": 0,
+    "closedMedialVisiblePixels": {
+      "v17": 537,
+      "v18": 453
+    },
+    "leftFrontIrisCentroidResidualPx": {
+      "v17": 1.01,
+      "v18": 2.23
+    },
+    "caveat": "Source-profile fitting improves, but fixed-camera left-front iris centroid has a small tradeoff. Existing wet globe/lining interfaces and extreme-medial closure slit are reported explicitly; neither volumetric collision freedom nor pixel-identical photographs are claimed."
+  }
+}

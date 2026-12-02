@@ -1,0 +1,918 @@
+{
+  "version": 16,
+  "status": "final_for_integration",
+  "cause": "The inherited source-photo quadratic sclera field was calibrated only in the frontal opening and then extended across the full globe UV domain, producing brown/red and gray-purple colors outside the iris.",
+  "geometry_changed": false,
+  "uv_changed": false,
+  "iris_center_or_radius_changed": false,
+  "shared_atlas_for_both_eyes": true,
+  "apply_to_material_ids": [
+    4,
+    5,
+    6
+  ],
+  "native_sha256": "bac034c3e443fb055e346a5215f845418c88baa84dcb50ab43dbcff0c076bdc9",
+  "bind_sha256": "0fda1af9782094497e997c230d023aff68e0a47f806ef9a43b743e7fa8c1236d",
+  "protected_radius_in_iris_radii": 1.06,
+  "full_repair_radius_in_iris_radii": 1.18,
+  "protected_pixel_count": 95732,
+  "official_eye_uv_pixel_count": 794701,
+  "filter_padding_pixel_count": 26456,
+  "repair_support_pixel_count": 725425,
+  "source_luminance": {
+    "sample_count": 68,
+    "median_rgb": [
+      155.0,
+      136.0,
+      138.0
+    ],
+    "luminance_percentile_65": 145.6939
+  },
+  "guards": {
+    "reference": {
+      "baseline_sha256": "1d10fb75f37328fcaefc414aa807e525337e377298425f741c74de6a45ac95c7",
+      "output_sha256": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+      "changed_pixels": 723195,
+      "protected_changed_pixels": 0,
+      "changed_outside_support": 0,
+      "protected_rgb_sha256_before": "e77adfc0b5a24e9d48afdd87ef637fbc2c047fd05f0b38f230649577f9c221e7",
+      "protected_rgb_sha256_after": "e77adfc0b5a24e9d48afdd87ef637fbc2c047fd05f0b38f230649577f9c221e7",
+      "complete_repair_rgb_min": [
+        141,
+        137,
+        134
+      ],
+      "complete_repair_rgb_max": [
+        163,
+        159,
+        156
+      ],
+      "complete_repair_max_chroma": 7
+    },
+    "studio": {
+      "baseline_sha256": "6ca4c000ccca72ee789bc00d0df12835f114d55fbb21c7c15f21b9cf5972d271",
+      "output_sha256": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
+      "changed_pixels": 724205,
+      "protected_changed_pixels": 0,
+      "changed_outside_support": 0,
+      "protected_rgb_sha256_before": "2b1f21184a3c5e3602c4c3b2cd6f6e3bd99b76e5dae34996a865daba7aa0ae8d",
+      "protected_rgb_sha256_after": "2b1f21184a3c5e3602c4c3b2cd6f6e3bd99b76e5dae34996a865daba7aa0ae8d",
+      "complete_repair_rgb_min": [
+        197,
+        193,
+        188
+      ],
+      "complete_repair_rgb_max": [
+        200,
+        196,
+        191
+      ],
+      "complete_repair_max_chroma": 9
+    }
+  },
+  "runtime_calibration_unchanged": true,
+  "runtime_unchanged_keys": [
+    "size",
+    "uv_center",
+    "uv_iris_radius",
+    "source_pupil_outer_ratio",
+    "procedural_pupil_radius_ratio",
+    "pupil_rgb",
+    "iris_median_rgb",
+    "limbal_ring_rgb",
+    "color_space",
+    "texture_flip_y",
+    "vertex_colors",
+    "apply_to_gnm_material_ids",
+    "eye_component_ids"
+  ],
+  "archived_metadata": {
+    "historical_sclera": [
+      "sclera_median_rgb",
+      "sclera_source_pixels",
+      "sclera_coefficient",
+      "method"
+    ],
+    "model_calibration_provenance": [
+      "model_revision_source",
+      "native_sha256",
+      "baseline_eye_sha256",
+      "baseline_studio_eye_sha256",
+      "previous_atlas_source_sha256"
+    ]
+  },
+  "reference_texture": "eye-reference-v16.png",
+  "studio_texture": "eye-studio-v16.png",
+  "metadata_file": "eye-appearance-v16.json",
+  "protection_mask": "protected-iris-pupil-limbus-v16.png",
+  "support_file": "sclera-support-v16.npz",
+  "limits": [
+    "Photographic reference and studio albedo are distinct appearances; the source photo is not a calibrated albedo measurement.",
+    "Preserving the original iris/limbus includes its source highlight and source chroma. No stronger detail or pixel-level photo identity is claimed."
+  ],
+  "render_review": {
+    "actual_gaze": {
+      "moduleSHA256": "1193098b9b52c2d69c18badbd9e4a161ede268ae0ed37674fe32148ff750c7b0",
+      "inputSHA256": "bac034c3e443fb055e346a5215f845418c88baa84dcb50ab43dbcff0c076bdc9",
+      "pivots": [
+        [
+          0.030455328911434234,
+          0.2965836422503638,
+          0.09403290549701769
+        ],
+        [
+          -0.03109052816022497,
+          0.2965836422503638,
+          0.09403290549701779
+        ]
+      ],
+      "limits": {
+        "yaw": 28,
+        "up": 18,
+        "down": 22,
+        "vergence": 1.6
+      },
+      "poses": {
+        "neutral": {
+          "yaw": 0,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 0
+            },
+            {
+              "yaw": 0,
+              "pitch": 0
+            }
+          ]
+        },
+        "left": {
+          "yaw": -28,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": -28,
+              "pitch": 0
+            },
+            {
+              "yaw": -28,
+              "pitch": 0
+            }
+          ]
+        },
+        "right": {
+          "yaw": 28,
+          "pitch": 0,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 28,
+              "pitch": 0
+            },
+            {
+              "yaw": 28,
+              "pitch": 0
+            }
+          ]
+        },
+        "up": {
+          "yaw": 0,
+          "pitch": 18,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": 18
+            },
+            {
+              "yaw": 0,
+              "pitch": 18
+            }
+          ]
+        },
+        "down": {
+          "yaw": 0,
+          "pitch": -22,
+          "vergence": 0,
+          "eyes": [
+            {
+              "yaw": 0,
+              "pitch": -22
+            },
+            {
+              "yaw": 0,
+              "pitch": -22
+            }
+          ]
+        },
+        "diagonal": {
+          "yaw": 18,
+          "pitch": 12,
+          "vergence": 1.6,
+          "eyes": [
+            {
+              "yaw": 16.4,
+              "pitch": 12
+            },
+            {
+              "yaw": 19.6,
+              "pitch": 12
+            }
+          ]
+        }
+      },
+      "nonEyeChanged": 0,
+      "maximumUvCopyErrorMetres": 0
+    },
+    "rendered_view_pose_pairs": 24,
+    "reference_mode": "Actual L2 subdivision, fixed original cameras plus a reproducible below-eye camera, official UVs, double-sided depth and default 3D lash triangles. One common atlas for all eye material IDs and poses.",
+    "studio_mode": "Studio atlas sampled on real L2 geometry without PBR; browser physical-light verification is performed separately by integration.",
+    "runtime_lash_native_maximum_difference_metres": 2.9802322387695312e-08,
+    "geometry_file_sha256": "bac034c3e443fb055e346a5215f845418c88baa84dcb50ab43dbcff0c076bdc9",
+    "runtime_lash_vertices_sha256": "c246015344658219ed078d5c480f80d1c55df13aedf61d2009d5c6b59ac4cb93",
+    "records": [
+      {
+        "view": "front",
+        "pose": "neutral",
+        "version": "before",
+        "visible_sclera_pixels": 2323,
+        "sclera_rgb_median": [
+          142.0,
+          125.0,
+          127.0
+        ],
+        "sclera_chroma_max": 32.0,
+        "sclera_chroma_p95": 28.0,
+        "sclera_pixels_chroma_over_30": 19
+      },
+      {
+        "view": "front",
+        "pose": "neutral",
+        "version": "after",
+        "visible_sclera_pixels": 2323,
+        "sclera_rgb_median": [
+          157.0,
+          153.0,
+          150.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-front",
+        "pose": "neutral",
+        "version": "before",
+        "visible_sclera_pixels": 1830,
+        "sclera_rgb_median": [
+          143.0,
+          126.0,
+          129.0
+        ],
+        "sclera_chroma_max": 29.0,
+        "sclera_chroma_p95": 25.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-front",
+        "pose": "neutral",
+        "version": "after",
+        "visible_sclera_pixels": 1830,
+        "sclera_rgb_median": [
+          157.0,
+          153.0,
+          150.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "neutral",
+        "version": "before",
+        "visible_sclera_pixels": 381,
+        "sclera_rgb_median": [
+          145.0,
+          130.0,
+          133.0
+        ],
+        "sclera_chroma_max": 17.0,
+        "sclera_chroma_p95": 17.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "neutral",
+        "version": "after",
+        "visible_sclera_pixels": 381,
+        "sclera_rgb_median": [
+          158.0,
+          154.0,
+          151.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "neutral",
+        "version": "before",
+        "visible_sclera_pixels": 436,
+        "sclera_rgb_median": [
+          131.0,
+          119.0,
+          122.0
+        ],
+        "sclera_chroma_max": 18.0,
+        "sclera_chroma_p95": 17.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "neutral",
+        "version": "after",
+        "visible_sclera_pixels": 436,
+        "sclera_rgb_median": [
+          156.0,
+          152.0,
+          149.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "front",
+        "pose": "left",
+        "version": "before",
+        "visible_sclera_pixels": 4981,
+        "sclera_rgb_median": [
+          139.0,
+          121.0,
+          122.0
+        ],
+        "sclera_chroma_max": 56.0,
+        "sclera_chroma_p95": 45.0,
+        "sclera_pixels_chroma_over_30": 1139
+      },
+      {
+        "view": "front",
+        "pose": "left",
+        "version": "after",
+        "visible_sclera_pixels": 4981,
+        "sclera_rgb_median": [
+          157.0,
+          153.0,
+          150.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-front",
+        "pose": "left",
+        "version": "before",
+        "visible_sclera_pixels": 5311,
+        "sclera_rgb_median": [
+          139.0,
+          120.0,
+          121.0
+        ],
+        "sclera_chroma_max": 53.0,
+        "sclera_chroma_p95": 46.0,
+        "sclera_pixels_chroma_over_30": 1342
+      },
+      {
+        "view": "left-front",
+        "pose": "left",
+        "version": "after",
+        "visible_sclera_pixels": 5311,
+        "sclera_rgb_median": [
+          157.0,
+          153.0,
+          150.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "left",
+        "version": "before",
+        "visible_sclera_pixels": 2029,
+        "sclera_rgb_median": [
+          139.0,
+          117.0,
+          118.0
+        ],
+        "sclera_chroma_max": 40.0,
+        "sclera_chroma_p95": 36.0,
+        "sclera_pixels_chroma_over_30": 392
+      },
+      {
+        "view": "left-profile",
+        "pose": "left",
+        "version": "after",
+        "visible_sclera_pixels": 2029,
+        "sclera_rgb_median": [
+          157.0,
+          153.0,
+          150.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "left",
+        "version": "before",
+        "visible_sclera_pixels": 1521,
+        "sclera_rgb_median": [
+          128.0,
+          110.0,
+          110.0
+        ],
+        "sclera_chroma_max": 41.0,
+        "sclera_chroma_p95": 35.0,
+        "sclera_pixels_chroma_over_30": 226
+      },
+      {
+        "view": "under-eye",
+        "pose": "left",
+        "version": "after",
+        "visible_sclera_pixels": 1521,
+        "sclera_rgb_median": [
+          155.0,
+          151.0,
+          148.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "front",
+        "pose": "right",
+        "version": "before",
+        "visible_sclera_pixels": 5085,
+        "sclera_rgb_median": [
+          139.0,
+          121.0,
+          122.0
+        ],
+        "sclera_chroma_max": 56.0,
+        "sclera_chroma_p95": 46.0,
+        "sclera_pixels_chroma_over_30": 1191
+      },
+      {
+        "view": "front",
+        "pose": "right",
+        "version": "after",
+        "visible_sclera_pixels": 5085,
+        "sclera_rgb_median": [
+          157.0,
+          153.0,
+          150.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-front",
+        "pose": "right",
+        "version": "before",
+        "visible_sclera_pixels": 3554,
+        "sclera_rgb_median": [
+          141.0,
+          123.0,
+          125.0
+        ],
+        "sclera_chroma_max": 55.0,
+        "sclera_chroma_p95": 40.0,
+        "sclera_pixels_chroma_over_30": 525
+      },
+      {
+        "view": "left-front",
+        "pose": "right",
+        "version": "after",
+        "visible_sclera_pixels": 3554,
+        "sclera_rgb_median": [
+          157.0,
+          153.0,
+          150.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "right",
+        "version": "before",
+        "visible_sclera_pixels": 17,
+        "sclera_rgb_median": [
+          158.0,
+          140.0,
+          143.0
+        ],
+        "sclera_chroma_max": 20.0,
+        "sclera_chroma_p95": 19.2,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "right",
+        "version": "after",
+        "visible_sclera_pixels": 17,
+        "sclera_rgb_median": [
+          160.0,
+          156.0,
+          153.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "right",
+        "version": "before",
+        "visible_sclera_pixels": 524,
+        "sclera_rgb_median": [
+          133.0,
+          121.0,
+          124.0
+        ],
+        "sclera_chroma_max": 28.0,
+        "sclera_chroma_p95": 21.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "right",
+        "version": "after",
+        "visible_sclera_pixels": 524,
+        "sclera_rgb_median": [
+          156.0,
+          152.0,
+          149.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "front",
+        "pose": "up",
+        "version": "before",
+        "visible_sclera_pixels": 5334,
+        "sclera_rgb_median": [
+          162.0,
+          141.0,
+          145.0
+        ],
+        "sclera_chroma_max": 40.0,
+        "sclera_chroma_p95": 34.0,
+        "sclera_pixels_chroma_over_30": 521
+      },
+      {
+        "view": "front",
+        "pose": "up",
+        "version": "after",
+        "visible_sclera_pixels": 5334,
+        "sclera_rgb_median": [
+          161.0,
+          157.0,
+          154.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-front",
+        "pose": "up",
+        "version": "before",
+        "visible_sclera_pixels": 4620,
+        "sclera_rgb_median": [
+          162.0,
+          142.0,
+          146.0
+        ],
+        "sclera_chroma_max": 38.0,
+        "sclera_chroma_p95": 31.0,
+        "sclera_pixels_chroma_over_30": 283
+      },
+      {
+        "view": "left-front",
+        "pose": "up",
+        "version": "after",
+        "visible_sclera_pixels": 4620,
+        "sclera_rgb_median": [
+          161.0,
+          157.0,
+          154.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "up",
+        "version": "before",
+        "visible_sclera_pixels": 1254,
+        "sclera_rgb_median": [
+          162.0,
+          142.0,
+          145.0
+        ],
+        "sclera_chroma_max": 26.0,
+        "sclera_chroma_p95": 25.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "up",
+        "version": "after",
+        "visible_sclera_pixels": 1254,
+        "sclera_rgb_median": [
+          161.0,
+          157.0,
+          154.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "up",
+        "version": "before",
+        "visible_sclera_pixels": 602,
+        "sclera_rgb_median": [
+          150.0,
+          132.0,
+          135.0
+        ],
+        "sclera_chroma_max": 24.0,
+        "sclera_chroma_p95": 22.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "up",
+        "version": "after",
+        "visible_sclera_pixels": 602,
+        "sclera_rgb_median": [
+          159.0,
+          155.0,
+          152.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "front",
+        "pose": "down",
+        "version": "before",
+        "visible_sclera_pixels": 2824,
+        "sclera_rgb_median": [
+          119.0,
+          111.0,
+          114.0
+        ],
+        "sclera_chroma_max": 25.0,
+        "sclera_chroma_p95": 21.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "front",
+        "pose": "down",
+        "version": "after",
+        "visible_sclera_pixels": 2824,
+        "sclera_rgb_median": [
+          154.0,
+          150.0,
+          147.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-front",
+        "pose": "down",
+        "version": "before",
+        "visible_sclera_pixels": 2303,
+        "sclera_rgb_median": [
+          119.0,
+          112.0,
+          115.0
+        ],
+        "sclera_chroma_max": 23.0,
+        "sclera_chroma_p95": 18.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-front",
+        "pose": "down",
+        "version": "after",
+        "visible_sclera_pixels": 2303,
+        "sclera_rgb_median": [
+          154.0,
+          150.0,
+          147.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "down",
+        "version": "before",
+        "visible_sclera_pixels": 535,
+        "sclera_rgb_median": [
+          121.0,
+          114.0,
+          118.0
+        ],
+        "sclera_chroma_max": 12.0,
+        "sclera_chroma_p95": 11.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "down",
+        "version": "after",
+        "visible_sclera_pixels": 535,
+        "sclera_rgb_median": [
+          154.0,
+          150.0,
+          147.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "down",
+        "version": "before",
+        "visible_sclera_pixels": 881,
+        "sclera_rgb_median": [
+          116.0,
+          110.0,
+          114.0
+        ],
+        "sclera_chroma_max": 18.0,
+        "sclera_chroma_p95": 14.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "down",
+        "version": "after",
+        "visible_sclera_pixels": 881,
+        "sclera_rgb_median": [
+          153.0,
+          149.0,
+          146.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "front",
+        "pose": "diagonal",
+        "version": "before",
+        "visible_sclera_pixels": 4816,
+        "sclera_rgb_median": [
+          154.0,
+          132.0,
+          135.0
+        ],
+        "sclera_chroma_max": 55.0,
+        "sclera_chroma_p95": 45.0,
+        "sclera_pixels_chroma_over_30": 1042
+      },
+      {
+        "view": "front",
+        "pose": "diagonal",
+        "version": "after",
+        "visible_sclera_pixels": 4816,
+        "sclera_rgb_median": [
+          159.0,
+          155.0,
+          152.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-front",
+        "pose": "diagonal",
+        "version": "before",
+        "visible_sclera_pixels": 3472,
+        "sclera_rgb_median": [
+          156.0,
+          136.0,
+          138.0
+        ],
+        "sclera_chroma_max": 55.0,
+        "sclera_chroma_p95": 38.0,
+        "sclera_pixels_chroma_over_30": 431
+      },
+      {
+        "view": "left-front",
+        "pose": "diagonal",
+        "version": "after",
+        "visible_sclera_pixels": 3472,
+        "sclera_rgb_median": [
+          160.0,
+          156.0,
+          153.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "diagonal",
+        "version": "before",
+        "visible_sclera_pixels": 23,
+        "sclera_rgb_median": [
+          165.0,
+          148.0,
+          154.0
+        ],
+        "sclera_chroma_max": 19.0,
+        "sclera_chroma_p95": 18.9,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "left-profile",
+        "pose": "diagonal",
+        "version": "after",
+        "visible_sclera_pixels": 23,
+        "sclera_rgb_median": [
+          162.0,
+          158.0,
+          155.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "diagonal",
+        "version": "before",
+        "visible_sclera_pixels": 275,
+        "sclera_rgb_median": [
+          143.0,
+          129.0,
+          131.0
+        ],
+        "sclera_chroma_max": 24.0,
+        "sclera_chroma_p95": 21.0,
+        "sclera_pixels_chroma_over_30": 0
+      },
+      {
+        "view": "under-eye",
+        "pose": "diagonal",
+        "version": "after",
+        "visible_sclera_pixels": 275,
+        "sclera_rgb_median": [
+          157.0,
+          153.0,
+          150.0
+        ],
+        "sclera_chroma_max": 7.0,
+        "sclera_chroma_p95": 7.0,
+        "sclera_pixels_chroma_over_30": 0
+      }
+    ],
+    "all_rendered_repaired_sclera_chroma_at_most_30": true,
+    "limitations": [
+      "Neutral eyelids and current default lashes only; this is not a complete expression/morph validation.",
+      "The source image does not calibrate eyeball albedo or provide meaningful vessel detail. No synthetic vessel network is added.",
+      "The protected iris and limbal ring retain original photographic chroma and illumination.",
+      "The above-eye dark/highlight strip visible from below belongs to skin material 0 on the inner upper lid. This eye-atlas repair does not change that separate skin projection; the material-ownership diagnostic marks eye materials cyan and skin gray."
+    ]
+  }
+}

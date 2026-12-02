@@ -1,0 +1,41 @@
+{
+  "method": "Transport only the change in genuine cavity visibility into the atlas.\n\n    The reference atlas already has photographic illumination.  Repainting a\n    new black aperture would duplicate it.  Instead, compare the original\n    geometry-derived nasal visibility with visibility on the final mesh and\n    update that bounded intrinsic field.  No other skin region is changed.\n    ",
+  "geometry_sha256": "7ae234127c5a2f4f8e1c320fce075d2b00c604185fbffc327c938cac0fc90855",
+  "samples": 160,
+  "baseline_atlas_sha256": "9cb25520ccff2e920fda0e67ca6d804285108aea69fdf9f7e7875898b0c8d726",
+  "atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "changed_texels": 17249,
+  "changed_outside_domain": 0,
+  "surface_correction_max_mirror_rgb": 0.0,
+  "max_rgb_step": 16,
+  "visibility_delta_percentiles": [
+    -0.06157862254382607,
+    -0.03953364253082059,
+    -0.0011454068675700313,
+    0.055116853244641106,
+    0.1743335286434161
+  ],
+  "protection": {
+    "lip_surface_l2": {
+      "max_surface_alpha": 0.0,
+      "changed_texels": 0
+    },
+    "oral_surface_l2": {
+      "max_surface_alpha": 0.0,
+      "changed_texels": 0
+    },
+    "ear_surface_l2": {
+      "max_surface_alpha": 0.0,
+      "changed_texels": 0
+    },
+    "eyelid_surface_l2": {
+      "max_surface_alpha": 0.0,
+      "changed_texels": 0
+    },
+    "non_skin_surface_l2": {
+      "max_surface_alpha": 0.0,
+      "changed_texels": 0
+    }
+  },
+  "no_black_aperture_paint": true
+}

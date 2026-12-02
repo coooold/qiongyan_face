@@ -1,0 +1,97 @@
+{
+  "version": 16,
+  "status": "pass",
+  "checks": {
+    "frozen_published_v15_baseline_unchanged": true,
+    "official_model_uv_and_eye_generator_unchanged": true,
+    "exactly_two_lateral_anatomical_pinna_components": true,
+    "pinna_core_reconstructed_from_declared_actual_root_uv": true,
+    "six_tenths_mm_root_protection_reconstructed": true,
+    "reconstructed_entire_pinna_and_root_uv_byte_identical": true,
+    "author_protected_uv_pixels_byte_identical": true,
+    "no_changes_outside_scalp_proposal_support": true,
+    "nonempty_scalp_repair": true,
+    "finite_bounded_scalp_alpha": true,
+    "final_surface_bake_hash_current": true,
+    "baseline_and_scalp_proposal_hashes_current": true,
+    "all_declared_scalp_texels_inside_eighteen_mm": true,
+    "last_half_mm_join_no_visible_rgb_jump": true,
+    "entire_surface_support_mirror_exact": true,
+    "surface_support_excludes_named_facial_regions": true,
+    "surface_support_excludes_central_nape_uv_alias": true,
+    "actual_atlas_bilateral_correction_matches_within_resampling": true,
+    "fine_scale_skin_variation_retained": true,
+    "entire_v15_nostril_support_byte_identical": true,
+    "independent_actual_skin_proposal_changes_disjoint": true,
+    "independent_declared_skin_supports_disjoint": true,
+    "merged_skin_exactly_equals_both_local_proposals": true,
+    "merged_skin_outside_union_byte_identical": true,
+    "merged_pinna_and_root_uv_byte_identical": true,
+    "merged_nostril_support_byte_identical": true,
+    "actual_central_nape_uv_pixels_byte_identical": true,
+    "independent_final_visual_review_bound_to_current_files": true,
+    "all_inputs_unchanged_during_audit": true
+  },
+  "baseline_atlas_sha256": "8fedc960c8a253ce72b3ec4c8111f5582136be5ce90f98b4f979fa620cc5bcfb",
+  "output_atlas_sha256": "9cb25520ccff2e920fda0e67ca6d804285108aea69fdf9f7e7875898b0c8d726",
+  "scalp_proposal_sha256": "00bc2102c32c8939cb621795ce714b1f42d8711289587a46a43f6b7d6439edea",
+  "innerlid_proposal_sha256": "5d1273efccb93a0b989ea165e8c9717197c79d6cee5a7b438ac8f2f9b8b32755",
+  "geometry_sha256": "cbd3ef44b927ce1b8dedd54d29b71b8a5ce67f31a3389fbd7d8dc6d8cd2092a8",
+  "source_hashes": {
+    "dist/assets/gnm_head_uvs.bin": "5c396e14fb429e794b2d520377b392426e70c24af8c3fd4adb2475f02b83cb9a",
+    "dist/assets/gnm_head_web.bin.gz": "b20e0d22a773a14c44f48437d0e8ce6c2852d2b1ca58e9d73b148629e5a8c6ee",
+    "dist/vendor/EyeAppearance.js": "4bea576b12161cea38b093ecdccf804b31865829730fe75c3f105ca3b66c5db2"
+  },
+  "audit_script_sha256": "5b9143ba6a1b01986bc4eb895236f6e931776763de104b7da982ef323e6e6c40",
+  "scalp_changed_texels": 234809,
+  "innerlid_changed_texels": 33739,
+  "merged_changed_texels": 268548,
+  "reconstructed_protected_pinna_root_texels": 443583,
+  "rejected_central_uv_alias_pinna_nodes": 50,
+  "central_nape_changed_texels": 0,
+  "changed_protected_pinna_root_texels": 0,
+  "scalp_uv_distance_mm": [
+    0.6152728796005249,
+    17.999860763549805
+  ],
+  "outer_half_mm_max_rgb_delta": 0.0,
+  "bilateral_atlas_correction_error_rgb": {
+    "count": 39636,
+    "mean": 0.014612171680714011,
+    "rms": 0.025500803599068263,
+    "p95": 0.04108697176036458,
+    "max": 0.20694498084284874
+  },
+  "fine_detail": {
+    "definition": "Grayscale high-pass with sigma 1.3 atlas pixels inside alpha > 0.6; records quantization effects, not exact grain identity.",
+    "before_rms": 0.24612011015415192,
+    "after_rms": 0.2692255973815918,
+    "rms_ratio": 1.093878908200424,
+    "correction_highpass_rms": 0.2115563154220581
+  },
+  "visual_review": {
+    "status": "accepted",
+    "reviewed_assets": {
+      "scripts/data/v16/scalp/final/skin-reference-v16.png": "00bc2102c32c8939cb621795ce714b1f42d8711289587a46a43f6b7d6439edea",
+      "scripts/data/v16/scalp/final/scalp-support-v16.npz": "6ea2d3830ba504437f9c7b8966811dfcd9caf917f1cbffdb8596ab41fcd27988",
+      "scripts/data/v16/integration/final/skin-reference-v16.png": "9cb25520ccff2e920fda0e67ca6d804285108aea69fdf9f7e7875898b0c8d726"
+    },
+    "reviewed_images": {
+      "scripts/data/v16/scalp/final/scalp-whole-head-comparison-v16.jpg": "a90290ad93610d362eb68f07a6966b96c87e8e51d09754a2c487bc20739232ec",
+      "scripts/data/v16/scalp/final/scalp-ear-details-comparison-v16.jpg": "bd71e29b581aa30abb7c1b2e83172ff853968ff3e6781928a1cf218bc142421c"
+    },
+    "observations": [
+      "The final back ownership view contains only the lateral ear/scalp regions; the central nape alias found in candidate-02 is gone.",
+      "Posterior broad brown bands and the upper periauricular halo are reduced without a broad flat repaint; visible pinna folds and narrow physical contact shading remain.",
+      "Both rear-ear views and the front/left-front/profile/back whole-head views show continuous color transitions without an obvious outer correction boundary.",
+      "Comparison columns use one accepted v16 ear mesh and differ only in the skin atlas. The separate ear geometry audit covers contour changes."
+    ],
+    "candidate_rejection_resolved": {
+      "candidate": ".work/v16/scalp/candidate-02",
+      "cause": "Canonical UV seam averaging admitted two central nape islands as false pinna seeds.",
+      "measured_changed_nonlocal_texels": 107194,
+      "resolution": "Keep the two actual connected pinna components before geodesic expansion; final audit requires all central nape pixels unchanged."
+    }
+  },
+  "scope": "Independent pinna/root geodesic reconstruction and UV coverage; exact proposal/union pixel checks; original nostril support, bilateral correction and fine-scale skin variation. Local geometry validation is a separate report."
+}

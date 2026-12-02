@@ -1,0 +1,7 @@
+{
+  "name": "gnm-head-studio",
+  "version": "1.12.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-view bald head fitting studio using Google GNM Head 3.0"
+}

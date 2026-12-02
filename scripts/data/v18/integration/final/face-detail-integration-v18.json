@@ -1,0 +1,78 @@
+{
+  "version": 18,
+  "status": "validated",
+  "model_revision": "2026-12-02-canthus-nose-eye-v18",
+  "baseline_native_sha256": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+  "baseline_bind_sha256": "f2e0fdc3cfb38e6eec78cd358b70c6aa01bc95a621235ec44586cc7f1b21af43",
+  "native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+  "bind_sha256": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292",
+  "texture_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "parts": {
+    "canthus": {
+      "proposal_report": "inner-canthus-report-v18.json",
+      "proposal_report_sha256": "3f954362788b67f8c7ee9ef6423c9ce81abdcb7e3b0e8dbe88cd52171ef71142",
+      "proposal_native_sha256": "c9046b2d5df5b55d6ae9043e02d4ca5c44bf814843faf66e88c15d1538b311df",
+      "proposal_bind_sha256": "bda202e71c8eb288a507a209b094a2f548ed948223e7b2169f7bd0384f617068",
+      "changed_native": 160,
+      "native_or_bind_support": 160,
+      "maximum_native_delta_mm": 0.3052874588617144,
+      "texture_changed_pixels": 0
+    },
+    "nose": {
+      "proposal_report": "subnasal-shadow-report-v18.json",
+      "proposal_report_sha256": "35425f959b63960d2d6b77706fd52a908a92d67a6cc9e3e16992485917e118f9",
+      "proposal_native_sha256": "7ae234127c5a2f4f8e1c320fce075d2b00c604185fbffc327c938cac0fc90855",
+      "proposal_bind_sha256": "614fde73d034709b0f23332f0abc3f65908f0fb20ba34b7be49fcbb0de8344be",
+      "changed_native": 236,
+      "native_or_bind_support": 236,
+      "maximum_native_delta_mm": 0.6701350135066372,
+      "texture_changed_pixels": 17249,
+      "proposal_texture_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+      "texture_file": "skin-subnasal-v18.png",
+      "proposal_texture_mask_sha256": "ebe9e1a3a43c677ae20c4fe5037b14b2324b13f993c43ee55ab4c674d6dfce3d",
+      "proposal_texture_support_sha256": "8da4f98666fa9fdbe385184be0c6a1244758a35db1d7f0f82ac7095e81e8ccd5"
+    },
+    "eye-position": {
+      "proposal_report": "eye-position-report-v18.json",
+      "proposal_report_sha256": "2531cd8fc8e66de9b840fc28d4945e6c1345af636a07e13310ec2ba26c5e3ce5",
+      "proposal_native_sha256": "90b741707155f5c9d3986ebd702a082cc29b67339f231daefcb291683373955d",
+      "proposal_bind_sha256": "75f52da0c9cbcef051f38e20cde3733d9b96750a8bc27d426583799ff26afdc0",
+      "changed_native": 1542,
+      "native_or_bind_support": 1542,
+      "maximum_native_delta_mm": 3.5402242617354696,
+      "texture_changed_pixels": 0
+    }
+  },
+  "blink_corrective": {
+    "file": "blink-clearance-corrective-v18.bin",
+    "corrective_sha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "metadata_sha256": "7393ba813d8005631159ef09b61f3d2de208e2b05a1d224b34e0c5cedea4c6f3",
+    "baseline_corrective_sha256": "803214645eb8e9fccd98aac9d962af9c1590ada09f17c07bbee389dbd8bb08ef",
+    "source_ocular_native_sha256": "e4eaca6a62a8eae45f11be34ff769c7ae59c7139fdc2e7b8b1e890c32ee2bbe8",
+    "source_ocular_bind_sha256": "40078a40c7e94f05064da014e16d6d6f65791cc82e7c8fc34916ffa65f82003b",
+    "canthus_geometry_sha256": "c9046b2d5df5b55d6ae9043e02d4ca5c44bf814843faf66e88c15d1538b311df",
+    "medial_source": {
+      "parent_corrective_sha256": "a31d4aa1d7fef617048d789b75bf0613fa38adf5f530262df42126f4be0a8840",
+      "constraint_sha256": "eddbaaf338fc6b78c50f16293ece38591cd8cda2d3f68ca6ddbba7f0cd81d148",
+      "source_runtime_manifest_sha256": "b7663fe347fe77c7d9755bd08e1041ed5f332e8ca25dda31d2df4cd7f4628de0",
+      "dependency_manifest_sha256": "1495a5af0dbd78a3ee3a340f8d1366ba8f7421cc10363bb29b4b53ae1789c328",
+      "nonpenetration_constraint_sha256": "717418415961158ea13dd5dfcf6d4cada78929e2855d06c394d4cf424c8369d3"
+    }
+  },
+  "changed_native": 1938,
+  "changed_skin_texels": 17249,
+  "disjoint_native_supports": true,
+  "disjoint_skin_texels": true,
+  "maximum_native_bind_increment_error_m": 1.4901161193847656e-08,
+  "scope": "Independent proposals share one frozen baseline. No blending of overlapping anatomical controls or atlas edits; later reports validate the actual merged assets.",
+  "export_fit_snapshot": {
+    "file": "export-fit-snapshot-v18.json",
+    "sha256": "59de7a1f705c1350f34c5bc76183fd36dbed061e775825096476f31515e36e56"
+  },
+  "independent_reports": [
+    "face-detail-geometry-audit-v18.json",
+    "face-detail-runtime-audit-v18.json",
+    "face-detail-appearance-review-v18.json",
+    "browser-export-audit-v18.json"
+  ]
+}

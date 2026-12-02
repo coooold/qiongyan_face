@@ -1,0 +1,17 @@
+{
+  "status": "Frozen reproduction dependencies; not the final accepted corrective",
+  "corrective_source05_sha256": "a31d4aa1d7fef617048d789b75bf0613fa38adf5f530262df42126f4be0a8840",
+  "files": {
+    "blink-clearance-corrective-v18.json": "efe6ccd83afb578ccba5bf1c88ccbae20820087eea39fd82f4063e270425c262",
+    "fitted-vertices.bin": "e4eaca6a62a8eae45f11be34ff769c7ae59c7139fdc2e7b8b1e890c32ee2bbe8",
+    "fitted.json": "b5b48a2c2f303b56b722eab65757bc80e3e2ebbf11d0b24b5057b23a7936eac5",
+    "fitted-displacement.bin": "40078a40c7e94f05064da014e16d6d6f65791cc82e7c8fc34916ffa65f82003b",
+    "blink-clearance-corrective-v18.bin": "a31d4aa1d7fef617048d789b75bf0613fa38adf5f530262df42126f4be0a8840",
+    "blink-field-compensation-v18.bin": "eea63d76ef8f7b896a42c596381ff20173eed063a4497ba33086f9b17c8e9078",
+    "source-runtime-manifest-v18.json": "b7663fe347fe77c7d9755bd08e1041ed5f332e8ca25dda31d2df4cd7f4628de0"
+  },
+  "front_constraints_sha256": "9acd224cf2cc6850f0d1e887638d207d19c9989149459f14bbd3cf57048ae3f0",
+  "medial_constraints_sha256": "eddbaaf338fc6b78c50f16293ece38591cd8cda2d3f68ca6ddbba7f0cd81d148",
+  "baseline_directory": "scripts/data/v18/baseline-v17",
+  "official_model_sha256": "b20e0d22a773a14c44f48437d0e8ce6c2852d2b1ca58e9d73b148629e5a8c6ee"
+}

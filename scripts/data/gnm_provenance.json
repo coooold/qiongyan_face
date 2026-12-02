@@ -1,0 +1,33 @@
+{
+  "assets-gnm/gnm_head_web.bin": {
+    "bytes": 34937952,
+    "sha256": "fd19f46eef6f8bfb725fceab581e1bc8837209997ca3fd43f3c1735003c86961"
+  },
+  "gnm_head_web.bin.gz": {
+    "bytes": 9930135,
+    "sha256": "b20e0d22a773a14c44f48437d0e8ce6c2852d2b1ca58e9d73b148629e5a8c6ee"
+  },
+  "assets-gnm/gnm_samplers_web.bin": {
+    "bytes": 2731824,
+    "sha256": "827fc7850022cbc62d4401c6f6782b876c4dfa48f2a6f446d9644b0ba2b8122b"
+  },
+  "assets-gnm/gnm_head_uvs.bin": {
+    "bytes": 396732,
+    "sha256": "5c396e14fb429e794b2d520377b392426e70c24af8c3fd4adb2475f02b83cb9a"
+  },
+  "GNM": {
+    "repository": "https://github.com/google/GNM",
+    "commit": "8f424d928940b3f7b2418f95f54284cb7fe27bd2",
+    "license": "Apache-2.0"
+  },
+  "xrblocks": {
+    "repository": "https://github.com/google/xrblocks",
+    "commit": "92f905bdbc046148a3022088b9e0d35b08b8719a",
+    "license": "Apache-2.0"
+  },
+  "assets-gnm": {
+    "repository": "https://github.com/xrblocks/assets-gnm",
+    "commit": "134feb02b11fa642a43ff5e7e880246255a74e86",
+    "license": "Apache-2.0"
+  }
+}

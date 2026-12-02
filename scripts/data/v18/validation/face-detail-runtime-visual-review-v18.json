@@ -1,0 +1,66 @@
+{
+  "version": 18,
+  "status": "accepted",
+  "candidate_native_sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe",
+  "candidate_bind_sha256": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292",
+  "candidate_atlas_sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74",
+  "candidate_runtime_manifest_sha256": "54d13a1e091753f38f65c844a055de521dda397d8de0357777d7472850731f42",
+  "runtime_inputs": {
+    "native": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/fitted-vertices.bin",
+      "sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe"
+    },
+    "bind": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/fitted-displacement.bin",
+      "sha256": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292"
+    },
+    "atlas": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/skin-reference-v18.png",
+      "sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74"
+    },
+    "fit": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/fitted.json",
+      "sha256": "59de7a1f705c1350f34c5bc76183fd36dbed061e775825096476f31515e36e56"
+    },
+    "symmetry": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/face-animation-symmetry-v18.json",
+      "sha256": "c6d82965a344694b508a48f7e6e895fec306d360cd75ef1e3c72c3ee40399255"
+    },
+    "blinkCorrective": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/blink-clearance-corrective-v18.bin",
+      "sha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86"
+    }
+  },
+  "runtime_hashes": {
+    "dist/app.js": "3198c1619c76b6849a16d89304efe009f3b94751c2aee13c3408782a61391624",
+    "dist/vendor/GNMModel.js": "e9619714dc5a975f66fc8c9cef76220441fd8e644cf9d14e43022b4705579c5f",
+    "dist/vendor/SubdivisionSurface.js": "3c3724145d1ae68547d61ccad8d12926e19cd1fb8ba827174775276b2678f652",
+    "dist/vendor/SymmetricDeformation.js": "a2ed988db98deabfe935304abbfc8bba83866bfee26cbdcc4e64f7ef36d987d8",
+    "dist/vendor/EyeGaze.js": "1193098b9b52c2d69c18badbd9e4a161ede268ae0ed37674fe32148ff750c7b0",
+    "dist/vendor/EyelashGeometry.js": "347ede81b2a3f6312cbbefc30cd7cd3bddb70edca9f2f7790b6d7d33a88bb482"
+  },
+  "quantitative_report": {
+    "path": "scripts/data/v18/validation/face-detail-runtime-audit-v18.json",
+    "sha256": "36fdd7d0b0310fc8feb79a79081639056e18ff863f4b435d91308fdea5cffa2b"
+  },
+  "render_evidence": {
+    "path": "scripts/data/v18/canthus/final/runtime/runtime-evidence.json",
+    "sha256": "190f88b309508a87016be6524cd630ad54fbf765f0268a1560880e8a35c2acff"
+  },
+  "reviewed_images": {
+    "scripts/data/v18/canthus/final/runtime/blinkFull-medial-close-after-clay.png": "576d52b1a2ce1aaf9b0ea1c9e8d63fd0223d65fa2daf6493b2f8d4057745a662",
+    "scripts/data/v18/canthus/final/runtime/blinkFull-medial-close-after-texture.png": "f846eb0a5f77d7b8ef576226f8d7c7a2d289eecd65a52643f9f7a4260cf6be77",
+    "scripts/data/v18/canthus/final/runtime/blinkFull-front-after-clay.png": "487e5694ff371621e510653bcf73319f3efa50b2e8771ca642ebb1320e0f333c",
+    "scripts/data/v18/canthus/final/runtime/blinkHalf-medial-close-after-clay.png": "1d3da351977246dc9e02df17edb79427b8db2867e0155a4dac82584f811e9bca",
+    "scripts/data/v18/canthus/final/runtime/blinkFull-under-medial-after-clay.png": "6d323eafc7b9516864b96702e05896334c3a6482345901b9fed3e555dcfec9b2",
+    "scripts/data/v18/canthus/final/runtime/upperDiagonal-front-after-texture.png": "7e512e59f6022d48cea5b572405e33d0d12a7183169ca71ce80b819dd908fc47",
+    "scripts/data/v18/canthus/final/runtime/blinkHalf-front-after-texture.png": "c8035fc9b38958d771ce184a1f30663b853f28aa8ccf8f8b189c14d41d08f35a"
+  },
+  "findings": [
+    "In the final production-buffer front and under views, full-blink lid contours meet smoothly with no newly protruding crossing flap. The previous candidate upper wet-bag self-fold is absent.",
+    "Half-blink front and medial views retain a continuous caruncle/lid transition and a gradual open aperture; the final extreme upper-diagonal gaze does not expose a detached lid or lashes crossing the globe.",
+    "The exact medial diagnostic view still shows the pre-existing small full-blink opening. Its actual visible eye ownership is reduced from 537 to 453 pixels; this is accepted as no worsening of that existing extreme-view limitation, not described as completely watertight closure.",
+    "The full production numerical audit retains every raw wet-lining/opaque-eye interface pair and confirms no added skin/skin crossing, no large normal turn, continuous nondegenerate blink area and positive dry-root/free-lash globe clearance."
+  ],
+  "scope": "Independent visual acceptance of the exact final merged runtime capture, complementing its 84-check numerical report. Default lash configuration and nine fixed poses; no claim about arbitrary manual sliders, all mixed expressions or a volumetric anatomical eye model."
+}

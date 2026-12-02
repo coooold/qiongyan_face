@@ -1,0 +1,48 @@
+{
+  "stage": "candidate",
+  "method": "Reshape the existing vestibular entrance without moving the nose.\n\n    A mildly tapered, rounded ellipse in the measured aperture plane supplies\n    the local target.  It is an aesthetic target, not a population anatomical\n    claim.  The real cup, continuous skin topology, and deep anchors remain.\n    ",
+  "settings": {
+    "major": 0.9,
+    "minor": 0.72,
+    "blend": 0.9,
+    "max_mm": 1.1,
+    "collar_mm": 4.0,
+    "distributed": true,
+    "rim_fair_mm": 0.4,
+    "affine": true,
+    "normal_fair": true,
+    "medial_mm": 3.2
+  },
+  "baseline_native_sha256": "96ec4e7dd700c2326488f999eb66a701fa40b2d7db4882668e8c7d4adcfcd291",
+  "native_sha256": "a98eeb417fd1c4f98febea612c90c560ea05ac8fb014396bb824313274a95a23",
+  "bind_sha256": "46f6410349316bc64255e7084f06be6942251241e839b17c986951d239452f66",
+  "max_native_delta_mm": 0.6701350135066372,
+  "max_s2_delta_mm": 0.5792601800306565,
+  "changed_native": 154,
+  "profile_native_exact": true,
+  "nasal_tip_dorsum_exact": true,
+  "deep_native_exact": true,
+  "mouth_rings_exact": true,
+  "protected_surface_max_mm": 0.0,
+  "atlas_changed": false,
+  "geometry_guards": {
+    "0": {
+      "changed_triangles": 410,
+      "flipped": 0,
+      "degenerate": 0,
+      "min_signed_area_ratio": 0.3314340465163459
+    },
+    "1": {
+      "changed_triangles": 2168,
+      "flipped": 0,
+      "degenerate": 0,
+      "min_signed_area_ratio": 0.6298552648977305
+    },
+    "2": {
+      "changed_triangles": 9432,
+      "flipped": 0,
+      "degenerate": 0,
+      "min_signed_area_ratio": 0.636807860314968
+    }
+  }
+}

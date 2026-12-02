@@ -1,0 +1,25 @@
+{
+  "version": 12,
+  "status": "accepted after actual browser review",
+  "module": "dist/vendor/EyelashGeometry.js",
+  "module_sha256": "4558903d6934daa469c8639a9c49ced2211d5a094acf21fac20c86669cc5391c",
+  "native_geometry_sha256": "1639d9ed94f2be9c1a5902804f636c63995c155070a7f10ea41f1c064d7008af",
+  "eyelid_and_globe_geometry_changed": false,
+  "same_paired_layout_and_random_seed": true,
+  "lash_count": 168,
+  "layout": "Paired deterministic fans: shorter fine inner lashes, swept outer groups of three or four with staggered tapered tips, and fine sparse lower lashes. Both eyes share the same local styling.",
+  "outer_bundles": 30,
+  "maximum_morph_position_error_m": 4.142522813666005e-08,
+  "all_roots_bound_to_skin": true,
+  "body_vertices_behind_globe_in_tested_states": 0,
+  "selected_candidate": "03",
+  "rejected_candidates": {
+    "01": "Over-thin fibers lost source lash coverage, especially in side views.",
+    "02": "Excessive sideways fan reduced the projected side silhouette."
+  },
+  "scope": "Lid-bound 3D geometry, 168 total fibers, paired deterministic local layout, stronger middle/outer bundles and taper. Original eye/face native geometry unchanged. Fixed source-image comparison isolates lashes from eye changes.",
+  "photo_report": "lash-photo-audit-v12.json",
+  "surface_report": "eyelash-surface-validation-v12.json",
+  "runtime_report": "eyelash-runtime-validation-v12.json",
+  "browser_review": "scripts/data/v12/browser/review-v12.json"
+}

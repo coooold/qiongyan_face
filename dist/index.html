@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef0f2">
+  <meta name="description" content="基于 Google GNM Head 的无发头雕工作台。旋转查看六视角参考，调整头型、表情与灯光。">
+  <title>GNM Head · 无发头雕工作台</title>
+  <link rel="stylesheet" href="./styles.css?v=2026-12-02-face-contour-fairing-v13">
+</head>
+<body>
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h5m4 0h7M4 17h10m4 0h2"/><circle cx="11" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-35 12 12)"/><path d="M15 3.7 19.1 4l-.2 4.1"/><circle cx="12" cy="12" r="2.2"/></symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 3v18M9 5H4v14h5M15 5h5v14h-5"/><path d="m7 9-2 3 2 3m10-6 2 3-2 3"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+      <symbol id="i-frame" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.2"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9L4 7.5M12 12l8-4.5M12 12v9"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="GNM Head Studio 首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 36"><path d="M16 2C7 2 3 9 4 18c.8 7.4 5 14.6 12 16 7-1.4 11.2-8.6 12-16C29 9 25 2 16 2Z"/><path d="M16 2c-4 6-5 11-5 16s2 11 5 16M16 2c4 6 5 11 5 16s-2 11-5 16M4 15h24M6 23h20"/></svg></span>
+      <span class="brand-type">GNM<span class="brand-divider">/</span><span class="brand-sub">HEAD STUDIO</span></span>
+    </a>
+    <div class="header-project"><span class="header-separator"></span><h1>无发头雕工作台</h1><span class="version-tag">V3.0</span></div>
+    <div class="header-actions">
+      <button id="export-settings" class="button button-quiet" title="导出当前头型与渲染参数"><svg class="icon"><use href="#i-sliders"/></svg><span>保存参数</span></button>
+      <button id="export-obj" class="button button-primary" title="导出含纹理和表情形态的 GLB 模型"><svg class="icon"><use href="#i-download"/></svg><span>导出 GLB</span></button>
+      <button id="inspector-toggle" class="icon-button inspector-toggle" title="打开调整面板" aria-label="打开调整面板" aria-expanded="false"><svg class="icon"><use href="#i-sliders"/></svg></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <nav class="tool-rail" aria-label="视口工具">
+      <div class="tool-group">
+        <div class="rail-label" aria-hidden="true">3D</div>
+        <button id="reset-view" class="tool-button" title="重置视角" aria-label="重置视角"><svg class="icon"><use href="#i-frame"/></svg></button>
+        <button id="rotate-toggle" class="tool-button" title="自动旋转" aria-label="自动旋转" aria-pressed="false"><svg class="icon"><use href="#i-orbit"/></svg></button>
+        <span class="tool-divider"></span>
+        <button id="compare-toggle" class="tool-button" title="叠加参考图" aria-label="叠加参考图" aria-pressed="false"><svg class="icon"><use href="#i-compare"/></svg></button>
+      </div>
+      <details class="help-popover">
+        <summary class="tool-button" title="操作帮助" aria-label="操作帮助"><svg class="icon"><use href="#i-info"/></svg></summary>
+        <div class="help-card"><strong>查看头雕</strong><p>拖动旋转，滚轮缩放，右键拖动平移。</p><p>选择下方参考图切换到对应视角。开启叠加对照后，可在面板中调整透明度。</p><p>移动端使用单指旋转、双指缩放。</p></div>
+      </details>
+    </nav>
+
+    <section class="scene-shell" aria-label="三维头雕与参考视图">
+      <div class="stage">
+        <div id="viewport" aria-label="交互式三维头雕视口"></div>
+        <div id="reference-overlay" class="reference-overlay" aria-hidden="true"></div>
+        <div class="stage-topline">
+          <div class="scene-title"><span class="eyebrow">REFERENCE STUDY</span><h2>头部形态研究</h2><p>左侧参考 · 对称头型 · 无发结构</p></div>
+          <span class="view-pill"><svg class="icon"><use href="#i-eye"/></svg><span id="view-name">正面</span></span>
+        </div>
+        <div class="stage-bottomline"><span class="interaction-hint">拖动旋转 <i>·</i> 滚轮缩放 <i>·</i> 右键平移</span><span class="scene-render-tag"><span class="tiny-cross">+</span> REALTIME 3D</span></div>
+        <div id="loading" class="loading-screen" role="status" aria-live="polite">
+          <div class="loading-emblem"><span></span><span></span><span></span></div>
+          <strong>构建头雕空间</strong>
+          <span id="load-message">正在载入 Google GNM Head</span>
+          <progress id="load-progress" value="0" max="100" aria-label="模型加载进度"></progress>
+        </div>
+      </div>
+
+      <div class="reference-panel">
+        <div class="reference-heading"><div><span class="section-kicker">参考视角</span><span class="reference-subtitle">选择视角进行对照</span></div><span class="reference-count">6 VIEWS</span></div>
+        <div class="reference-grid" role="group" aria-label="切换参考视角">
+          <button class="view-btn active" data-view="front" aria-pressed="true"><span class="reference-thumb" style="--ref-x:0%;--ref-y:0%"></span><span class="reference-caption"><span>正面</span><span class="reference-degree">0°</span></span></button>
+          <button class="view-btn" data-view="left45" aria-pressed="false"><span class="reference-thumb" style="--ref-x:50%;--ref-y:0%"></span><span class="reference-caption"><span>左前</span><span class="reference-degree">3/4</span></span></button>
+          <button class="view-btn" data-view="left" aria-pressed="false"><span class="reference-thumb" style="--ref-x:100%;--ref-y:0%"></span><span class="reference-caption"><span>左侧</span><span class="reference-degree">90°</span></span></button>
+          <button class="view-btn" data-view="back" aria-pressed="false"><span class="reference-thumb" style="--ref-x:0%;--ref-y:100%"></span><span class="reference-caption"><span>背面</span><span class="reference-degree">180°</span></span></button>
+          <button class="view-btn" data-view="right" aria-pressed="false" title="左侧 90° 参考图与相机的镜像"><span class="reference-thumb" style="--ref-x:50%;--ref-y:100%"></span><span class="reference-caption"><span>右侧</span><span class="reference-degree">左侧镜像</span></span></button>
+          <button class="view-btn" data-view="right45" aria-pressed="false" title="左前 3/4 参考图与相机的镜像"><span class="reference-thumb" style="--ref-x:100%;--ref-y:100%"></span><span class="reference-caption"><span>右前</span><span class="reference-degree">左前镜像</span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="inspector" class="inspector" aria-label="头雕调整面板">
+      <div class="inspector-heading"><div><span class="section-kicker">雕塑属性</span><span class="inspector-subtitle">SHAPE & APPEARANCE</span></div><button id="inspector-close" class="icon-button inspector-close" aria-label="关闭调整面板"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="inspector-scroll">
+        <section class="inspector-section model-summary">
+          <div class="model-name-row"><span class="model-symbol"><svg class="icon"><use href="#i-cube"/></svg></span><div><h3>参考头雕</h3><p>Google GNM Head 3.0</p></div><span class="model-badge">无发</span></div>
+          <div class="model-note" id="fit-info">正在载入拟合数据</div>
+          <div class="quality-note" id="fit-contour">左侧参考与镜像对照 · 共享头型参数</div>
+        </section>
+
+        <section class="inspector-section material-section">
+          <div class="section-label"><h3>表面显示</h3><span class="section-meta">MATERIAL</span></div>
+          <div class="segmented-control" role="group" aria-label="选择表面材质">
+            <button class="material-btn active" data-material="skin" aria-pressed="true"><span class="material-swatch skin"></span>肤色</button>
+            <button class="material-btn" data-material="clay" aria-pressed="false"><span class="material-swatch clay"></span>白模</button>
+            <button class="material-btn" data-material="wire" aria-pressed="false"><span class="material-swatch wire"></span>线框</button>
+          </div>
+        </section>
+
+        <section class="inspector-section quality-section">
+          <div class="section-label"><h3>网格精度</h3><span class="section-meta">SURFACE</span></div>
+          <div class="segmented-control" role="group" aria-label="选择网格精度">
+            <button class="quality-btn" data-quality="0" aria-pressed="false">流畅</button>
+            <button class="quality-btn active" data-quality="1" aria-pressed="true">精细</button>
+            <button class="quality-btn" data-quality="2" aria-pressed="false">超精</button>
+          </div>
+          <p class="quality-note" id="quality-info" aria-live="polite">正在生成曲面</p>
+          <p class="quality-note">导出保留当前精度、纹理与表情。</p>
+        </section>
+
+        <details class="inspector-section control-section eye-section" open>
+          <summary><span>眼睛与睫毛</span><span class="summary-meta">EYES<svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+          <div class="section-content">
+            <div class="feature-label">瞳孔形态</div>
+            <div class="pupil-options" role="group" aria-label="选择瞳孔形态">
+              <button class="pupil-btn active" data-pupil="reference" aria-pressed="true"><span class="pupil-preview pupil-reference" aria-hidden="true"></span><span>照片</span></button>
+              <button class="pupil-btn" data-pupil="round" aria-pressed="false"><span class="pupil-preview pupil-round" aria-hidden="true"></span><span>圆瞳</span></button>
+              <button class="pupil-btn" data-pupil="vertical" aria-pressed="false"><span class="pupil-preview pupil-vertical" aria-hidden="true"></span><span>竖瞳</span></button>
+              <button class="pupil-btn" data-pupil="horizontal" aria-pressed="false"><span class="pupil-preview pupil-horizontal" aria-hidden="true"></span><span>横瞳</span></button>
+            </div>
+            <div class="slider-field"><div class="control-label"><label for="eye-pupilScale">瞳孔大小</label><output for="eye-pupilScale">1.00</output></div><input id="eye-pupilScale" type="range" data-eye="pupilScale" min="0.6" max="1.6" step="0.01" value="1"></div>
+            <div class="feature-label">虹膜颜色</div>
+            <div class="iris-options" role="group" aria-label="选择虹膜颜色">
+              <button class="iris-btn iris-original active" data-iris="reference" aria-pressed="true" title="照片原色" aria-label="照片原色">原色</button>
+              <button class="iris-btn" data-iris="#76513b" style="--iris:#76513b" aria-pressed="false" title="棕褐色" aria-label="棕褐色"></button>
+              <button class="iris-btn" data-iris="#b98740" style="--iris:#b98740" aria-pressed="false" title="琥珀色" aria-label="琥珀色"></button>
+              <button class="iris-btn" data-iris="#5e7e93" style="--iris:#5e7e93" aria-pressed="false" title="灰蓝色" aria-label="灰蓝色"></button>
+              <button class="iris-btn" data-iris="#617857" style="--iris:#617857" aria-pressed="false" title="榛绿色" aria-label="榛绿色"></button>
+            </div>
+            <div class="gaze-heading"><span class="feature-label">视线朝向</span><button id="gaze-center" class="text-button">回正</button></div>
+            <div id="gaze-manual">
+              <div class="slider-field"><div class="control-label"><label for="gaze-yaw">水平视线</label><output for="gaze-yaw">0.0°</output></div><input id="gaze-yaw" type="range" data-gaze="yaw" min="-28" max="28" step="0.5" value="0" aria-describedby="gaze-limits"></div>
+              <div class="slider-field"><div class="control-label"><label for="gaze-pitch">垂直视线</label><output for="gaze-pitch">0.0°</output></div><input id="gaze-pitch" type="range" data-gaze="pitch" min="-22" max="18" step="0.5" value="0" aria-describedby="gaze-limits"></div>
+            </div>
+            <div class="lash-heading gaze-toggle"><label for="gaze-follow">目光跟随镜头</label><input id="gaze-follow" type="checkbox" role="switch" aria-describedby="gaze-limits"></div>
+            <p class="control-hint eye-hint" id="gaze-limits">短暂停留后快速转向，接近目标时自然减速。水平 ±28°，上看 18°、下看 22°；斜向自动收限。</p>
+            <p class="quality-note" id="gaze-info" aria-live="off">当前视线 · 水平 0.0° / 垂直 0.0°</p>
+            <div class="lash-heading"><label for="lash-enabled">立体睫毛</label><input id="lash-enabled" type="checkbox" role="switch" checked aria-label="启用立体睫毛"></div>
+            <p class="control-hint eye-hint">上睫毛向外舒展，下睫毛短而疏；随眼睑一起闭合。</p>
+            <div id="lash-controls">
+              <div class="slider-field"><div class="control-label"><label for="lash-length">长度</label><output for="lash-length">1.00</output></div><input id="lash-length" type="range" data-lash="length" min="0.5" max="1.5" step="0.01" value="1"></div>
+              <div class="slider-field"><div class="control-label"><label for="lash-density">浓密度</label><output for="lash-density">1.00</output></div><input id="lash-density" type="range" data-lash="density" min="0.5" max="1.5" step="0.05" value="1"></div>
+              <div class="slider-field"><div class="control-label"><label for="lash-curl">卷翘</label><output for="lash-curl">0.70</output></div><input id="lash-curl" type="range" data-lash="curl" min="0" max="1" step="0.01" value="0.70"></div>
+            </div>
+            <div class="eye-actions"><button id="focus-eyes" class="text-button"><svg class="icon"><use href="#i-eye"/></svg>查看眼部</button><button id="reset-eyes" class="text-button"><svg class="icon"><use href="#i-reset"/></svg>还原照片眼部</button></div>
+            <p class="quality-note" id="eye-info">瞳孔、虹膜与睫毛设置随模型导出。</p>
+          </div>
+        </details>
+
+        <details class="inspector-section control-section" open>
+          <summary><span>头型微调</span><span class="summary-meta">SHAPE<svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+          <div class="section-content">
+            <p class="control-hint">在参考头型上调整局部比例。</p>
+            <div class="slider-field"><div class="control-label"><label for="param-headWidth">头部宽度</label><output for="param-headWidth">0.00</output></div><input id="param-headWidth" type="range" data-param="headWidth" min="-1" max="1" step="0.01" value="0"></div>
+            <div class="slider-field"><div class="control-label"><label for="param-headHeight">颅顶高度</label><output for="param-headHeight">0.00</output></div><input id="param-headHeight" type="range" data-param="headHeight" min="-1" max="1" step="0.01" value="0"></div>
+            <div class="slider-field"><div class="control-label"><label for="param-jawWidth">下颌宽度</label><output for="param-jawWidth">0.00</output></div><input id="param-jawWidth" type="range" data-param="jawWidth" min="-1" max="1" step="0.01" value="0"></div>
+            <div class="slider-field"><div class="control-label"><label for="param-chinLength">下巴长度</label><output for="param-chinLength">0.00</output></div><input id="param-chinLength" type="range" data-param="chinLength" min="-1" max="1" step="0.01" value="0"></div>
+            <div class="slider-field"><div class="control-label"><label for="param-noseProjection">鼻部突出</label><output for="param-noseProjection">0.00</output></div><input id="param-noseProjection" type="range" data-param="noseProjection" min="-1" max="1" step="0.01" value="0"></div>
+            <div class="slider-field"><div class="control-label"><label for="param-eyeSize">眼部大小</label><output for="param-eyeSize">0.00</output></div><input id="param-eyeSize" type="range" data-param="eyeSize" min="-1" max="1" step="0.01" value="0"></div>
+            <div class="slider-field"><div class="control-label"><label for="param-earSize">耳部大小</label><output for="param-earSize">0.00</output></div><input id="param-earSize" type="range" data-param="earSize" min="-1" max="1" step="0.01" value="0"></div>
+            <div class="eye-actions"><button data-detail-view="nose-front" class="text-button"><svg class="icon"><use href="#i-eye"/></svg>鼻部正面</button><button data-detail-view="nose-bottom" class="text-button"><svg class="icon"><use href="#i-eye"/></svg>鼻部底面</button></div>
+            <div class="eye-actions"><button data-detail-view="nose-bottom-left" class="text-button"><svg class="icon"><use href="#i-eye"/></svg>鼻底左斜视</button><button data-detail-view="nose-bottom-right" class="text-button"><svg class="icon"><use href="#i-eye"/></svg>鼻底右斜视</button></div>
+            <div class="eye-actions"><button data-detail-view="ear-left" class="text-button" title="人物左耳，位于正视画面右侧"><svg class="icon"><use href="#i-eye"/></svg>左耳特写</button><button data-detail-view="ear-right" class="text-button" title="人物右耳，位于正视画面左侧"><svg class="icon"><use href="#i-eye"/></svg>右耳特写</button></div>
+            <div class="eye-actions"><button data-detail-view="ear-left-back" class="text-button" title="从人物左后方查看耳廓背面"><svg class="icon"><use href="#i-eye"/></svg>左耳背面</button><button data-detail-view="ear-right-back" class="text-button" title="与左耳背面相同俯仰和距离的镜像视角"><svg class="icon"><use href="#i-eye"/></svg>右耳背面</button></div>
+            <div class="eye-actions"><button id="focus-jaw" class="text-button"><svg class="icon"><use href="#i-eye"/></svg>查看下颌对称</button><button id="focus-chin" class="text-button"><svg class="icon"><use href="#i-eye"/></svg>查看下巴底面</button></div>
+            <div class="eye-actions"><button id="reset-shape" class="text-button"><svg class="icon"><use href="#i-reset"/></svg>还原参考头型</button></div>
+          </div>
+        </details>
+
+        <details class="inspector-section control-section">
+          <summary><span>表情验证</span><span class="summary-meta">EXPRESSION<svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+          <div class="section-content">
+            <p class="control-hint">检查五官在表情变化中的形态。</p>
+            <div class="slider-field"><div class="control-label"><label for="expr-smile">微笑</label><output for="expr-smile">0.00</output></div><input id="expr-smile" type="range" data-expr="smile" min="0" max="1" step="0.01" value="0"></div>
+            <div class="slider-field"><div class="control-label"><label for="expr-mouthOpen">张嘴</label><output for="expr-mouthOpen">0.00</output></div><input id="expr-mouthOpen" type="range" data-expr="mouthOpen" min="0" max="1" step="0.01" value="0"></div>
+            <div class="slider-field"><div class="control-label"><label for="expr-blink">闭眼</label><output for="expr-blink">0.00</output></div><input id="expr-blink" type="range" data-expr="blink" min="0" max="1" step="0.01" value="0"></div>
+          </div>
+        </details>
+
+        <details class="inspector-section control-section">
+          <summary><span>灯光与材质</span><span class="summary-meta">STUDIO<svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+          <div class="section-content">
+            <div class="light-options" role="group" aria-label="选择照明方案"><button class="light-btn active" data-light="reference" aria-pressed="true">参考</button><button class="light-btn" data-light="studio" aria-pressed="false">影棚</button><button class="light-btn" data-light="soft" aria-pressed="false">柔光</button><button class="light-btn" data-light="side" aria-pressed="false">侧光</button><button class="light-btn" data-light="balanced" aria-pressed="false">均衡</button></div>
+            <p class="control-hint">参考模式保留照片明暗；切换影棚可调整曝光与粗糙度。</p>
+            <div class="slider-field"><div class="control-label"><label for="setting-exposure">曝光强度</label><output for="setting-exposure">1.00</output></div><input id="setting-exposure" type="range" data-setting="exposure" min="0.5" max="1.8" step="0.01" value="1"></div>
+            <div class="slider-field"><div class="control-label"><label for="setting-roughness">表面粗糙度</label><output for="setting-roughness">0.55</output></div><input id="setting-roughness" type="range" data-setting="roughness" min="0.25" max="1" step="0.01" value="0.55"></div>
+            <div class="slider-field"><div class="control-label"><label for="setting-zoom">视图缩放</label><output for="setting-zoom">1.00</output></div><input id="setting-zoom" type="range" data-setting="zoom" min="0.7" max="3" step="0.01" value="1"></div>
+          </div>
+        </details>
+
+        <details class="inspector-section control-section">
+          <summary><span>参考对照</span><span class="summary-meta">COMPARE<svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+          <div class="section-content"><p class="control-hint">点击左侧对照工具叠加当前参考。右侧和右前分别使用左侧、左前的镜像，保持对应角度一致。</p><div class="slider-field"><div class="control-label"><label for="compare-opacity">参考图透明度</label><output for="compare-opacity">0.50</output></div><input id="compare-opacity" type="range" min="0" max="1" step="0.01" value="0.5"></div></div>
+        </details>
+
+        <details class="inspector-section source-section"><summary><span>模型来源与许可</span><svg class="icon"><use href="#i-chevron"/></svg></summary><div class="source-content"><p>基于 Google GNM Head 3.0 与 XR Blocks 浏览器实现，采用 Apache 2.0 许可。参考图用于本次头雕拟合与对照。</p><a href="https://github.com/google/GNM" target="_blank" rel="noopener noreferrer">Google GNM</a><a href="https://github.com/google/xrblocks" target="_blank" rel="noopener noreferrer">Google XR Blocks</a></div></details>
+      </div>
+      <div class="inspector-bottom"><span class="mini-model-mark" aria-hidden="true"></span><span>头部 · 眼球 · 睫毛 · 口腔结构</span></div>
+    </aside>
+  </main>
+
+  <footer class="statusbar"><div><span class="status-indicator" aria-hidden="true"></span><span id="model-status" role="status">准备模型</span><span class="status-separator"></span><span id="mesh-info">17,821 顶点 · 35,324 三角面</span></div><div><span class="status-engine">GNM HEAD 3.0</span><span class="status-separator"></span><span id="fps">— FPS</span></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js?v=2026-12-02-canthus-nose-eye-v18"></script>
+</body>
+</html>

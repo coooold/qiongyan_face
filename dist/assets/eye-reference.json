@@ -1,0 +1,75 @@
+{
+  "source": "reference.png, front tile only",
+  "size": [
+    1024,
+    1024
+  ],
+  "source_iris_diameter_px": 20.4,
+  "sampled_iris_circles_px": [
+    [
+      228.5,
+      227.7,
+      10.2
+    ],
+    [
+      324.0,
+      227.5,
+      10.2
+    ]
+  ],
+  "method": "Observed lower iris arcs from both eyes, averaged in polar coordinates; mirrored arc completion for eyelid-occluded regions; no synthetic fibers.",
+  "uv_center": [
+    0.5,
+    0.5
+  ],
+  "uv_iris_radius": 0.161,
+  "sclera_rgb": [
+    166.04000854492188,
+    148.04000854492188,
+    152.0
+  ],
+  "pupil_rgb": [
+    34.876712799072266,
+    26.9937744140625,
+    26.34168815612793
+  ],
+  "limbal_ring_rgb": [
+    98.39422607421875,
+    79.48384857177734,
+    69.89857482910156
+  ],
+  "apply_to_gnm_material_ids": [
+    4,
+    5,
+    6
+  ],
+  "material_color": "white",
+  "vertex_colors": false,
+  "color_space": "sRGB",
+  "texture_flip_y": true,
+  "baked_catchlight": false,
+  "fitted_geometry_iris_enlargement": 0.0,
+  "eye_geometry": "Native fitted eyeballs preserved; no procedural iris/globe deformation.",
+  "source_iris_diameter_uncertainty_px": 1.0,
+  "limitations": [
+    "Atlas resolution does not add detail beyond the roughly20px source irises.",
+    "Occluded iris arcs are completed from visible lower arcs, not independently observed.",
+    "This is an approximate appearance texture, not calibrated physical albedo."
+  ],
+  "calibration": {
+    "surface": "native fitted eyeballs evaluated at Catmull-Clarklevel2",
+    "radius_dye_visible_width_px": [
+      20.25,
+      20.25
+    ],
+    "reference_iris_diameter_px": 20.4,
+    "reference_measurement_uncertainty_px": 1.0,
+    "calibrated_uv_radius": 0.161,
+    "shared_uv_center": [
+      0.5,
+      0.5
+    ],
+    "geometry_warp": 0.0,
+    "center_decision": "A shared UV shift reduced frontal pupil error but increased both three-quarter view errors; the original shared center was retained."
+  }
+}

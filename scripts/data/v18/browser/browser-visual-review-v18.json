@@ -1,0 +1,54 @@
+{
+  "version": 18,
+  "status": "pass",
+  "modelRevision": "2026-12-02-canthus-nose-eye-v18",
+  "renderer": "CPU compatibility renderer",
+  "hardwareWebGLValidated": false,
+  "source": "Actual managed local preview, browser tab4. Tab3 neutral captures are recorded separately; no screenshot substitutes for actual GLB binary checks.",
+  "inputs": {
+    "native": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/fitted-vertices.bin",
+      "sha256": "dfdc8ebd3c341360b797846e368f63fb0a3f094e4201b459584eed10e9e72bbe"
+    },
+    "bind": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/fitted-displacement.bin",
+      "sha256": "f020e56e8b76068dd7e991d370eda11f115cc0230564887c2f9a6676a363c292"
+    },
+    "atlas": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/skin-reference-v18.png",
+      "sha256": "6c6cab3a4e9ee319cadb29df0ff457ecbdcfdd8186564659b528b66f7324ea74"
+    },
+    "fit": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/fitted.json",
+      "sha256": "59de7a1f705c1350f34c5bc76183fd36dbed061e775825096476f31515e36e56"
+    },
+    "symmetry": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/face-animation-symmetry-v18.json",
+      "sha256": "c6d82965a344694b508a48f7e6e895fec306d360cd75ef1e3c72c3ee40399255"
+    },
+    "blinkCorrective": {
+      "path": "/workspace/sites/gnm-head-studio/.sites-checkout/scripts/data/v18/integration/final/blink-clearance-corrective-v18.bin",
+      "sha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86"
+    }
+  },
+  "runtime_manifest_sha256": "54d13a1e091753f38f65c844a055de521dda397d8de0357777d7472850731f42",
+  "app_sha256": "3198c1619c76b6849a16d89304efe009f3b94751c2aee13c3408782a61391624",
+  "observations": [
+    "S2 loads with the v18 status labels and 168 real lashes; neutral, half blink and full blink reviewed in skin; full blink also reviewed in white clay.",
+    "Upper diagonal requested 28/18 is jointly clamped to the supported ellipse; screenshot records the resulting applied 19.8/12.7 pose.",
+    "Nostril underside remains bilaterally mirrored with rounded real cavity rims; outer bridge, tip and alae remain fixed. Neutral source-angle and nose white-clay/skin captures also retained in neutral-v18.",
+    "Actual GLB and parameter downloads completed at requested gaze12/4, followCamera false, all shape and expression sliders zero, S2 and photo eyes.",
+    "No application error/warn entries in the returned 200-entry log sample after excluding chrome-extension entries.",
+    "Existing extreme oblique medial closed-lid slit is retained and smaller in total visible area than v17; it is not represented as a fully watertight eyelid."
+  ],
+  "screenshots": {
+    "final-eyes-neutral-skin.jpg": "c9b2a8b2104a682f86c95a7e450c0013b621e656275704e2150ae48ce5ad06bf",
+    "final-eyes-half-blink-skin.jpg": "4462dfa240fd4de14e0b657ad2b02bafae526de33d466e1bcc691697ea20db50",
+    "final-eyes-full-blink-skin.jpg": "0903009e28f989183ae25321bf772c53f9b45f45431f21a172f589cf17baacb6",
+    "final-eyes-full-blink-clay.jpg": "eb3e2bd1dfd7222f762fb955ba5e3243f975fe14799a78c094868e2df6a92028",
+    "final-eyes-upper-diagonal-skin.jpg": "209cb7a7d8215fd97b053301545738e369036157747b44c63c4a0a3f34b31527",
+    "final-nose-under-skin.jpg": "04d208ad69dfe08ceed9f0a9c99e1cf636a4d8acc7b71c649abacf788b8f7685"
+  },
+  "log_file": "final/browser-log-review-v18.json",
+  "neutral_manifest": "neutral-v18/manifest.json"
+}
