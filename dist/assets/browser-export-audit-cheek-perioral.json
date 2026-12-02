@@ -9,7 +9,7 @@
   "native_sha256": "e26f379ef937e847751d9e971d68ee956f0bf5f916c98fb3dc105f1b88250c2c",
   "bind_sha256": "9ce97e1f34ee454fa55e9c33d4b79a312bcb9bf0e02f4c4a6936b7f01340d4f6",
   "module_sha256": {
-    "dist/app.js": "fc87360a922a2f567fccab7e0331bfe1ac13bb8276ef3437dc5757b0551e5644",
+    "dist/app.js": "53db0eecad579bf4f987d3062c87bd5ad0600ac5e56e1401a2f073b5dc24fecf",
     "dist/vendor/RegionalSculpt.js": "39f3ad3b957b117fe0a5eec45076ec2b91cd655134109683919671f19fb18cce",
     "dist/vendor/EyeGaze.js": "9d031c5c07257d1a81b70833686cda44fabfa1ce32e0ae35a0509ff553f1a71c",
     "dist/vendor/GLTFExporter.js": "12fdca2ec588950e5f12938b1aeadfe42d45bce30f7718570197e26d47e3a157",

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#eef0f2">
   <meta name="description" content="基于 Google GNM Head 的无发头雕工作台。旋转查看六视角参考，调整头型、表情与灯光。">
   <title>GNM Head · 头雕工作台</title>
-  <link rel="stylesheet" href="./styles.css?v=2026-12-03-inspector-tabs">
+  <link rel="stylesheet" href="./styles.css?v=2026-12-03-reference-expressions">
 </head>
 <body>
   <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -170,23 +170,39 @@
         </details>
       </div>
       <div class="inspector-scroll" role="tabpanel" id="panel-motion" aria-labelledby="tab-motion" tabindex="0" hidden>
-        <details class="inspector-section control-section" open>
-          <summary><span>表情验证</span><span class="summary-meta">EXPRESSION<svg class="icon"><use href="#i-chevron"/></svg></span></summary>
-          <div class="section-content">
-            <p class="control-hint">检查五官在表情变化中的形态。</p>
-            <div class="slider-field"><div class="control-label"><label for="expr-smile">微笑</label><output for="expr-smile">0.00</output></div><input id="expr-smile" type="range" data-expr="smile" min="0" max="1" step="0.01" value="0"></div>
-            <div class="slider-field"><div class="control-label"><label for="expr-mouthOpen">张嘴</label><output for="expr-mouthOpen">0.00</output></div><input id="expr-mouthOpen" type="range" data-expr="mouthOpen" min="0" max="1" step="0.01" value="0"></div>
-            <div class="slider-field"><div class="control-label"><label for="expr-blink">闭眼</label><output for="expr-blink">0.00</output></div><input id="expr-blink" type="range" data-expr="blink" min="0" max="1" step="0.01" value="0"></div>
-            <button class="text-button" id="reset-expression">还原表情</button>
+        <section class="inspector-section">
+          <div class="section-label"><h3>单独查看</h3></div>
+          <div class="expression-options" role="group" aria-label="单独查看表情">
+            <button data-pose="neutral" aria-pressed="true">中立</button>
+            <button data-pose="smileClosed" aria-pressed="false">微笑</button>
+            <button data-pose="anger" aria-pressed="false">愤怒</button>
+            <button data-pose="pride" aria-pressed="false">自豪</button>
           </div>
-        </details>
+        </section>
+        <section class="inspector-section">
+          <div class="section-label"><h3>表情叠加</h3></div>
+          <p class="control-hint">分别调整三种表情。100% 对应各自参考动画的峰值。</p>
+          <div class="slider-field">
+            <div class="control-label"><label for="pose-smileClosed">微笑</label><output for="pose-smileClosed">0%</output></div>
+            <input id="pose-smileClosed" data-pose-weight="smileClosed" type="range" min="0" max="100" step="1" value="0">
+          </div>
+          <div class="slider-field">
+            <div class="control-label"><label for="pose-anger">愤怒</label><output for="pose-anger">0%</output></div>
+            <input id="pose-anger" data-pose-weight="anger" type="range" min="0" max="100" step="1" value="0">
+          </div>
+          <div class="slider-field">
+            <div class="control-label"><label for="pose-pride">自豪</label><output for="pose-pride">0%</output></div>
+            <input id="pose-pride" data-pose-weight="pride" type="range" min="0" max="100" step="1" value="0">
+          </div>
+          <button id="pose-play" class="button" aria-pressed="false" disabled>循环预览</button>
+        </section>
       </div>
       <div class="inspector-scroll" role="tabpanel" id="panel-scene" aria-labelledby="tab-scene" tabindex="0" hidden>
         <section class="inspector-section">
           <div class="lash-heading"><label for="hair-enabled">中分披发</label><input id="hair-enabled" type="checkbox" role="switch" disabled></div>
           <div class="slider-field"><div class="control-label"><label for="hair-length">披发长度倍率</label><output for="hair-length">1.00</output></div><input id="hair-length" type="range" data-hair="length" min=".72" max="1.12" step=".01" value="1" disabled></div>
           <div class="slider-field"><div class="control-label"><label for="hair-wind">侧风（米/秒）</label><output for="hair-wind">0.00</output></div><input id="hair-wind" type="range" data-hair="wind" min="-1.8" max="1.8" step=".05" value="0" disabled></div>
-          <button id="hair-turn" class="text-button" disabled><svg class="icon"><use href="#i-orbit"/></svg>预览转头回摆</button>
+          <div class="eye-actions"><button id="hair-gust" class="text-button" disabled>试吹阵风</button><button id="hair-turn" class="text-button" disabled><svg class="icon"><use href="#i-orbit"/></svg>预览转头回摆</button></div>
           <p class="quality-note">发型用于视口预览。GLB 导出仍使用无发头雕。</p>
         </section>
         <section class="inspector-section material-section">
@@ -239,6 +255,6 @@
 
   <footer class="statusbar"><div><span class="status-indicator" aria-hidden="true"></span><span id="model-status" role="status">准备模型</span><span class="status-separator"></span><span id="mesh-info">17,821 顶点 · 35,324 三角面</span></div><div><span class="status-engine">GNM HEAD 3.0</span><span class="status-separator"></span><span id="fps">— FPS</span></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./app.js?v=2026-12-03-cheek-perioral-groom"></script>
+  <script type="module" src="./app.js?v=2026-12-03-reference-expressions"></script>
 </body>
 </html>

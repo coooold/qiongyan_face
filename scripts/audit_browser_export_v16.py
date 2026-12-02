@@ -16,7 +16,8 @@ from PIL import Image
 from audit_browser_glb_v4 import GLB, expected_eye, finite_json
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ['neutral', 'smile', 'mouthOpen', 'blink']
+REFERENCE_NAMES = ['neutral', 'smileClosed', 'anger', 'pride']
+LEGACY_NAMES = ['neutral', 'smile', 'mouthOpen', 'blink']
 
 NODE_RECONSTRUCTION = r"""
 import fs from 'node:fs';
@@ -41,8 +42,10 @@ const source=fs.readFileSync(path.join(root,'dist/app.js'),'utf8');
 const take=name=>{const start=source.indexOf('function '+name+'(');if(start<0)throw Error('Missing app function '+name);return source.slice(start,source.indexOf('\n}',start)+2);};
 const {RegionalSculpt}=await module('RegionalSculpt.js');
 const regionalSculpt=new RegionalSculpt(model,restPositions,faceSymmetrySpec);
+const {ReferenceExpressions,referenceNames}=await module('ReferenceExpressions.js');
+const referenceRig=settings.referenceWeights?new ReferenceExpressions(regionalSculpt,restPositions,new Float32Array(read(path.join(assets,'reference-smile.bin')))):null;
 const state={regionalShape:settings.regionalShape,shape:settings.shape,expression:{smile:0,mouthOpen:0,blink:0}};
-const context=vm.createContext({regionalSculpt,THREE,model,fit,expressions,state,restPositions,blinkCorrective,faceSymmetry,eyeCenters:[center(1,false),center(2,false)],irisCenters:[center(1,true),center(2,true)],gaussian:(v,c,s)=>Math.exp(-(((v-c)/s)**2))});
+const context=vm.createContext({regionalSculpt,referenceRig,THREE,model,fit,expressions,state,restPositions,blinkCorrective,faceSymmetry,eyeCenters:[center(1,false),center(2,false)],irisCenters:[center(1,true),center(2,true)],gaussian:(v,c,s)=>Math.exp(-(((v-c)/s)**2))});
 vm.runInContext(take('composeExpression')+'\n'+take('sculpt'),context);
 const level=request.level,surface=new SubdivisionSurface(model),topology=surface.getTopology(level),gaze=new EyeGazeRig(model,restPositions),lashes=new EyelashGeometry(model,restPositions,faceSymmetrySpec);
 lashes.configure(settings.lashes);
@@ -51,9 +54,10 @@ write('unadjusted-native.bin',restPositions.subarray(0,model.numVertices*3));
 write('head-indices.bin',topology.index);write('head-uv.bin',topology.uv);
 write('head-components.bin',Uint8Array.from(topology.renderToVertex,i=>topology.componentId[i]));
 const endpoints=[];
-for(const name of ['neutral','smile','mouthOpen','blink']){
-  const expression={smile:0,mouthOpen:0,blink:0};if(name!=='neutral')expression[name]=1;
-  model.setExpressionVector(context.composeExpression(expression));const coarse=new Float32Array(model.numRenderVertices*3);model.computeVertices(coarse);context.sculpt(coarse,expression);
+for(const name of request.names){
+  const expression={smile:0,mouthOpen:0,blink:0};
+  if(name in expression)expression[name]=1;
+  model.setExpressionVector(context.composeExpression(expression));const coarse=new Float32Array(model.numRenderVertices*3);model.computeVertices(coarse);context.sculpt(coarse,expression,referenceNames.includes(name)?{[name]:1}:null);
   const lash= lashes.evaluate(coarse);write(name+'-lash-position.bin',lash.positions);write(name+'-lash-normal.bin',lash.normals);
   if(name==='neutral'){write('neutral-native-ungazed.bin',coarse.subarray(0,model.numVertices*3));write('lash-indices.bin',lash.index);}
   gaze.applyNative(coarse,pose);const p=surface.evaluate(coarse,level),n=surface.computeNormals(p,level);
@@ -88,6 +92,7 @@ def main():
     args = ap.parse_args(); args.out.parent.mkdir(parents=True, exist_ok=True)
     assets = ROOT/'dist/assets'; fit_path = assets/'fitted.json'; fit_bytes = fit_path.read_bytes(); fit = json.loads(fit_bytes)
     settings = json.loads(args.settings.read_text()); glb = GLB(args.glb); doc = glb.doc
+    names = REFERENCE_NAMES if 'referenceWeights' in settings else LEGACY_NAMES
     checks, errors = {}, []
 
     def check(name, result):
@@ -103,7 +108,7 @@ def main():
               'glb_file_name': args.glb.name, 'glb_sha256': sha(args.glb), 'glb_bytes': len(glb.raw), 'settings_sha256': sha(args.settings),
               'fit_at_audit_start_sha256': hashlib.sha256(fit_bytes).hexdigest(),
               'native_sha256': sha(assets/fit['verticesFile']), 'bind_sha256': sha(assets/fit['displacementFile']),
-              'module_sha256': {name: sha(ROOT/name) for name in ['dist/app.js', 'dist/vendor/RegionalSculpt.js', 'dist/vendor/EyeGaze.js', 'dist/vendor/GLTFExporter.js', 'dist/vendor/EyelashGeometry.js']},
+              'module_sha256': {name: sha(ROOT/name) for name in ['dist/app.js', 'dist/vendor/RegionalSculpt.js', 'dist/vendor/ReferenceExpressions.js', 'dist/vendor/EyeGaze.js', 'dist/vendor/GLTFExporter.js', 'dist/vendor/EyelashGeometry.js']},
               'checks': checks, 'errors': errors, 'gaze': {'requested': extras['gaze']['settings'], 'glb_frozen_applied_pose': pose,
               'later_settings_applied_pose': settings['eyeGaze']['appliedPose'],
               'comparison_policy': 'Reconstruct geometry from the GLB frozen appliedPose. A later settings download may contain a different, further-settled appliedPose.'},
@@ -112,8 +117,12 @@ def main():
     check('one_mesh_and_one_embedded_buffer', len(doc.get('meshes', [])) == 1 and len(doc.get('buffers', [])) == 1 and 'uri' not in doc['buffers'][0])
     check('no_node_transform', not any(k in node for k in ['matrix', 'translation', 'rotation', 'scale']))
     check('all_json_and_accessors_finite', finite_json(doc) and all(np.isfinite(glb.accessor(i)).all() for i in range(len(doc['accessors']))))
-    check('s2_with_neutral_shared_morph_weights', level == settings['quality'] == 2 and mesh.get('weights') == [0, 0, 0])
-    check('three_named_morph_targets', mesh.get('extras', {}).get('targetNames') == NAMES[1:] and all(len(p.get('targets', [])) == 3 for p in mesh['primitives']))
+    check('s2_with_neutral_shared_morph_weights', level == settings['quality'] == 2 and mesh.get('weights') == [0] * (len(names)-1))
+    if names == REFERENCE_NAMES:
+        report['closed_smile_sha256'] = sha(assets/'reference-smile.bin')
+        check('closed_smile_file', settings.get('closedSmileFile') == 'reference-smile.bin')
+        check('neutral_reference_settings_match_export', settings.get('referenceWeights') == settings.get('referenceMorphWeights') == dict.fromkeys(names[1:], 0))
+    check('named_morph_targets', mesh.get('extras', {}).get('targetNames') == names[1:] and all(len(p.get('targets', [])) == len(names)-1 for p in mesh['primitives']))
     check('one_shared_position_normal_morph_set', all(p['attributes'] == primitive['attributes'] and p['targets'] == primitive['targets'] for p in mesh['primitives']))
     if args.regional_edits:
         check('regional_edit_payload', bool(settings.get('regionalShape')) and extras.get('regionalShape') == settings['regionalShape'])
@@ -137,7 +146,7 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix='gnm-v16-browser-audit-') as temp:
         folder = Path(temp)
-        request = {'root': str(ROOT), 'folder': temp, 'fit': fit, 'settings': settings, 'pose': pose, 'level': level}
+        request = {'names': names, 'root': str(ROOT), 'folder': temp, 'fit': fit, 'settings': settings, 'pose': pose, 'level': level}
         subprocess.run(['node', '--input-type=module', '-e', NODE_RECONSTRUCTION], input=json.dumps(request), text=True, capture_output=True, check=True)
         expected = json.loads((folder/'expected.json').read_text()); head_count = expected['headVertices']; lash_count = expected['lashMetadata']['vertexCount']
         check('gaze_metadata_matches_current_module', extras['gaze'] == expected['gazeMetadata'])
@@ -154,7 +163,7 @@ def main():
         check('exact_head_plus_lash_vertex_count', len(base) == head_count+lash_count)
         components = np.fromfile(folder/'head-components.bin', np.uint8)
         report['endpoints'] = {}
-        for i, name in enumerate(NAMES):
+        for i, name in enumerate(names):
             head = np.fromfile(folder/(name+'-head-position.bin'), '<f4').reshape(-1, 3); normals = np.fromfile(folder/(name+'-head-normal.bin'), '<f4').reshape(-1, 3)
             lashes = np.fromfile(folder/(name+'-lash-position.bin'), '<f4').reshape(-1, 3); lash_normals = np.fromfile(folder/(name+'-lash-normal.bin'), '<f4').reshape(-1, 3)
             actual = base if i == 0 else base+glb.accessor(primitive['targets'][i-1]['POSITION'])

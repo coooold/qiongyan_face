@@ -1,0 +1,240 @@
+{
+  "modelRevision": "2026-12-03-neck-fairing-v31",
+  "referenceComparison": "Four fitting views at 512 px. Hair IoU uses connected dark photo regions. RGB MAE measures the shared hair mask in 8-bit sRGB. Mirrored views count only for the toggle test.",
+  "groom": {
+    "guides": 74,
+    "cards": 466,
+    "individualRibbons": 5430
+  },
+  "lighting": "The photo preset uses four finite-distance portrait lights fixed in camera space. Other presets use the scene lighting. Bright-region centroids and IoU refer to the brightest decile within a common eroded left-three-quarter hair mask.",
+  "rendererRuns": {
+    "webGL2": {
+      "sourceSha256": "b002449af2defb57e475b308cb71e1238fc1ed1961dddfac94b3bba205b07b1a",
+      "views": {
+        "front": {
+          "offPixelDelta": 0,
+          "maskIoU": 0.8342,
+          "meanBoundaryPx": 5.01,
+          "p95BoundaryPx": 12.37,
+          "commonHairRGBmae": 15.66
+        },
+        "left45": {
+          "offPixelDelta": 0,
+          "maskIoU": 0.879,
+          "meanBoundaryPx": 5.75,
+          "p95BoundaryPx": 31.0,
+          "commonHairRGBmae": 14.74
+        },
+        "left": {
+          "offPixelDelta": 0,
+          "maskIoU": 0.9411,
+          "meanBoundaryPx": 3.55,
+          "p95BoundaryPx": 13.04,
+          "commonHairRGBmae": 12.67
+        },
+        "back": {
+          "offPixelDelta": 0,
+          "maskIoU": 0.9203,
+          "meanBoundaryPx": 5.57,
+          "p95BoundaryPx": 17.72,
+          "commonHairRGBmae": 12.5
+        },
+        "right": {
+          "offPixelDelta": 0
+        },
+        "right45": {
+          "offPixelDelta": 0
+        }
+      },
+      "lights": {
+        "studio": {
+          "meanRGB": [
+            28.86,
+            26.42,
+            29.61
+          ],
+          "brightestDecileCentroidPx": [
+            260.13,
+            85.63
+          ]
+        },
+        "soft": {
+          "meanRGB": [
+            21.45,
+            19.56,
+            22.58
+          ],
+          "brightestDecileCentroidPx": [
+            257.34,
+            90.92
+          ],
+          "meanAbsChangeFromStudio": 7.1,
+          "brightestDecileIoUWithStudio": 0.7894
+        },
+        "side": {
+          "meanRGB": [
+            15.93,
+            14.18,
+            15.38
+          ],
+          "brightestDecileCentroidPx": [
+            229.51,
+            85.77
+          ],
+          "meanAbsChangeFromStudio": 15.0,
+          "brightestDecileIoUWithStudio": 0.3994
+        },
+        "balanced": {
+          "meanRGB": [
+            27.48,
+            25.23,
+            27.66
+          ],
+          "brightestDecileCentroidPx": [
+            242.1,
+            91.15
+          ],
+          "meanAbsChangeFromStudio": 5.6,
+          "brightestDecileIoUWithStudio": 0.3037
+        }
+      },
+      "renderer": "WebGL2"
+    },
+    "canvas": {
+      "sourceSha256": "b002449af2defb57e475b308cb71e1238fc1ed1961dddfac94b3bba205b07b1a",
+      "views": {
+        "front": {
+          "offPixelDelta": 0,
+          "maskIoU": 0.82,
+          "meanBoundaryPx": 6.03,
+          "p95BoundaryPx": 19.42,
+          "commonHairRGBmae": 12.18
+        },
+        "left45": {
+          "offPixelDelta": 0,
+          "maskIoU": 0.8799,
+          "meanBoundaryPx": 5.91,
+          "p95BoundaryPx": 31.04,
+          "commonHairRGBmae": 14.57
+        },
+        "left": {
+          "offPixelDelta": 0,
+          "maskIoU": 0.9402,
+          "meanBoundaryPx": 3.77,
+          "p95BoundaryPx": 13.89,
+          "commonHairRGBmae": 14.47
+        },
+        "back": {
+          "offPixelDelta": 0,
+          "maskIoU": 0.9212,
+          "meanBoundaryPx": 6.46,
+          "p95BoundaryPx": 17.0,
+          "commonHairRGBmae": 12.18
+        },
+        "right": {
+          "offPixelDelta": 0
+        },
+        "right45": {
+          "offPixelDelta": 0
+        }
+      },
+      "lights": {
+        "studio": {
+          "meanRGB": [
+            34.99,
+            32.0,
+            36.05
+          ],
+          "brightestDecileCentroidPx": [
+            263.02,
+            76.9
+          ]
+        },
+        "soft": {
+          "meanRGB": [
+            26.09,
+            23.82,
+            27.63
+          ],
+          "brightestDecileCentroidPx": [
+            259.29,
+            78.41
+          ],
+          "meanAbsChangeFromStudio": 8.5,
+          "brightestDecileIoUWithStudio": 0.7814
+        },
+        "side": {
+          "meanRGB": [
+            20.57,
+            18.34,
+            19.96
+          ],
+          "brightestDecileCentroidPx": [
+            230.69,
+            76.95
+          ],
+          "meanAbsChangeFromStudio": 16.96,
+          "brightestDecileIoUWithStudio": 0.3739
+        },
+        "balanced": {
+          "meanRGB": [
+            33.38,
+            30.6,
+            33.66
+          ],
+          "brightestDecileCentroidPx": [
+            241.27,
+            80.27
+          ],
+          "meanAbsChangeFromStudio": 6.56,
+          "brightestDecileIoUWithStudio": 0.2849
+        }
+      },
+      "renderer": "Canvas2D"
+    }
+  },
+  "physics": {
+    "model": "2026-12-03-neck-fairing-v31",
+    "guides": 74,
+    "right": {
+      "meanTipMm": 38.560376749610825,
+      "meanWispMm": 10.840875506013573,
+      "maxStretch": 0.000763215993371924
+    },
+    "left": {
+      "meanTipMm": -31.391106392294198,
+      "meanWispMm": -10.166693787616413,
+      "maxStretch": 0.0003447877060966942
+    },
+    "stopped": {
+      "meanTipMm": 0,
+      "meanWispMm": 0,
+      "maxStretch": 5.477111364449172e-08
+    }
+  },
+  "exports": {
+    "withHair": "296cc6ae982fec22a8b322e5221839f3c4e7d7e1c13fcc60521c128882c0f428",
+    "withoutHair": "296cc6ae982fec22a8b322e5221839f3c4e7d7e1c13fcc60521c128882c0f428",
+    "checks": 66,
+    "status": "pass",
+    "errors": []
+  },
+  "headSHA256": {
+    "dist/assets/fitted.json": "7d1aa2d8a5b67dee06d47570edc10b41bbf4966f9c7371cac76979e767ae7b74",
+    "dist/assets/fitted-vertices.bin": "93686b72295f6b210bed67eff04234d0858adcac4fabd130bbc198e6e3b052a9",
+    "dist/assets/fitted-displacement.bin": "706f2409f3ae096fd6ddfe9aea216373de3460c7bb824af4b00cf5eb3e6572f6",
+    "dist/assets/skin-neck-chest.png": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e"
+  },
+  "hairAndRuntimeSHA256": {
+    "dist/vendor/HairGroom.js": "a23569bf67dd9b79b38fa2694e0f3603f994c0d16f670f073baa7a9e9b120c8f",
+    "dist/vendor/HairSystem.js": "81f6c8083c71d77808a2ef3c8cea533e19771054f137de7e76ccb66c10757459",
+    "dist/vendor/HairOptics.js": "bdd21884f91b6321138382fc653e1947f1005a2dc6751616d634dae3ee11b20d",
+    "dist/vendor/SoftwareRenderer.js": "6d6e494361e5754eadb5246b26006efeb70e4dcecd355a979b1caeb99646ac36",
+    "dist/assets/center-part-offsets.bin": "052ad66a7b0ab2f9234399a00a1e77aa06fe280de41e376b0caeb3dd98a6f9f1",
+    "dist/app.js": "89ed467b1d26ed9e6c99d25e2b7890ceb9d21127d38cccd45d263a90d356c2a5",
+    "dist/index.html": "f2d686f786ce33c9acb0a8ff8111f8166e57ba821daab6782ede6b21db2b8453",
+    "scripts/bake_center_part.py": "b8e0badd9c1a7171ec572f1188d15657a56092f60c1836dd29b30b3270f74dbb",
+    "scripts/audit_hair_preview.py": "b9a74abad0196995cf5f00e76ac6d9b87d816afbcfdc5c8d2233f785681f86db",
+    "scripts/data/center-part-lighting/outline-cage.json": "32e575ca3983c5a491ca097841c6919123a58b01865b7b43bef5664c3165fe14"
+  }
+}

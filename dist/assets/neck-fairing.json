@@ -1,0 +1,128 @@
+{
+  "revision": "2026-12-03-neck-fairing-v31",
+  "baseline": "2026-12-03-cheek-perioral-v30",
+  "baselineNativeSha256": "e26f379ef937e847751d9e971d68ee956f0bf5f916c98fb3dc105f1b88250c2c",
+  "baselineBindSha256": "9ce97e1f34ee454fa55e9c33d4b79a312bcb9bf0e02f4c4a6936b7f01340d4f6",
+  "nativeSha256": "93686b72295f6b210bed67eff04234d0858adcac4fabd130bbc198e6e3b052a9",
+  "bindSha256": "706f2409f3ae096fd6ddfe9aea216373de3460c7bb824af4b00cf5eb3e6572f6",
+  "measurement": {
+    "baseline": "2026-12-03-cheek-perioral-v30",
+    "changedControls": 863,
+    "maxDisplacementMm": 1.7244948323987863,
+    "mirrorErrorMm": 1.862645149230957e-06,
+    "bindErrorMm": 2.3283064365386963e-07,
+    "normalTurnRmsBeforeAfter": [
+      53.96807856602204,
+      40.441096131311
+    ]
+  },
+  "geometry": {
+    "0": {
+      "affectedFaces": 1992,
+      "beforeContacts": 0,
+      "afterContacts": 0,
+      "identicalContacts": true,
+      "minPathAreaRatio": 0.7570450324910587,
+      "minPathArea": 2.847807993091142e-06,
+      "normalsConsistent": true
+    },
+    "1": {
+      "affectedFaces": 9372,
+      "beforeContacts": 0,
+      "afterContacts": 0,
+      "identicalContacts": true,
+      "minPathAreaRatio": 0.8304965232661446,
+      "minPathArea": 8.229436025036642e-07,
+      "normalsConsistent": true
+    },
+    "2": {
+      "affectedFaces": 40012,
+      "beforeContacts": 0,
+      "afterContacts": 0,
+      "identicalContacts": true,
+      "minPathAreaRatio": 0.8338203054785529,
+      "minPathArea": 2.0352624368354196e-07,
+      "normalsConsistent": true
+    }
+  },
+  "expressions": {
+    "smile0.5-L0": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "smile1-L0": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "mouthOpen0.5-L0": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "mouthOpen1-L0": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "smile0.5-L1": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "smile1-L1": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "mouthOpen0.5-L1": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "mouthOpen1-L1": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "smile0.5-L2": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "smile1-L2": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "mouthOpen0.5-L2": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    },
+    "mouthOpen1-L2": {
+      "before": 0,
+      "after": 0,
+      "identical": true
+    }
+  },
+  "silhouettes": {
+    "front": 10,
+    "left_three_quarter": 219,
+    "left_profile": 70,
+    "back": 87,
+    "right_profile_mirrored_left": 71,
+    "right_three_quarter_mirrored_left": 219,
+    "absoluteMirrorErrorMovedMaxMm": 0.15284636174328625,
+    "absoluteMirrorErrorMovedMedianMm": 2.9103830456733704e-07
+  },
+  "outline": {
+    "frontHeldoutRmsPxBeforeAfter": [
+      1.5163763731100601,
+      1.516362585102447
+    ],
+    "leftAnteriorProfileMaxDriftPx": 0.0
+  },
+  "interpretation": "Paired displacement is mirror symmetric; pre-existing small asymmetry in the baseline remains. Normal-turn RMS measures the lateral selected core, not all neck surface. Pixel silhouette counts are full frame at 1024 square. Front held-out RMS uses odd rows 347-423 of the same source photo."
+}

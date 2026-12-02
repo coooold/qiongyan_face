@@ -1,0 +1,189 @@
+{
+  "modelRevision": "2026-12-03-neck-fairing-v31",
+  "photoComparison": "Four fitting views at 512 x 512 using the existing orthographic cameras and default hair length in still air. Source hair is a connected dark-color mask. Right views only test on/off restoration. These are fitting-sample errors.",
+  "glbChecks": {
+    "passed": 76,
+    "total": 76,
+    "sha256": "4509cd343f03e55e0362fa40feef3a64ee0b28941c15a731c65a9e998f1fa9da"
+  },
+  "headAssetSHA256": {
+    "dist/assets/fitted.json": "7d1aa2d8a5b67dee06d47570edc10b41bbf4966f9c7371cac76979e767ae7b74",
+    "dist/assets/fitted-vertices.bin": "93686b72295f6b210bed67eff04234d0858adcac4fabd130bbc198e6e3b052a9",
+    "dist/assets/fitted-displacement.bin": "706f2409f3ae096fd6ddfe9aea216373de3460c7bb824af4b00cf5eb3e6572f6",
+    "dist/assets/skin-neck-chest.png": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e"
+  },
+  "hairSHA256": {
+    "dist/assets/center-part-offsets.bin": "6f896f3ffd7f076f9ebbdee6cfb1b09346c6318c23593858094be4d8a4070af8",
+    "dist/vendor/HairGroom.js": "a23569bf67dd9b79b38fa2694e0f3603f994c0d16f670f073baa7a9e9b120c8f",
+    "dist/vendor/HairSystem.js": "1c9ac148f773df562b219df64440efe65267ed6e70f783d4651483565a8382dc",
+    "dist/vendor/HairOptics.js": "6f134c278ecdeed4a7ffeb9e46b7fa45a5a8e6fa8e1fc66ebf029dc89166ba50",
+    "dist/vendor/SoftwareRenderer.js": "ec509be4f3d3ccfe33cbb7a87690ff51b79f391f1c74e18327203e5b4fa701c7",
+    "dist/app.js": "c4375c6cc3f93489c5d3e99c1d82a1fa03042e1f3b0cb20644dac29c7b417901",
+    "dist/index.html": "6cf1513b124f3da5f81b17fe68a8ad54c9232571b0888a604f311bf0fa475485"
+  },
+  "physics": {
+    "model": "2026-12-03-neck-fairing-v31",
+    "guides": 74,
+    "right": {
+      "meanTipMm": 38.72827486357244,
+      "meanWispMm": 10.840875506013573,
+      "maxStretch": 0.0003214194221310418
+    },
+    "left": {
+      "meanTipMm": -31.077128654651652,
+      "meanWispMm": -10.166693787616413,
+      "maxStretch": 0.000543933178151601
+    },
+    "stopped": {
+      "meanTipMm": 0,
+      "meanWispMm": 0,
+      "maxStretch": 5.561413929378034e-08
+    }
+  },
+  "webGL2": {
+    "sourceSha256": "b002449af2defb57e475b308cb71e1238fc1ed1961dddfac94b3bba205b07b1a",
+    "views": {
+      "front": {
+        "offPixelDelta": 0,
+        "maskIoU": 0.818,
+        "meanBoundaryPx": 5.51,
+        "p95BoundaryPx": 15.01,
+        "commonHairRGBmae": 18.15
+      },
+      "left45": {
+        "offPixelDelta": 0,
+        "maskIoU": 0.8708,
+        "meanBoundaryPx": 6.35,
+        "p95BoundaryPx": 31.93,
+        "commonHairRGBmae": 19.02
+      },
+      "left": {
+        "offPixelDelta": 0,
+        "maskIoU": 0.9187,
+        "meanBoundaryPx": 4.71,
+        "p95BoundaryPx": 14.76,
+        "commonHairRGBmae": 15.41
+      },
+      "back": {
+        "offPixelDelta": 0,
+        "maskIoU": 0.9106,
+        "meanBoundaryPx": 7.06,
+        "p95BoundaryPx": 18.0,
+        "commonHairRGBmae": 13.74
+      },
+      "right": {
+        "offPixelDelta": 0
+      },
+      "right45": {
+        "offPixelDelta": 0
+      }
+    },
+    "lights": {
+      "studio": {
+        "meanRGB": [
+          28.12,
+          26.69,
+          28.63
+        ]
+      },
+      "soft": {
+        "meanRGB": [
+          21.57,
+          20.64,
+          22.68
+        ],
+        "meanAbsChangeFromStudio": 6.19
+      },
+      "side": {
+        "meanRGB": [
+          14.15,
+          12.94,
+          13.31
+        ],
+        "meanAbsChangeFromStudio": 16.37
+      },
+      "balanced": {
+        "meanRGB": [
+          27.76,
+          26.49,
+          27.46
+        ],
+        "meanAbsChangeFromStudio": 5.26
+      }
+    },
+    "renderer": "WebGL2"
+  },
+  "canvas2D": {
+    "sourceSha256": "b002449af2defb57e475b308cb71e1238fc1ed1961dddfac94b3bba205b07b1a",
+    "views": {
+      "front": {
+        "offPixelDelta": 0,
+        "maskIoU": 0.8161,
+        "meanBoundaryPx": 5.99,
+        "p95BoundaryPx": 19.1,
+        "commonHairRGBmae": 16.96
+      },
+      "left45": {
+        "offPixelDelta": 0,
+        "maskIoU": 0.881,
+        "meanBoundaryPx": 6.21,
+        "p95BoundaryPx": 31.53,
+        "commonHairRGBmae": 17.89
+      },
+      "left": {
+        "offPixelDelta": 0,
+        "maskIoU": 0.9301,
+        "meanBoundaryPx": 4.27,
+        "p95BoundaryPx": 13.89,
+        "commonHairRGBmae": 16.82
+      },
+      "back": {
+        "offPixelDelta": 0,
+        "maskIoU": 0.9111,
+        "meanBoundaryPx": 14.29,
+        "p95BoundaryPx": 115.95,
+        "commonHairRGBmae": 14.4
+      },
+      "right": {
+        "offPixelDelta": 0
+      },
+      "right45": {
+        "offPixelDelta": 0
+      }
+    },
+    "lights": {
+      "studio": {
+        "meanRGB": [
+          34.1,
+          32.36,
+          34.84
+        ]
+      },
+      "soft": {
+        "meanRGB": [
+          26.16,
+          25.06,
+          27.66
+        ],
+        "meanAbsChangeFromStudio": 7.47
+      },
+      "side": {
+        "meanRGB": [
+          18.42,
+          16.92,
+          17.44
+        ],
+        "meanAbsChangeFromStudio": 18.56
+      },
+      "balanced": {
+        "meanRGB": [
+          33.7,
+          32.14,
+          33.34
+        ],
+        "meanAbsChangeFromStudio": 6.07
+      }
+    },
+    "renderer": "Canvas2D"
+  }
+}

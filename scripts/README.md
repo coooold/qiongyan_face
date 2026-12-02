@@ -1,8 +1,35 @@
 # 开发与复现工具
 
-当前发布模型为 **v30**。网页启动、开发环境、缓存生成和几何约束见 [AGENTS.md](../AGENTS.md)。`dist/` 是实际网页源码与资产目录，启动网页不需要运行拟合脚本。
+当前发布模型为 **v31**。网页启动、开发环境、缓存生成和几何约束见 [AGENTS.md](../AGENTS.md)。`dist/` 是实际网页源码与资产目录，启动网页不需要运行拟合脚本。
 
 本次源码整理保留当前模型、v18 的必要冻结输入、当前局部求解器，以及通用关键点/GNM 参数反求工具。旧试验候选、重复截图和无依赖的历史流水线已裁剪；文件名里的旧版本号有时表示仍被导入的共享算法，并不代表整套旧流水线仍可重跑。
+
+## GIF 参考表情
+
+表情面板的微笑、愤怒和自豪使用同一套中立网格。闭唇微笑的增量以米为单位，按 native 控制点存储在 `dist/assets/reference-smile.bin`。在已有细分、GNM 数组缓存及三角形相交检查器的离线环境中，安装 `osqp==1.1.3` 后运行 `python scripts/fit_reference_smile.py`，即可将复算结果写入 `.work/reference-expressions/`。冻结输入保存口周的目标位置以及 GNM 运行时与落盘中立坐标之间的舍入差。
+
+眉眼动作和共享区域限幅在 `dist/vendor/ReferenceExpressions.js`。愤怒使用连续帧中下压的主眉线。自豪使用较轻的嘴角上提和下睑抬起。[参考帧与网页峰值对照](data/reference-expressions/comparison.jpg)
+
+## 中分披发
+
+毛发模块用 74 条头皮绑定曲线驱动 466 片发片和 10,264 根有直径、向发梢渐细的发丝。四张参考图用于拟合发际线、轮廓和局部发流。运行时材质从发丝切线、光源及视线方向计算毛鳞片反射、内部反射和逆光透射。参考照模式使用四盏在相机坐标中标定的摄影灯，其余模式读取场景灯。发束覆盖深度参与遮蔽计算。细发在 WebGL 和 Canvas 中均按投影直径计算像素覆盖率。WebGL 逐片元着色，Canvas 在顶点求光后插值。[四种灯光的网页截图](data/center-part-fibers/lighting.jpg)
+
+引导曲线梳理与模拟的分工参考 Houdini 和 Unreal 的 Groom 工作流。光学实现采用适合实时计算的反射与透射近似。[Houdini 梳理](https://www.sidefx.com/docs/houdini/fur/index.html) · [Unreal 毛发物理](https://dev.epicgames.com/documentation/en-us/unreal-engine/hair-physics-in-unreal-engine---overview) · [PBRT 毛发散射](https://pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair)
+
+在仓库根目录运行 `node scripts/test_hair_groom.mjs` 可检查正反侧风、发束长度、头部碰撞、风停收敛和头皮绑定。使用原始六视图拼图重新生成几何时，先创建新的工作目录，再执行以下命令。
+
+```bash
+node scripts/export_hair_guides.mjs .work/hair/neutral-guides.json
+python scripts/bake_center_part.py sheet.png --guides .work/hair/neutral-guides.json --out .work/hair/center-part-offsets.bin
+node scripts/export_hair_guides.mjs .work/hair/bound.json --bound .work/hair/center-part-offsets.bin
+python scripts/bake_hair_flow.py sheet.png --surface .work/hair/bound.json --out .work/hair/center-part-comb.bin
+```
+
+启动网页后，可用 `python scripts/audit_hair_preview.py --photo sheet.png --out .work/hair/webgl` 复测。使用 `--browser` 指定 Chromium，使用 `--software` 测试 Canvas。几何校准保存在 `data/center-part-fibers/outline-cage.json`，单位为毫米。发流资产保存两侧各 65 × 65 个有符号曲线偏移。照片误差按四个拟合视角的 512 × 512 图块计算，发流误差取共同毛发掩码内纹理清晰处的方向夹角。开关恢复检查六个视角的原始 RGBA 缓冲。换灯测试记录最亮 10% 毛发区域的重心和重叠率，独立细丝测试记录亚像素发丝在七个位置与两个角度下的连续性。[验证记录](data/center-part-fibers/verification.json)
+
+## v31 双侧侧颈与后颈
+
+准备细分和光栅缓存后，在仓库根目录运行 `python scripts/refine_neck_fairing.py`，从冻结 v30 重建 `.work/neck-fairing/candidate/`。本次修整在正面颈侧轮廓处保留约束，先处理双侧侧颈，再处理后颈；镜像的是增量，原基线的微小不对称没有被重新拟合。[发布记录](data/neck-fairing/release-v31.json) · [白模对照](data/neck-fairing/neck-clay-comparison.jpg)
 
 ## v30 双侧面颊与口周
 

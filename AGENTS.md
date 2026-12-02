@@ -7,7 +7,7 @@
 - 这是基于 Google GNM Head 3.0 的无发头雕工作台，采用原生 JavaScript、Three.js 和静态资源，无前端框架构建步骤。
 - `dist/` 同时是可直接编辑的网页源码和可部署目录；不要因为目录名称而把它当作可删除的构建缓存。
 - 本仓库是清理后的当前开发源码。历史文件按实际依赖保留，范围见 `SOURCE_SCOPE.md`；不要按版本号删除仍被使用的输入。
-- 当前模型为 `2026-12-03-cheek-perioral-v30`。双侧面颊、耳前颊面与口周衔接的局部修整见 `scripts/data/cheek-perioral/release-v30.json`。正面颈侧轮廓见 `scripts/data/front-neck/release-v29.json`。v28 撤销 v23 的鼻孔前移，局部修圆孔缘，见 `scripts/data/rounded-nostril/release-v28.json`。前颈至胸口侧影见 `scripts/data/neck-profile/release-v27.json`。颈根与上胸修整见 `scripts/data/neck-chest/release-v26.json`。耳下轮廓和侧颈修整以 `scripts/data/v24/release-v24.json` 为准。鼻孔后缘修整记录在 `scripts/data/posterior-nostril/release-v23.json`。鼻部 v21 与耳颈 v22 的记录分别位于 `scripts/data/v21/` 和 `scripts/data/v22/`。
+- 当前模型为 `2026-12-03-neck-fairing-v31`，双侧侧颈与后颈的局部修整见 `scripts/data/neck-fairing/release-v31.json`。双侧面颊、耳前颊面与口周衔接的局部修整见 `scripts/data/cheek-perioral/release-v30.json`。正面颈侧轮廓见 `scripts/data/front-neck/release-v29.json`。v28 撤销 v23 的鼻孔前移，局部修圆孔缘，见 `scripts/data/rounded-nostril/release-v28.json`。前颈至胸口侧影见 `scripts/data/neck-profile/release-v27.json`。颈根与上胸修整见 `scripts/data/neck-chest/release-v26.json`。耳下轮廓和侧颈修整以 `scripts/data/v24/release-v24.json` 为准。鼻孔后缘修整记录在 `scripts/data/posterior-nostril/release-v23.json`。鼻部 v21 与耳颈 v22 的记录分别位于 `scripts/data/v21/` 和 `scripts/data/v22/`。
 - `package.json` 的版本是项目元数据，不是模型修订号。旧脚本和旧报告中的 v1–v17 记录属于历史状态。
 - 没有本次需求时，不重新拟合身份、基础表情、相机或全头形状；从当前已验收模型开始局部修改。
 

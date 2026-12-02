@@ -152,7 +152,8 @@ export class HairGroom {
         hit.lift=Math.max(.0004,target.distanceTo(origin)-hit.point.distanceTo(origin));
         return hit;
       });
-      this.guides.push({side,u,pins,shellPins,first,rest:points(),position:points(),previous:points(),lengths:new Float32Array(STEPS+1)});
+      this.guides.push({side,u,pins,shellPins,first,rest:points(),position:points(),previous:points(),
+        wisp:new Vector3(),wispVelocity:new Vector3(),lengths:new Float32Array(STEPS+1)});
     }
     this.phase=0; this.accumulator=0; this.activeFor=0;
   }
@@ -193,8 +194,9 @@ export class HairGroom {
   }
 
   reset() {
-    for(const g of this.guides)for(let j=0;j<=STEPS;j++){
-      g.position[j].copy(g.rest[j]); g.previous[j].copy(g.rest[j]);
+    for(const g of this.guides){
+      g.wisp.set(0,0,0);g.wispVelocity.set(0,0,0);
+      for(let j=0;j<=STEPS;j++){g.position[j].copy(g.rest[j]); g.previous[j].copy(g.rest[j]);}
     }
     this.accumulator=0; this.activeFor=0;
   }
@@ -217,6 +219,17 @@ export class HairGroom {
     const velocity=a,segment=b;
     for(const g of this.guides){
       const {position:p,previous,rest}=g;
+      // First bending mode of the much lighter loose fibers. Drive the
+      // deflection independently of the pinned crown and dense falling locks.
+      const shelter=.72+.22*Math.sin(7*g.u+g.side+2.7*this.phase);
+      const flow=wind*shelter-g.wispVelocity.x;
+      const stiffness=245+65*g.u;
+      const lever=rest[PIN-3];
+      const force=normal.set(1.65*flow*Math.abs(flow)-angularAcceleration*lever.z,
+        .18*Math.abs(wind)*Math.sin(3*this.phase+9*g.u),angularAcceleration*lever.x);
+      force.addScaledVector(g.wisp,-stiffness).addScaledVector(g.wispVelocity,-13);
+      g.wispVelocity.addScaledVector(force,dt);
+      g.wisp.addScaledVector(g.wispVelocity,dt).clampLength(0,.025);
       for(let j=PIN+1;j<=STEPS;j++){
         const t=(j-PIN)/(STEPS-PIN), point=p[j];
         velocity.subVectors(point,previous[j]).multiplyScalar(.95);
@@ -241,7 +254,7 @@ export class HairGroom {
       // and unilateral body contact. The pin and all upstream samples are kinematic.
       for(let pass=0;pass<7;pass++)for(let j=PIN+1;j<=STEPS;j++){
         const prev=p[j-1],point=p[j];
-        if(j>PIN+1){
+        if(pass<5&&j>PIN+1){
           segment.copy(rest[j]).add(rest[j-2]).addScaledVector(rest[j-1],-2);
           segment.addScaledVector(prev,2).sub(p[j-2]).sub(point);
           const weight=.50/(j===PIN+2?5:6);
@@ -258,6 +271,17 @@ export class HairGroom {
           prev.addScaledVector(segment,1-weight);
         }
         this.collider.limit(point);
+      }
+      // The bend projection at j also moves j-1 and j-2. Resolve their
+      // final positions once more before exposing the completed substep.
+      for(let j=PIN+1;j<=STEPS;j++){
+        const point=p[j],prev=p[j-1],length=g.lengths[j];
+        this.collider.limit(point);
+        const horizontal=(point.x-prev.x)**2+(point.z-prev.z)**2;
+        if(horizontal<length*length && point.distanceToSquared(prev)>length*length*1.002){
+          point.y=prev.y+Math.sign(point.y-prev.y)*Math.sqrt(length*length-horizontal);
+          this.collider.limit(point);
+        }
       }
     }
   }

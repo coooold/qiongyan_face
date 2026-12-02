@@ -259,6 +259,11 @@ export class RegionalSculpt {
       const scale=this.oralFreedom[i/3]/Math.sqrt(1+ratio*ratio);
       for(let a=0;a<3;a++) delta[i+a]*=scale;
     }
+    this.constrainOrbitalField(posed);
+  }
+
+  constrainOrbitalField(posed) {
+    const {model,delta}=this;
     // All native points of both layers of each globe receive one translation.
     const pivots=this.eyeRig.getPivots(posed);
     for(const eye of [1,2]) {

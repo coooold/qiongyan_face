@@ -174,7 +174,10 @@ export class CanvasMeshRenderer {
     const geometry = object.geometry;
     if (!geometry.attributes.normal) geometry.computeVertexNormals();
     const { screen: s, normals: ns } = this._project(object, camera);
-    const colors = geometry.attributes.color?.array;
+    const edges=object.userData.projectFibers?.(object,camera,this.mvp,s,ns,frame.width,frame.height,frame.eye);
+    const firstMaterial=Array.isArray(object.material)?object.material[0]:object.material;
+    const fiberShader=firstMaterial?.userData?.softwareColors;
+    const colors = fiberShader ? fiberShader(object,ns,frame,camera) : geometry.attributes.color?.array;
     const index = geometry.index?.array;
     const indexCount = index ? index.length : geometry.attributes.position.count;
     const isArray = Array.isArray(object.material);
@@ -184,14 +187,14 @@ export class CanvasMeshRenderer {
     for (const group of groups) {
       const mat = isArray ? object.material[group.materialIndex] : object.material;
       if (!mat || mat.visible === false || mat.opacity === 0) continue;
-      const uvs=(mat.map?.channel===1?geometry.attributes.uv1:geometry.attributes.uv)?.array;
+      const uvs=geometry.attributes.uv?.array;
       const texture = uvs ? this._texture(mat.map) : null;
       const useColor = mat.vertexColors && colors;
       const base = mat.color || new THREE.Color(0xffffff);
       const rough = clamp(mat.roughness ?? .65, .1, 1);
       const specPower = 8 + (1 - rough) * 72;
       const specIntensity = (mat.specularIntensity ?? .3) * (1 - rough * .55) * .16;
-      const unlit = mat.isMeshBasicMaterial === true;
+      const unlit = mat.isMeshBasicMaterial === true || !!fiberShader;
       const encodeUnlit = mat.toneMapped === false ? outputLinearByte : value => outputByte(value, exposure);
       const end = Math.min(indexCount, group.start + group.count);
       this.info.render.calls++;
@@ -238,7 +241,6 @@ export class CanvasMeshRenderer {
               if (texture.flipY) v = 1 - v;
               const tx = Math.min(texture.width - 1, (u * (texture.width - 1) + .5) | 0), ty = Math.min(texture.height - 1, (v * (texture.height - 1) + .5) | 0);
               const tp = (ty * texture.width + tx) * 4, data = texture.data;
-              if(mat.alphaTest>0 && data[tp+3]<255*mat.alphaTest)continue;
               if (texture.srgb) { r *= srgbToLinear[data[tp]]; g *= srgbToLinear[data[tp + 1]]; bcol *= srgbToLinear[data[tp + 2]]; }
               else { r *= data[tp] / 255; g *= data[tp + 1] / 255; bcol *= data[tp + 2] / 255; }
             }
@@ -249,6 +251,19 @@ export class CanvasMeshRenderer {
             }
             if (unlit) {
               const dp = pix * 4;
+              if(edges && mat.transparent){
+                const signed=q0*edges[i0]+q1*edges[i1]+q2*edges[i2];
+                const extent=q0*Math.abs(edges[i0])+q1*Math.abs(edges[i1])+q2*Math.abs(edges[i2]);
+                const coverage=clamp(Math.min(2*extent-1,extent-Math.abs(signed)));
+                const behind=(1-coverage)*pixels[dp+3]/255,alpha=coverage+behind;
+                if(coverage>0){
+                  pixels[dp]=(encodeUnlit(r)*coverage+pixels[dp]*behind)/alpha;
+                  pixels[dp+1]=(encodeUnlit(g)*coverage+pixels[dp+1]*behind)/alpha;
+                  pixels[dp+2]=(encodeUnlit(bcol)*coverage+pixels[dp+2]*behind)/alpha;
+                  pixels[dp+3]=255*alpha;
+                }
+                continue;
+              }
               pixels[dp] = encodeUnlit(r); pixels[dp + 1] = encodeUnlit(g); pixels[dp + 2] = encodeUnlit(bcol);
               pixels[dp + 3] = 255; depth[pix] = z;
               continue;
