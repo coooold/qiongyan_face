@@ -11,7 +11,9 @@ from playwright.sync_api import expect, sync_playwright
 
 
 def canvas_pixels(page):
-    screenshot = page.locator("#viewport canvas").screenshot(animations="disabled")
+    canvas = page.locator("#viewport canvas")
+    canvas.evaluate("(node) => node.scrollIntoView({block:'center'})")
+    screenshot = page.screenshot(clip=canvas.bounding_box(), animations="disabled")
     return Image.open(BytesIO(screenshot)).convert("RGB")
 
 
@@ -106,7 +108,6 @@ def test_live(browser, base, output):
 
 def test_body(browser, base, output):
     page = browser.new_page(viewport={"width": 1440, "height": 980}, accept_downloads=True)
-    page.clock.install()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(urljoin(base, "body.html"), wait_until="domcontentloaded")
@@ -128,6 +129,7 @@ def test_body(browser, base, output):
     if output:
         page.screenshot(path=output / "body-portrait.png")
     # Freeze the animation clock so the 60 ms closed-lid interval is reproducible.
+    page.clock.install()
     timestamp = page.evaluate("() => new Date(Date.now() + 1000).toISOString()")
     page.clock.pause_at(timestamp)
     page.evaluate("document.querySelector('#blink').click()")
