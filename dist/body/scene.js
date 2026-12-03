@@ -1,0 +1,143 @@
+// SI units. MuJoCo uses X forward, Y left, Z up.
+export const timestep = 0.002;
+export const duration = 5;
+export const sides = ['left', 'right'];
+export const stepPlatform = {halfLength: .42, halfWidth: .175, lateral: .19};
+// Crown minus neck joint height in the neutral v36 fit, in metres.
+const headHeight = .27975;
+export const defaults = {
+  height: 1.74, legRatio: .49, torsoShare: .64, width: .23,
+  stagger: 0, crouch: .06, turn: 0, ground: 'flat', slope: 8, step: .12, push: 90,
+};
+export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const radians = degrees => degrees * Math.PI / 180;
+
+export function groundHeight(terrain, forward, lateral) {
+  const onStep = Math.abs(forward) <= stepPlatform.halfLength &&
+    Math.abs(lateral - stepPlatform.lateral) <= stepPlatform.halfWidth;
+  return forward * terrain.grade + (onStep ? terrain.rise : 0);
+}
+
+export function dimensions(settings) {
+  const {height, legRatio, torsoShare, width} = settings;
+  const scale = height / defaults.height;
+  const sole = .058 * scale;
+  const leg = height * legRatio - sole;
+  const trunk = height * (1 - legRatio) * torsoShare;
+  return {
+    scale, headScale: (height * (1 - legRatio) - trunk) / headHeight,
+    width, hipWidth: .23 * scale, sole, thigh: leg * .52, shin: leg * .48, trunk,
+    foot: [.128 * scale, .050 * scale, .026 * scale],
+  };
+}
+
+export function terrainPose(settings) {
+  const pitch = settings.ground === 'ramp' ? -radians(settings.slope) : 0;
+  const rise = settings.ground === 'step' ? settings.step : 0;
+  return {pitch, grade: -Math.tan(pitch), rise};
+}
+
+export function initialPose(settings, d = dimensions(settings)) {
+  const ground = terrainPose(settings);
+  const ankles = sides.map((side, index) => {
+    const x = settings.stagger * (index ? -.5 : .5);
+    const y = d.width * (index ? -.5 : .5);
+    const z = x * ground.grade + d.sole / Math.cos(ground.pitch) +
+      (side === 'left' ? ground.rise : 0) - .0002;
+    return {x, y, z, pitch: ground.pitch};
+  });
+  const targets = {waist_pitch: 0, waist_yaw: radians(settings.turn)};
+  // Intersect the two reachable ankle-height intervals for a shared pelvis.
+  const hipX = .025 - .38 * settings.crouch;
+  const hipLateral = sides.map((_, i) => d.hipWidth * (i ? -.5 : .5));
+  const upper = ankles.map((ankle, i) => ankle.z + Math.sqrt(Math.max(0,
+    (d.thigh + d.shin - .002) ** 2 - (ankle.x - hipX) ** 2 - (ankle.y - hipLateral[i]) ** 2)));
+  const hipZ = Math.min(...upper) - settings.crouch;
+  for (const [i, ankle] of ankles.entries()) {
+    const dx = ankle.x - hipX, dy = ankle.y - hipLateral[i], dz = hipZ - ankle.z;
+    const legPlane = Math.hypot(dy, dz);
+    const distance = Math.hypot(dx, legPlane);
+    const knee = Math.acos(clamp((distance ** 2 - d.thigh ** 2 - d.shin ** 2) /
+      (2 * d.thigh * d.shin), -1, 1));
+    if (dz <= 0 || distance > d.thigh + d.shin || knee > 2.32) {
+      return {feasible: false, reason: '固定脚位下，腿部关节无法同时触地。'};
+    }
+    const abduction = Math.atan2(dy, dz);
+    const hip = -Math.atan2(dx, legPlane) - Math.atan2(d.shin * Math.sin(knee), d.thigh + d.shin * Math.cos(knee));
+    // Decompose the foot's relative orientation in the ankle's Y-X-Z hinge order.
+    // The common leg plane tilts sideways, so a slope also needs a small yaw correction.
+    const backRoll = -abduction;
+    const anklePitch = Math.atan2(Math.sin(ankle.pitch), Math.cos(backRoll) * Math.cos(ankle.pitch)) - hip - knee;
+    const ankleRoll = Math.asin(Math.sin(backRoll) * Math.cos(ankle.pitch));
+    const ankleYaw = Math.atan2(Math.sin(backRoll) * Math.sin(ankle.pitch), Math.cos(backRoll));
+    if (Math.abs(hip) > 1.7 || Math.abs(abduction) > .55 || Math.abs(anklePitch) > 1.18 ||
+        Math.abs(ankleRoll) > .5 || Math.abs(ankleYaw) > .32) {
+      return {feasible: false, reason: '固定脚位下，髋关节或踝关节超出活动范围。'};
+    }
+    Object.assign(targets, {
+      [sides[i] + '_abduct']: abduction, [sides[i] + '_hip']: hip, [sides[i] + '_knee']: knee,
+      [sides[i] + '_ankle']: anklePitch, [sides[i] + '_roll']: ankleRoll, [sides[i] + '_yaw']: ankleYaw,
+    });
+  }
+  return {feasible: true, hip: [hipX, 0, hipZ], ankles, targets};
+}
+
+const gains = {
+  hip: [550, 30, 235], knee: [650, 36, 215],
+  abduct: [300, 23, 145], ankle: [320, 20, 175], roll: [220, 16, 115], yaw: [200, 13, 60],
+  waist_pitch: [430, 29, 150], waist_yaw: [300, 25, 125],
+};
+
+export function modelXML(settings, d, pose) {
+  const {scale, trunk, headScale, hipWidth, sole, thigh, shin, foot} = d;
+  const {pitch, rise} = terrainPose(settings);
+  const {halfLength, halfWidth, lateral} = stepPlatform;
+  const footZ = -sole + foot[2];
+  const legs = sides.map((side, i) => `
+    <body name="${side}_thigh" pos="0 ${hipWidth * (i ? -.5 : .5)} 0">
+      <joint name="${side}_abduct" axis="1 0 0" range="-.55 .55"/>
+      <joint name="${side}_hip" axis="0 1 0" range="-1.7 1.25"/>
+      <geom type="capsule" fromto="0 0 -.035 0 0 ${-thigh + .065}" size="${.075 * scale}" density="815"/>
+      <body name="${side}_shin" pos="0 0 ${-thigh}">
+        <joint name="${side}_knee" axis="0 1 0" range="0 2.32"/>
+        <geom type="capsule" fromto="0 0 -.04 0 0 ${-shin + .055}" size="${.052 * scale}" density="900"/>
+        <body name="${side}_foot" pos="0 0 ${-shin}">
+          <joint name="${side}_ankle" axis="0 1 0" range="-1.18 1.18"/>
+          <joint name="${side}_roll" axis="1 0 0" range="-.5 .5"/>
+          <joint name="${side}_yaw" axis="0 0 1" range="-.32 .32"/>
+          <geom name="${side}_sole" type="box" pos="${.052 * scale} 0 ${footZ}" size="${foot.join(' ')}" density="450"/>
+        </body>
+      </body>
+    </body>`).join('');
+  return `<mujoco model="fixed-foot standing">
+    <compiler angle="radian"/>
+    <option timestep="${timestep}" integrator="implicitfast" iterations="50" cone="elliptic"/>
+    <default>
+      <joint damping="1.2" armature=".014"/>
+      <geom friction="1.05 .02 .002" solref=".009 1" solimp=".97 .995 .002" contype="2" conaffinity="1"/>
+    </default>
+    <worldbody>
+      <geom name="ground" type="plane" size="2 2 .1" euler="0 ${pitch} 0" contype="1" conaffinity="2"/>
+      ${rise > 0 ? `<geom name="step" type="box" pos="0 ${lateral} ${rise / 2}" size="${halfLength} ${halfWidth} ${rise / 2}" contype="1" conaffinity="2"/>` : ''}
+      <body name="pelvis" pos="${pose.hip.join(' ')}">
+        <freejoint name="root"/>
+        <geom type="ellipsoid" size="${.11 * scale} ${hipWidth / 2 + .07 * scale} ${.095 * scale}" density="700"/>
+        <body name="torso" pos="0 0 ${.04 * trunk}">
+          <joint name="waist_pitch" axis="0 1 0" range="-.55 .75"/>
+          <joint name="waist_yaw" axis="0 0 1" range="-.62 .62"/>
+          <geom type="ellipsoid" pos="0 0 ${.49 * trunk}" size="${.123 * scale} ${.197 * scale} ${.48 * trunk}" density="690"/>
+          <geom name="head_collider" type="ellipsoid" pos="${.014 * headScale} 0 ${.96 * trunk + (headHeight - .126) * headScale}" size="${.092 * headScale} ${.087 * headScale} ${.126 * headScale}" density="790"/>
+          ${[-1, 1].map(sign => `<geom type="capsule" fromto="0 ${sign * .19 * scale} ${.88 * trunk} -.045 ${sign * .24 * scale} ${.10 * trunk}" size="${.038 * scale}" density="850"/>`).join('')}
+          <site name="neck" pos="0 0 ${.96 * trunk}" size=".007"/>
+        </body>
+        ${legs}
+      </body>
+    </worldbody>
+    <actuator>
+      ${Object.keys(pose.targets).map(name => {
+        const [kp, kv, limit] = gains[name] ?? gains[name.split('_')[1]];
+        return `<position name="${name}" joint="${name}" kp="${kp}" kv="${kv}" forcerange="${-limit} ${limit}"/>`;
+      }).join('')}
+    </actuator>
+  </mujoco>`;
+}

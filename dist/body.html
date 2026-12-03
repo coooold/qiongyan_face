@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在不同体型、站姿和地面上观察规则平衡控制。">
+  <title>身体平衡实验台 · GNM Head Studio</title>
+  <link rel="stylesheet" href="./body/body.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="返回 GNM 头雕工作台">
+      <span class="brand-icon" aria-hidden="true"></span> GNM Head Studio
+    </a>
+    <a class="back" href="./index.html">返回头雕工作台</a>
+  </header>
+  <main>
+    <div class="page-heading">
+      <h1>身体平衡实验台</h1>
+      <p>改变体型、站姿与地面，观察同一初始姿势下的 5 秒平衡对照。</p>
+    </div>
+    <div class="workspace">
+      <aside class="control-card" aria-label="实验设置">
+        <form id="settings">
+          <fieldset disabled>
+            <legend>体型</legend>
+            <div class="presets" aria-label="体型预设">
+              <button type="button" data-preset="default" aria-pressed="true">标准</button>
+              <button type="button" data-preset="compact" aria-pressed="false">短腿</button>
+              <button type="button" data-preset="tall" aria-pressed="false">长腿</button>
+            </div>
+            <label>身高 <output data-value="height"></output><input name="height" type="range" min="1.52" max="1.96" step=".01" value="1.74"></label>
+            <label>腿长比例 <output data-value="legRatio"></output><input name="legRatio" type="range" min=".44" max=".55" step=".01" value=".49"></label>
+            <label>躯干比例 <output data-value="torsoShare"></output><input name="torsoShare" type="range" min=".59" max=".69" step=".01" value=".64"></label>
+          </fieldset>
+          <fieldset disabled>
+            <legend>站姿</legend>
+            <label>双脚间距 <output data-value="width"></output><input name="width" type="range" min=".16" max=".44" step=".01" value=".23"></label>
+            <label>左脚前移 <output data-value="stagger"></output><input name="stagger" type="range" min="-.4" max=".4" step=".01" value="0"></label>
+            <label>下蹲深度 <output data-value="crouch"></output><input name="crouch" type="range" min="0" max=".30" step=".01" value=".06"></label>
+            <label>躯干转向 <output data-value="turn"></output><input name="turn" type="range" min="-30" max="30" value="0"></label>
+          </fieldset>
+          <fieldset disabled>
+            <legend>地面与扰动</legend>
+            <label class="select-label">地形
+              <select name="ground">
+                <option value="flat">平地</option>
+                <option value="ramp">斜坡</option>
+                <option value="step">左脚台阶</option>
+              </select>
+            </label>
+            <label id="slope-field" hidden>坡度 <output data-value="slope"></output><input name="slope" type="range" min="-20" max="20" value="8"></label>
+            <label id="step-field" hidden>台阶高度 <output data-value="step"></output><input name="step" type="range" min=".03" max=".30" step=".01" value=".12"></label>
+            <label>向前推力 <output data-value="push"></output><input name="push" type="range" min="0" max="260" step="5" value="90"></label>
+          </fieldset>
+        </form>
+      </aside>
+
+      <div class="experiment">
+        <section class="stage-card" aria-label="三维仿真">
+          <div class="stage-bar">
+            <div class="stage-label"><span aria-hidden="true"></span> <span id="stage-status">等待仿真启动</span></div>
+            <div class="view-controls" role="group" aria-label="镜头">
+              <button id="full" type="button" aria-pressed="true" disabled>全身</button>
+              <button id="close-up" type="button" aria-pressed="false" disabled>面部</button>
+            </div>
+          </div>
+          <div id="viewport" aria-label="身体三维视图">
+            <div id="notice" role="status">正在加载 MuJoCo 与 v36 头雕…</div>
+            <div class="stage-hint">拖动旋转 · 滚动缩放</div>
+          </div>
+          <div class="stage-actions">
+            <button id="compare" class="primary" type="button" disabled>运行开关对照</button>
+            <button id="reset" type="button" disabled>复位</button>
+            <label class="check"><input id="balance" type="checkbox" checked disabled role="switch"> 平衡介入</label>
+            <label class="check indicators"><input id="indicators" type="checkbox" checked disabled> 测量标记</label>
+          </div>
+        </section>
+
+        <details class="face-card">
+          <summary>头部与表情</summary>
+          <div class="face-controls" role="group" aria-label="头部与表情">
+            <label>转头 <output data-value="yaw">0°</output><input id="yaw" type="range" min="-50" max="50" value="0" disabled></label>
+            <label>抬低头 <output data-value="pitch">0°</output><input id="pitch" type="range" min="-24" max="32" value="0" disabled></label>
+            <label>微笑 <output data-value="smile">0%</output><input id="smile" type="range" min="0" max="100" value="0" disabled></label>
+            <button id="blink" type="button" disabled>眨眼</button>
+          </div>
+        </details>
+
+        <section class="results-card" aria-labelledby="results-heading">
+          <div class="results-header">
+            <h2 id="results-heading">平衡对照</h2>
+            <button id="export" type="button" disabled>下载仿真记录</button>
+          </div>
+          <p id="summary" class="summary" role="status">等待仿真启动</p>
+          <table>
+            <thead><tr><th scope="col">介入</th><th scope="col">结果</th><th scope="col">仿真时间</th><th scope="col">最大脚底滑移</th></tr></thead>
+            <tbody>
+              <tr id="on"><th scope="row">开启</th><td>待运行</td><td>—</td><td>—</td></tr>
+              <tr id="off"><th scope="row">关闭</th><td>待运行</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <dl class="measurements">
+            <div><dt><i class="com-key"></i>重心投影</dt><dd id="com">—</dd></div>
+            <div><dt><i class="contact-key"></i>左 / 右脚接触点</dt><dd id="contacts">—</dd></div>
+            <div><dt>左 / 右脚滑移</dt><dd id="slip">—</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="./body/app.js"></script>
+</body>
+</html>
