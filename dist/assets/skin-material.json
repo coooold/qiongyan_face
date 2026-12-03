@@ -1,0 +1,34 @@
+{
+  "cheekMedianRGB": [
+    210.0,
+    181.0,
+    178.0
+  ],
+  "neckMedianBefore": [
+    193.0,
+    166.0,
+    158.0
+  ],
+  "neckMedianAfter": [
+    211.0,
+    182.0,
+    179.0
+  ],
+  "changedTexels": 7060929,
+  "changedGutterTexels": 79815,
+  "cheekDonorCenterXY": [
+    2481,
+    1888
+  ],
+  "cheekDonorSidePixels": 158,
+  "asset": "skin-fair-neck.png",
+  "assetSha256": "4c69aa3b82320ad5d80e7f16629304868061fe6ab6691bb74d53b09b4b409aac",
+  "baselineTextureAsset": "skin-neck-chest.png",
+  "baselineTextureSha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+  "mappingGeometrySha256": "118008e4ad24ea154ef2831aeda0dee5e06e7c655a3697ba471f15818f1ccb33",
+  "changedMaskSha256": "4ea1ef8240fece29dac5b930a74a9228c5f82c991ba6ad050a71ee6a18c9b7b3",
+  "normalFile": "skin-micro-normal.png",
+  "roughnessFile": "skin-roughness.png",
+  "normalSha256": "5b33126736b6f65d7522eee4976c58870d7fd2b140c1e6392ffe0e7c6574e126",
+  "roughnessSha256": "466a9384399942bc90c2a4b7b9fc341fb426871b32650d76005177106ec629b7"
+}

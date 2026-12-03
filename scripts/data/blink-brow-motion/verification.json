@@ -1,0 +1,41 @@
+{
+  "modelRevision": "2026-12-03-perioral-shading-v34",
+  "nativeBrowCoreVertices": 366,
+  "browMaskSha256": "b6a45325d6c6f3957cce8f7bb195f49b6ed37878d90572f6a92368dd40fdd812",
+  "controls": "Calibrated front view, S2 browser geometry. Compare each blend at fixed other sliders with its own open-eye pose. All vertices influencing the visible eyebrow move together at L0/S1/S2. The peak translation per brow is 0.11 mm outward and 0.065 mm down.",
+  "samplesPercent": [
+    0,
+    8,
+    25,
+    50,
+    52,
+    70,
+    82,
+    88,
+    96,
+    100
+  ],
+  "maximumRigidTranslationErrorMm": {
+    "solo": 1.4430479221947899e-05,
+    "angry": 5.3307280678651534e-05,
+    "proud": 4.490020758409134e-05,
+    "mixed": 7.431304230214126e-05
+  },
+  "largestDifferenceToPriorFullBlinkLashRootMm": 0.0,
+  "medianBrowVerticalHalfContrastWidthPx": {
+    "open": 6.2,
+    "beforeFull": 10.45,
+    "afterHalf": 6.35,
+    "afterFull": 6.4
+  },
+  "measurement": "Half-contrast vertical width in 81 columns per brow, 512 px reference scale. Apparent width includes antialiasing.",
+  "mixedGlb": {
+    "smileClosed": 0.12829090909090907,
+    "anger": 0.259,
+    "pride": 0.1295,
+    "blink": 0.63,
+    "angerBrow": 0.44099999999999995,
+    "prideBrow": 0.22049999999999997
+  },
+  "assetChecks": "browser-export.json"
+}

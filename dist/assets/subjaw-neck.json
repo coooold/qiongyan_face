@@ -1,0 +1,26 @@
+{
+  "revision": "2026-12-03-subjaw-neck-v36",
+  "baseline": "2026-12-03-sternocleidomastoid-v35",
+  "changedNativeControls": 540,
+  "maximumMoveMm": 2.0395703613758087,
+  "mirrorDeltaErrorMm": 1.862645149230957e-06,
+  "nativeBindDeltaErrorMm": 0.0,
+  "maximumMirroredOutlineDifferencePx": 1.2022501039155031e-06,
+  "maximumAffectedS2MirrorErrorMm": 2.672095433808863e-06,
+  "screenshotScalePixelsPerMetre": 4121.645377525306,
+  "targetRows": [
+    267,
+    424
+  ],
+  "maximumInwardOutlineShiftPx": 7.667905978392355,
+  "targetRmsPxBeforeAfter": [
+    4.30026062712346,
+    0.024755496750896656
+  ],
+  "localNormalTurnRmsPerMetre": [
+    48.202511873326934,
+    46.53721533023801
+  ],
+  "nativeSha256": "118008e4ad24ea154ef2831aeda0dee5e06e7c655a3697ba471f15818f1ccb33",
+  "bindSha256": "afde854fc913bd7b8dd9957222f1a6ce0e7040bd18fd3ab0b99a4946e637e3b3"
+}

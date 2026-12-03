@@ -1,0 +1,51 @@
+{
+  "modelRevision": "2026-12-03-perioral-shading-v34",
+  "caps": {
+    "smileClosed": 0.55,
+    "anger": 0.8
+  },
+  "sampledSliderPercentages": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+  ],
+  "source": "Before and after production UI slider inputs; 17,821 native controls per sample, and independent decoding of browser-downloaded GLB morph POSITION accessors. Old smile/anger slider percentages are scaled by their new cap for comparison.",
+  "originalModuleSha256": "4c1be13e0c0d894379105d1947fb26fb86b592c0f0ef16967b62c1d7e0d21ca7",
+  "testedModuleSha256": "d37fc87bfaeca4d32a5682e4e83224675479f232947000f865c7db3ea9114ff1",
+  "nativeGeometrySha256": "ce36372b92390d55b22ca35d193400d971b1eac9f273913242123f21b8066fdd",
+  "inputGlbSha256": {
+    "old": "a73248c57e5ccd866b71738dca7e7f3af57395347a16f591117c85d7a9590259",
+    "new": "9e985783e03dc2d75630a48d12774b62f4d0cb98b78ebff50173dc865c477611"
+  },
+  "maximumNativeCoordinateDifferenceMetres": {
+    "smileClosed": 0,
+    "anger": 0,
+    "pride": 0,
+    "blink": 0
+  },
+  "maximumGlbPositionDeltaDifferenceMetres": {
+    "smileClosed": 2.4586915969870317e-08,
+    "anger": 4.1723251342816806e-08,
+    "pride": 0.0,
+    "blink": 0.0
+  },
+  "mixedUiSliders": {
+    "smileClosed": 1,
+    "anger": 1,
+    "pride": 0.7,
+    "blink": 0.65
+  },
+  "mixedGlbWeights": {
+    "smileClosed": 0.904969696969697,
+    "anger": 0.2333333333333333,
+    "pride": 0.1633333333333333,
+    "blink": 0.65
+  },
+  "playbackPeaksMatchStaticEndpoints": [
+    "smileClosed",
+    "anger"
+  ]
+}

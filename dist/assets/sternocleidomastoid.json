@@ -1,0 +1,10 @@
+{
+  "revision": "2026-12-03-sternocleidomastoid-v35",
+  "baseline": "2026-12-03-perioral-shading-v34",
+  "nativeSha256": "46d460a3414561f7ab4254e6829e49a08c9e03da19b13d945cd9e642b27a4efb",
+  "bindSha256": "5fca6d42082016e8fcea0d393552f2981bebb19a1eccf616a4d6e66dad4a78b6",
+  "changedNeutralControls": 1506,
+  "maximumNeutralMoveMm": 2.3917608066785596,
+  "turnPairs": 685,
+  "maximumActiveTurnReliefMm": 4.978601220707287
+}

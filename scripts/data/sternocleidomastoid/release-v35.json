@@ -1,0 +1,321 @@
+{
+  "revision": "2026-12-03-sternocleidomastoid-v35",
+  "baseline": "2026-12-03-perioral-shading-v34",
+  "nativeSha256": "46d460a3414561f7ab4254e6829e49a08c9e03da19b13d945cd9e642b27a4efb",
+  "bindSha256": "5fca6d42082016e8fcea0d393552f2981bebb19a1eccf616a4d6e66dad4a78b6",
+  "changedNeutralControls": 1506,
+  "maximumNeutralMoveMm": 2.3917608066785596,
+  "turnPairs": 685,
+  "maximumActiveTurnReliefMm": 4.978601220707287,
+  "anatomicalReference": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-head-and-neck/",
+  "comparison": "Same frontal browser camera, S2 clay and side lighting. Top row v34, bottom row v35.",
+  "anteriorMidlineRelief": {
+    "method": "Mean S2 front depth at the symmetry plane minus the mean front depth 12 mm either side, over y=150..185 mm in 1 mm steps.",
+    "v34v35Millimetres": [
+      6.921154580596725,
+      4.601889044320696
+    ]
+  },
+  "levels": {
+    "0": {
+      "affectedFaces": 3360,
+      "contactPoses": [
+        {
+          "pose": "-25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_-24",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_32",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        }
+      ],
+      "minAreaRatioLowerBoundOnOneDegreeYawChords": 0.6715406832885773
+    },
+    "1": {
+      "affectedFaces": 14772,
+      "contactPoses": [
+        {
+          "pose": "-25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_-24",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_32",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        }
+      ],
+      "minAreaRatioLowerBoundOnOneDegreeYawChords": 0.6781222303069442
+    },
+    "2": {
+      "affectedFaces": 61468,
+      "contactPoses": [
+        {
+          "pose": "-25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_-24",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_32",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        }
+      ],
+      "minAreaRatioLowerBoundOnOneDegreeYawChords": 0.6805277948144134
+    }
+  },
+  "maximumMirroredPoseDeltaErrorMm": 3.003425057343598e-05,
+  "browserExports": {
+    "neutral": {
+      "appliedHeadPoseDegrees": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "checks": 85,
+      "glbSha256": "6143ed876ce5fa19db7b59eb408fad6b0587deba2673b9d3cda233982ac1aca9",
+      "settingsSha256": "7bdd6c19a32355361611b5d18a10d1c5f2a8b0926268f3151c8f4818935c8cfc",
+      "maximumNeutralReconstructionErrorMetres": 2.9802322387695312e-08
+    },
+    "posed": {
+      "appliedHeadPoseDegrees": {
+        "yaw": 50,
+        "pitch": 0
+      },
+      "checks": 84,
+      "glbSha256": "e99b1c4d0f9d6c9336ec0a8203da603c188640bc5ffa4c3a923befa04e67afe4",
+      "settingsSha256": "68f359c9be2e50f76193892a9f8b34bef53136aa97b59243f1c95a5e71b21563",
+      "maximumNeutralReconstructionErrorMetres": 2.9802322387695312e-08
+    }
+  },
+  "sha256": {
+    "dist/app.js": "a0bf51bedbec1706bec0477516d1a70819462a09860c6d3f9c7dddea7a5268bf",
+    "dist/assets/blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "dist/assets/browser-export-audit-sternocleidomastoid.json": "d4df93f882b973472093253604cf470b3aa552031dd80f25ba6bab3f228e6ca0",
+    "dist/assets/eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797",
+    "dist/assets/eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "dist/assets/face-animation-symmetry-sternocleidomastoid.json": "fe3b6859724b2259e817006eed722943cf4ef3ce20bb006e28f4ab84073b116d",
+    "dist/assets/fitted-displacement.bin": "5fca6d42082016e8fcea0d393552f2981bebb19a1eccf616a4d6e66dad4a78b6",
+    "dist/assets/fitted-vertices.bin": "46d460a3414561f7ab4254e6829e49a08c9e03da19b13d945cd9e642b27a4efb",
+    "dist/assets/fitted.json": "432d90ca802200990eed0e625f9fdbb2f9fb1cd301c53074223db4cb553d66ff",
+    "dist/assets/skin-neck-chest.png": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "dist/assets/sternocleidomastoid.json": "3a4f74d94ca5c0f2b2a7c1bc1a3f47386300a7cca41ab828be201eb2d50021db",
+    "dist/index.html": "47d8f00a85c164143ad0050963eef770cfa8d63c83a913af848427435ba36780",
+    "dist/vendor/EyeAppearance.js": "87d840090c506ad40c7cc7c13a9ffe6eaa8c796585e4e35881faa6f22d13c0cc",
+    "dist/vendor/EyeCatchlight.js": "538f0933cc505cb5063b1e1df85fa024e8c95216d0b9b13df54c741d89318e5e",
+    "dist/vendor/EyeGaze.js": "8d9d2e061d38d9727d67712d607eb7c38e0eabbcbc64ca99affaf1e85e1f85c6",
+    "dist/vendor/EyelashGeometry.js": "d2cb4ebc5b48b6a5faf243c326a121ee6df82daca1401736cd5ee7d112e376d9",
+    "dist/vendor/GLTFExporter.js": "12fdca2ec588950e5f12938b1aeadfe42d45bce30f7718570197e26d47e3a157",
+    "dist/vendor/GNMModel.js": "4dad18f50026ce8e12964ca01324feac2be511687d19432b45c33d68af8dff6c",
+    "dist/vendor/HeadPose.js": "79b0c0b2b93cea86614bc0bf0fc7ee6e4e420d390f1006377d47cc33b88a3022",
+    "dist/vendor/ReferenceExpressions.js": "c5903722e58c0c6b69b1c4e547ce4d4819971e0c6382b1e4a8a6e4ddde708b5f",
+    "dist/vendor/RegionalSculpt.js": "1095aec987e8f6c757429433a84a6801aea068e600aa9de79c40f3706e72c229",
+    "dist/vendor/SoftwareRenderer.js": "93028e240b9225dbe0486b9f0dfc26e8383e898cfd0bd8e9801caab7cc8a95ad",
+    "dist/vendor/SubdivisionSurface.js": "d7f3984ba4a25ddd59bc5b45d5a34ff0e355441fc43896a9a256de46b22971f7",
+    "dist/vendor/SymmetricDeformation.js": "5fafb8ba49f5b6abfab8201cde7c1b6c8f786d280da6ec959bbba7d6aa0c4d20",
+    "scripts/audit_sternocleidomastoid.py": "f6860914c1f905fb8b546009ea6c38bad9cdb4b639b06824005f44858860cbb0",
+    "scripts/data/sternocleidomastoid/baseline-v34/fitted-displacement.bin": "26bfa468835c74c47d43fc4fc883aed1a4ec5638258a70ff6b3ba3bb66a97b58",
+    "scripts/data/sternocleidomastoid/baseline-v34/fitted-vertices.bin": "ce36372b92390d55b22ca35d193400d971b1eac9f273913242123f21b8066fdd",
+    "scripts/data/sternocleidomastoid/baseline-v34/fitted.json": "9c0ac200726b564df755c0def083c3b9628d9c9540fe9017099f0d9e4b5e58ed",
+    "scripts/data/sternocleidomastoid/neck-turn.jpg": "5cea666fe18bdc19e03b6b6fed94582edc6393d2a95b74aa0473c8ce8acaa164",
+    "scripts/data/sternocleidomastoid/turned-browser-audit.json": "f54962f04b29fc3b19aa05d361fe8439bd6cf10816f3d37258be8ee55439dfb6",
+    "scripts/refine_sternocleidomastoid.py": "d61d632effc6cac0993f634cf8f059b1c38bc80cd72b6068468c5e30be1a6a8c",
+    "scripts/test_head_tracking.mjs": "21f1634e16496ec0efc525c8b48d4bb151e669f2e7c076926836602e16f08180"
+  }
+}

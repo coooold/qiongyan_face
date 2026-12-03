@@ -1,18 +1,26 @@
 # 开发与复现工具
 
-当前发布模型为 **v31**。网页启动、开发环境、缓存生成和几何约束见 [AGENTS.md](../AGENTS.md)。`dist/` 是实际网页源码与资产目录，启动网页不需要运行拟合脚本。
+当前发布模型为 **v36**。网页启动、开发环境、缓存生成和几何约束见 [AGENTS.md](../AGENTS.md)。`dist/` 是实际网页源码与资产目录，启动网页不需要运行拟合脚本。
 
 本次源码整理保留当前模型、v18 的必要冻结输入、当前局部求解器，以及通用关键点/GNM 参数反求工具。旧试验候选、重复截图和无依赖的历史流水线已裁剪；文件名里的旧版本号有时表示仍被导入的共享算法，并不代表整套旧流水线仍可重跑。
 
 ## GIF 参考表情
 
+表情滑杆以当前形态端点为 100%。微笑端点为原闭唇微笑的 55%，愤怒端点为原愤怒的 80%。导出 GLB 的微笑与愤怒形态使用同一上限。网页保留已保存的滑杆百分比，并按当前端点重放。[网页滑杆、循环峰值与 GLB 端点对照](data/reference-strength/verification.json)
+
 表情面板的微笑、愤怒和自豪使用同一套中立网格。闭唇微笑的增量以米为单位，按 native 控制点存储在 `dist/assets/reference-smile.bin`。在已有细分、GNM 数组缓存及三角形相交检查器的离线环境中，安装 `osqp==1.1.3` 后运行 `python scripts/fit_reference_smile.py`，即可将复算结果写入 `.work/reference-expressions/`。冻结输入保存口周的目标位置以及 GNM 运行时与落盘中立坐标之间的舍入差。
 
 眉眼动作和共享区域限幅在 `dist/vendor/ReferenceExpressions.js`。愤怒使用连续帧中下压的主眉线。自豪使用较轻的嘴角上提和下睑抬起。[参考帧与网页峰值对照](data/reference-expressions/comparison.jpg)
 
+眨眼使用 GNM 双侧闭眼、原睑缘修正及 `dist/assets/reference-blink-rim.bin` 中的对称几何增量。增量以米为单位，按 native 控制点存储，随眨眼权重在头型滑杆之前应用。拟合采样随睑缘移动的眼线，排除留在原位的断线。闭眼时用中立曲面上的同一批点约束卧蚕的高度和位置。用 `scripts/export_face_detail_runtime_v18.mjs` 导出九态基线后，运行 `python scripts/audit_blink_rim.py --runtime <导出目录>` 可复核。[侧光白模与肤色对照](data/blink-rim-motion/comparison.jpg) · [曲面点追踪](data/blink-rim-motion/ridge-tracking.json) · [逐帧图像误差](data/blink-rim-motion/image-metrics.json) · [浏览器导出](data/blink-rim-motion/browser-export.json)
+
+眨眼时，眉带采用同一平移量。`scripts/build_blink_brow_mask.py` 通过三级曲面的可见表面和细分权重确定眉带，沿网格平滑过渡到周围皮肤，并保护睫毛根部。GLB 的 `angerBrow`、`prideBrow` 权重补回闭眼时两种表情的眉部位移。[眉形对照](data/blink-brow-motion/comparison.jpg) · [组合及位移核验](data/blink-brow-motion/verification.json)
+
 ## 中分披发
 
-毛发模块用 74 条头皮绑定曲线驱动 466 片发片和 10,264 根有直径、向发梢渐细的发丝。四张参考图用于拟合发际线、轮廓和局部发流。运行时材质从发丝切线、光源及视线方向计算毛鳞片反射、内部反射和逆光透射。参考照模式使用四盏在相机坐标中标定的摄影灯，其余模式读取场景灯。发束覆盖深度参与遮蔽计算。细发在 WebGL 和 Canvas 中均按投影直径计算像素覆盖率。WebGL 逐片元着色，Canvas 在顶点求光后插值。[四种灯光的网页截图](data/center-part-fibers/lighting.jpg)
+毛发模块用 74 条头皮绑定曲线驱动 466 片发片和 11,207 根有直径、向发梢渐细的发丝。四张参考图用于拟合发际线、轮廓和局部发流。肩侧散发中有四束沿正面照片描出中心线，梳理曲线保存它们相对主体发束的毫米偏移。运行时材质从发丝切线、光源及视线方向计算毛鳞片反射、内部反射和逆光透射。参考照模式使用在相机坐标中标定的轮廓光和四个侧前方发光点，其余模式读取场景灯。发束覆盖深度参与遮蔽计算。细发在 WebGL 和 Canvas 中均按投影直径计算像素覆盖率。WebGL 逐片元着色，Canvas 在顶点求光后插值。[四种灯光的网页截图](data/center-part-drape/lighting.jpg)
+
+其中 6,880 根可见边缘发丝独立绑定原生头皮三角形。发根前 12 毫米按实际曲线和直径生成局部密度场，配合随引导束更新的发量密度场，计算头皮接触阴影和沿光向的透射。发片边缘使用渐变覆盖率，实体发束先写深度，再合成边缘和细丝。六个视角的开关恢复、同灯光前后对照和风场测试见[发根过渡核验](data/groom-root-contact/verification.json)。
 
 引导曲线梳理与模拟的分工参考 Houdini 和 Unreal 的 Groom 工作流。光学实现采用适合实时计算的反射与透射近似。[Houdini 梳理](https://www.sidefx.com/docs/houdini/fur/index.html) · [Unreal 毛发物理](https://dev.epicgames.com/documentation/en-us/unreal-engine/hair-physics-in-unreal-engine---overview) · [PBRT 毛发散射](https://pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair)
 
@@ -25,7 +33,27 @@ node scripts/export_hair_guides.mjs .work/hair/bound.json --bound .work/hair/cen
 python scripts/bake_hair_flow.py sheet.png --surface .work/hair/bound.json --out .work/hair/center-part-comb.bin
 ```
 
-启动网页后，可用 `python scripts/audit_hair_preview.py --photo sheet.png --out .work/hair/webgl` 复测。使用 `--browser` 指定 Chromium，使用 `--software` 测试 Canvas。几何校准保存在 `data/center-part-fibers/outline-cage.json`，单位为毫米。发流资产保存两侧各 65 × 65 个有符号曲线偏移。照片误差按四个拟合视角的 512 × 512 图块计算，发流误差取共同毛发掩码内纹理清晰处的方向夹角。开关恢复检查六个视角的原始 RGBA 缓冲。换灯测试记录最亮 10% 毛发区域的重心和重叠率，独立细丝测试记录亚像素发丝在七个位置与两个角度下的连续性。[验证记录](data/center-part-fibers/verification.json)
+启动网页后，可用 `python scripts/audit_hair_preview.py --photo sheet.png --out .work/hair/webgl` 复测。使用 `--browser` 指定 Chromium，使用 `--software` 测试 Canvas。几何校准保存在 `data/center-part-drape/outline-cage.json`，单位为毫米。发流资产保存两侧各 65 × 65 个有符号曲线偏移。照片误差按四个拟合视角的 512 × 512 图块计算，发流误差取共同毛发掩码内纹理清晰处的方向夹角。披发外缘另外记录固定照片范围内的灰度误差，包含细发及其间的白色间隙。开关恢复检查六个视角的原始 RGBA 缓冲。换灯测试记录最亮 10% 毛发区域的重心和重叠率，独立细丝测试记录亚像素发丝在七个位置与两个角度下的连续性。[验证记录](data/center-part-drape/verification.json)
+
+## v36 下颌后方颈侧轮廓
+
+运行 `python scripts/refine_subjaw_neck.py`，从冻结的 v35 在 `.work/subjaw-neck/candidate/` 重建本轮资产。测量相机与原图边缘采样保存在 `data/subjaw-neck/outline-view.json`。求解器按扫描行找出完整 S2 网格的最外侧交点，对镜像控制点施加等量内收，并核对对侧外轮廓。头姿核验使用 `python scripts/audit_sternocleidomastoid.py --baseline scripts/data/subjaw-neck/baseline-v35 --out .work/subjaw-neck/geometry`。[白模与叠加图](data/subjaw-neck/outline-comparison.png) · [核验记录](data/subjaw-neck/release-v36.json)
+
+## v35 胸锁乳突肌与转头
+
+准备细分缓存后运行 `python scripts/refine_sternocleidomastoid.py`，从冻结的 v34 在 `.work/scm-turn/candidate/` 重建中立网格、bind 和配对的转头修正。肌腹沿中立颈面定义，偏航角控制收紧程度。运行 `node scripts/test_head_tracking.mjs` 检查收缩方向、肩部锚点和 UV 接缝。完成相交检查器的准备后，`python scripts/audit_sternocleidomastoid.py` 可复核当前 v35 资产的左右镜像、三级细分接触以及逐度转头采样间线性插值的三角形面积下界。[白模侧光对照](data/sternocleidomastoid/neck-turn.jpg) · [核验记录](data/sternocleidomastoid/release-v35.json)
+
+## v34 唇周明暗过渡
+
+准备细分缓存、光栅后端和三角形相交检查器后，运行 `python scripts/refine_perioral_shading.py`。默认从冻结的 v33 复算到 `.work/perioral-shading/candidate/`。脚本固定内口环、闭唇线和鼻底，对两侧可见唇周皮肤施加配对的深度修正。[肤色与白模对照](data/perioral-shading/perioral-comparison.png) · [核验记录](data/perioral-shading/release-v34.json)
+
+## v33 面颊与后颈侧光修整
+
+准备细分缓存、光栅后端和三角形相交检查器后，在仓库根目录运行 `python scripts/refine_profile_shading.py`。脚本从冻结的 v32 生成 `.work/profile-shading/candidate/`，核对 native 与 bind 增量、变动曲面的镜像误差、三级网格接触与六个视角的外轮廓。[白模侧光对照](data/profile-shading/left-profile-comparison.png) · [核验记录](data/profile-shading/release-v33.json)
+
+## v32 左前颈部轮廓
+
+准备细分缓存后，在仓库根目录运行 `python scripts/refine_oblique_neck.py`。输出位于 `.work/oblique-neck/candidate/`，输入为冻结的 v31。左前照片偶数行用于拟合，奇数行用于同图复核。右前镜像相机用于核对最终外缘。[验收记录](data/oblique-neck/release-v32.json)
 
 ## v31 双侧侧颈与后颈
 

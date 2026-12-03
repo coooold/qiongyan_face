@@ -20,6 +20,7 @@ export class SymmetricDeformation {
     this.weights=Float32Array.from(weights);
     this.centerIndices=Uint32Array.from(centerIndices);
     this.centerWeights=Float32Array.from(centerWeights);
+    this.planeXMetres=specification.planeXMetres;
     this.nativeVertexCount=model.numVertices;
     this.renderVertexCount=model.numRenderVertices;
     this.uvSource=model.uvSource;

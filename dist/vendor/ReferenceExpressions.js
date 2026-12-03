@@ -17,19 +17,41 @@ const handles={
     [47,[18,11,16],[0,1.1,.2]],
   ],
 };
-export const referenceNames=Object.keys(handles);
+export const referenceNames=[...Object.keys(handles),'blink'];
+const browSources={angerBrow:'anger',prideBrow:'pride'};
+export const referenceMorphNames=[...referenceNames,...Object.keys(browSources)];
+export const referenceStrengthCaps=Object.freeze({smileClosed:.55,anger:.80});
 const prideCornerLift=.32;
 
-export function mixReferenceWeights(values){
+export function mixReferenceWeights(values,expressionPhase=1,blinkPhase=1){
   const unit=key=>Number.isFinite(values?.[key])?Math.max(0,Math.min(1,values[key])):0;
-  const anger=unit('anger'),pride=unit('pride');
-  const upperTotal=Math.max(1,anger+pride);
-  const prideWeight=pride/upperTotal;
+  const anger=unit('anger'),pride=unit('pride'),blink=unit('blink')*blinkPhase;
+  const upperTotal=Math.max(1,anger*referenceStrengthCaps.anger+pride);
+  const prideWeight=pride/upperTotal*expressionPhase;
+  // Reserve the closing lids for the blink and retain pride's mouth lift
+  // through the shared smile target as its eye movement fades.
+  const prideInSmileUnits=prideCornerLift/referenceStrengthCaps.smileClosed;
+  const mouthWeight=unit('smileClosed')*(1-prideInSmileUnits*pride/upperTotal)*expressionPhase;
+  const angerWeight=anger/upperTotal*expressionPhase;
   return {
-    smileClosed:unit('smileClosed')*(1-prideCornerLift*prideWeight),
-    anger:anger/upperTotal,
-    pride:prideWeight,
+    smileClosed:mouthWeight+prideInSmileUnits*prideWeight*blink,
+    anger:angerWeight*(1-blink),
+    pride:prideWeight*(1-blink),
+    blink,
+    angerBrow:angerWeight*blink,
+    prideBrow:prideWeight*blink,
   };
+}
+
+// 07_blink.gif. Closure follows the moving lash roots and exposed aperture,
+// excluding the disconnected eyeliner above them. Times are frame ends in ms.
+const blinkFrames=[
+  [1100,0],[1130,.08],[1160,.70],[1190,.88],[1250,1],
+  [1280,.96],[1320,.82],[1360,.52],[1400,.08],[1440,0],
+];
+export function blinkWeightAt(elapsed){
+  const t=elapsed%1440;
+  return blinkFrames.find(([end])=>t<end)[1];
 }
 
 // Frames 0 and 9 hold for 350 and 420 ms. Each intervening GIF frame
@@ -44,17 +66,31 @@ export function referenceWeightAt(elapsed){
 }
 
 export class ReferenceExpressions {
-  constructor(sculpt,rest,closedSmile){
+  constructor(sculpt,rest,closedSmile,strengthCaps=referenceStrengthCaps){
     if(closedSmile.length!==3*sculpt.model.numVertices)throw new Error('微笑形态与头雕拓扑不匹配');
     this.sculpt=sculpt;
     this.rest=rest;
     this.closedSmile=closedSmile;
+    this.strengthCaps=strengthCaps;
     this.landmarks=new Float32Array(sculpt.model.landmarkIndices.length);
     sculpt.model.computeLandmarks(rest,this.landmarks);
     this.fields=new Map();
   }
 
   build(name){
+    // Eyelid contributions fade as a blink closes. Restore the complementary
+    // part of the posed brow so the blink only translates its existing shape.
+    if(Object.hasOwn(browSources,name)){
+      const field=new Float32Array(this.rest.length);
+      this.apply(field,browSources[name],1);
+      for(let i=0;i<field.length/3;i++){
+        const src=this.sculpt.model.uvSource?.[i]??i;
+        const weight=Math.abs(this.browMask[src])/127;
+        for(let axis=0;axis<3;axis++)field[i*3+axis]*=weight;
+      }
+      this.fields.set(name,field);
+      return field;
+    }
     const {model,canonical,delta,plane}=this.sculpt;
     this.sculpt.updateCoordinates(this.rest);
     delta.fill(0);
@@ -90,6 +126,7 @@ export class ReferenceExpressions {
   apply(out,name,weight){
     if(!weight)return;
     const field=this.fields.get(name)??this.build(name);
-    for(let j=0;j<out.length;j++)out[j]+=weight*field[j];
+    const strength=weight*(this.strengthCaps[name]??1);
+    for(let j=0;j<out.length;j++)out[j]+=strength*field[j];
   }
 }

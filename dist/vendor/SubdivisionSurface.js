@@ -278,6 +278,13 @@ export class SubdivisionSurface {
     const output = out || new Float32Array(topology.vertexCount * itemSize);
     if (output.length !== topology.vertexCount * itemSize) throw new RangeError('Render attribute buffer has wrong length.');
     const mapping = topology.renderToVertex;
+    if (itemSize === 3) {
+      for (let i = 0, dst = 0; i < mapping.length; i++, dst += 3) {
+        const src = mapping[i] * 3;
+        output[dst] = values[src]; output[dst + 1] = values[src + 1]; output[dst + 2] = values[src + 2];
+      }
+      return output;
+    }
     for (let i = 0; i < mapping.length; i++) {
       const dst = i * itemSize, src = mapping[i] * itemSize;
       for (let c = 0; c < itemSize; c++) output[dst + c] = values[src + c];
@@ -308,8 +315,10 @@ export class SubdivisionSurface {
       normals[c] += nx; normals[c + 1] += ny; normals[c + 2] += nz;
     }
     for (let i = 0; i < normals.length; i += 3) {
-      const length = Math.hypot(normals[i], normals[i + 1], normals[i + 2]);
-      if (length > 1e-20) { normals[i] /= length; normals[i + 1] /= length; normals[i + 2] /= length; }
+      const x = normals[i], y = normals[i + 1], z = normals[i + 2];
+      // Squared Float32 components fit in the Number exponent range.
+      const length = Math.sqrt(x * x + y * y + z * z);
+      if (length > 1e-20) { normals[i] = x / length; normals[i + 1] = y / length; normals[i + 2] = z / length; }
     }
     const output = out || new Float32Array(mapping.length * 3);
     for (let i = 0; i < mapping.length; i++) {

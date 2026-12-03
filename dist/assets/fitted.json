@@ -811,12 +811,12 @@
     }
   ],
   "displacementFile": "fitted-displacement.bin",
-  "textureFile": "skin-neck-chest.png",
+  "textureFile": "skin-fair-neck.png",
   "eyeTextureFile": "eye-reference-v16.png",
   "eyeAppearanceFile": "eye-appearance-v16.json",
   "blinkCorrectiveFile": "blink-clearance-corrective-v18.bin",
   "blinkCorrectiveMetadataFile": "blink-clearance-corrective-v18.json",
-  "modelRevision": "2026-12-03-neck-fairing-v31",
+  "modelRevision": "2026-12-03-subjaw-neck-v36",
   "historicalComparisons": [
     {
       "revision": "v2",
@@ -35943,60 +35943,85 @@
     "sourceSha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
     "effectiveReferenceSha256": "c0ab9ad6d6fb34937f177daef918f5e4e492b250898e594cd427461e960b4a86"
   },
-  "faceSymmetryFile": "face-animation-symmetry-neck-fairing.json",
+  "faceSymmetryFile": "face-animation-symmetry-subjaw-neck.json",
   "appearanceHistoryPointers": {
     "appearanceComparisonFile": "face-appearance-audit-v13.json",
     "textureValidationFile": "face-appearance-audit-v13.json",
     "eyeAppearanceComparisonFile": "eye-refinement-report-v12.json"
   },
   "textureMetadataFile": "neck-chest.json",
-  "textureValidationFile": "neck-chest.json",
-  "appearanceComparisonFile": "neck-chest.json",
-  "browserValidationFile": "browser-export-audit-neck-fairing.json",
-  "comparisonFile": "neck-fairing.json",
+  "textureValidationFile": "skin-material.json",
+  "appearanceComparisonFile": "skin-material.json",
+  "browserValidationFile": "browser-export-audit-skin-material.json",
+  "comparisonFile": "subjaw-neck.json",
   "profileFitMetricsFile": "eye-position-report-v18.json",
   "eyeAppearanceComparisonFile": "sclera-appearance-v16.json",
-  "fitMethod": "Bilateral lateral and posterior neck fairing on the v30 surface; preserve the calibrated lower frontal neck contour and other protected surfaces.",
-  "accuracy": "Local normal-turn RMS, photo-held-out frontal contour rows, profile drift, full mesh silhouette changes and three-level contact checks.",
+  "fitMethod": "Paired local silhouette fairing on the v35 lateral neck.",
+  "accuracy": "Measured against the registered screenshot and a tangent-matched local neck contour.",
   "geometryMeasurementProvenance": {
-    "baselineModelRevision": "2026-12-03-cheek-perioral-v30",
-    "currentReport": "neck-fairing.json",
+    "baselineModelRevision": "2026-12-03-sternocleidomastoid-v35",
+    "currentReport": "subjaw-neck.json",
     "referenceCamerasUnchanged": true
   },
   "skinAppearanceProvenance": {
-    "asset": "skin-neck-chest.png",
-    "assetSha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
-    "baselineTextureAsset": "skin-postauricular.png",
-    "baselineTextureSha256": "ada5f8fb896d6b5210c80f591532b16aa09038eaddd346fd2d14f56d0fa4fdbf",
-    "mappingGeometrySha256": "ef6948e86f09e2f586becce5e9da96823d413159fb078a7e8053046c06cc068a",
-    "changedTexels": 2327208,
-    "changedMaskSha256": "2a83a111f7ca2f3c4a320060b5480a83b111d39b7d2c53d38d7118e091bd9ee5"
+    "cheekMedianRGB": [
+      210.0,
+      181.0,
+      178.0
+    ],
+    "neckMedianBefore": [
+      193.0,
+      166.0,
+      158.0
+    ],
+    "neckMedianAfter": [
+      211.0,
+      182.0,
+      179.0
+    ],
+    "changedTexels": 7060929,
+    "changedGutterTexels": 79815,
+    "cheekDonorCenterXY": [
+      2481,
+      1888
+    ],
+    "cheekDonorSidePixels": 158,
+    "asset": "skin-fair-neck.png",
+    "assetSha256": "4c69aa3b82320ad5d80e7f16629304868061fe6ab6691bb74d53b09b4b409aac",
+    "baselineTextureAsset": "skin-neck-chest.png",
+    "baselineTextureSha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "mappingGeometrySha256": "118008e4ad24ea154ef2831aeda0dee5e06e7c655a3697ba471f15818f1ccb33",
+    "changedMaskSha256": "4ea1ef8240fece29dac5b930a74a9228c5f82c991ba6ad050a71ee6a18c9b7b3",
+    "normalFile": "skin-micro-normal.png",
+    "roughnessFile": "skin-roughness.png",
+    "normalSha256": "5b33126736b6f65d7522eee4976c58870d7fd2b140c1e6392ffe0e7c6574e126",
+    "roughnessSha256": "466a9384399942bc90c2a4b7b9fc341fb426871b32650d76005177106ec629b7"
   },
   "preservedRefinements": {
-    "baselineModelRevision": "2026-12-03-cheek-perioral-v30",
-    "baselineReport": "cheek-perioral.json",
+    "baselineModelRevision": "2026-12-03-sternocleidomastoid-v35",
+    "baselineReport": "sternocleidomastoid.json",
     "mouthRingsPreserved": true,
     "outerNoseAndNeckPreserved": false,
     "noseAperturesPreserved": true
   },
   "headRefinement": {
-    "version": 31,
+    "version": 36,
     "status": "geometry-verified",
-    "modelRevision": "2026-12-03-neck-fairing-v31",
-    "geometrySha256": "93686b72295f6b210bed67eff04234d0858adcac4fabd130bbc198e6e3b052a9",
-    "bindSha256": "706f2409f3ae096fd6ddfe9aea216373de3460c7bb824af4b00cf5eb3e6572f6",
-    "textureSha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "modelRevision": "2026-12-03-subjaw-neck-v36",
+    "geometrySha256": "118008e4ad24ea154ef2831aeda0dee5e06e7c655a3697ba471f15818f1ccb33",
+    "bindSha256": "afde854fc913bd7b8dd9957222f1a6ce0e7040bd18fd3ab0b99a4946e637e3b3",
+    "textureSha256": "4c69aa3b82320ad5d80e7f16629304868061fe6ab6691bb74d53b09b4b409aac",
     "eyeTextureHashes": {
       "eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
       "eye-studio-v16.png": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
       "eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797"
     },
     "blinkCorrectiveSha256": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
-    "faceSymmetrySha256": "1a4a141386264941c83a2095f30de94e838d21bb5e4922ed3c0047496830e33e",
+    "faceSymmetrySha256": "1dedc8081d3d8be06e1f52a38a892f6fb643923d9c0eac66927ad1a06fda67de",
     "geometryRefinementInNativeAndBind": true,
     "wholeImagePixelIdentity": false,
     "independentRightViewsUsed": false,
-    "geometryReport": "neck-fairing.json",
-    "browserReport": "browser-export-audit-neck-fairing.json"
+    "geometryReport": "subjaw-neck.json",
+    "browserReport": "browser-export-audit-skin-material.json"
   }
 }

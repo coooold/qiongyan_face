@@ -1,0 +1,307 @@
+{
+  "model": "2026-12-03-sternocleidomastoid-v35",
+  "alignment": {
+    "nonEyeECC": 0.9953447527040499,
+    "affine512": [
+      [
+        1.0018031597137451,
+        0.006177437491714954,
+        -2.616574287414551
+      ],
+      [
+        0.0015024570748209953,
+        0.9938310980796814,
+        1.1694903373718262
+      ]
+    ]
+  },
+  "peak512": {
+    "originalSoftware": {
+      "eyeRgbMae": 22.570965963896928,
+      "medianRimDistancePx": 1.6000000000000003,
+      "rimDistance95Px": 3.3,
+      "medianWidthPx": 4.4,
+      "targetWidthPx": 4.5
+    },
+    "calibratedSoftware": {
+      "eyeRgbMae": 1.6838225161912637,
+      "medianRimDistancePx": 0.15000000000000036,
+      "rimDistance95Px": 0.40000000000000036,
+      "medianWidthPx": 4.4,
+      "targetWidthPx": 4.5
+    },
+    "calibratedWebGL": {
+      "eyeRgbMae": 1.6902301226402094,
+      "medianRimDistancePx": 0.1499999999999999,
+      "rimDistance95Px": 0.4025000000000002,
+      "medianWidthPx": 4.45,
+      "targetWidthPx": 4.5
+    }
+  },
+  "originalGifTimingComparison": [
+    {
+      "frame": 0,
+      "blink": 0,
+      "rgbMaeVsOriginalGif": 14.887074548711588
+    },
+    {
+      "frame": 1,
+      "blink": 0.08,
+      "rgbMaeVsOriginalGif": 15.149097423177622
+    },
+    {
+      "frame": 2,
+      "blink": 0.7,
+      "rgbMaeVsOriginalGif": 17.30480914978641
+    },
+    {
+      "frame": 3,
+      "blink": 0.88,
+      "rgbMaeVsOriginalGif": 16.300124018189333
+    },
+    {
+      "frame": 4,
+      "blink": 1,
+      "rgbMaeVsOriginalGif": 16.245624913876256
+    },
+    {
+      "frame": 5,
+      "blink": 0.96,
+      "rgbMaeVsOriginalGif": 16.121193330577373
+    },
+    {
+      "frame": 6,
+      "blink": 0.82,
+      "rgbMaeVsOriginalGif": 16.955973542786275
+    },
+    {
+      "frame": 7,
+      "blink": 0.52,
+      "rgbMaeVsOriginalGif": 16.737357034587294
+    },
+    {
+      "frame": 8,
+      "blink": 0.08,
+      "rgbMaeVsOriginalGif": 14.932478985806807
+    },
+    {
+      "frame": 9,
+      "blink": 0,
+      "rgbMaeVsOriginalGif": 13.811423453217582
+    }
+  ],
+  "clayBridgeHalfFullReopened": {
+    "before": [
+      {
+        "peakChannelDifference": 9,
+        "rgbMae": 1.5104166666666667
+      },
+      {
+        "peakChannelDifference": 17,
+        "rgbMae": 2.898533950617284
+      },
+      {
+        "peakChannelDifference": 0,
+        "rgbMae": 0.0
+      }
+    ],
+    "after": [
+      {
+        "peakChannelDifference": 0,
+        "rgbMae": 0.0
+      },
+      {
+        "peakChannelDifference": 0,
+        "rgbMae": 0.0
+      },
+      {
+        "peakChannelDifference": 0,
+        "rgbMae": 0.0
+      }
+    ],
+    "webGL": [
+      {
+        "peakChannelDifference": 0,
+        "rgbMae": 0.0
+      },
+      {
+        "peakChannelDifference": 0,
+        "rgbMae": 0.0
+      },
+      {
+        "peakChannelDifference": 0,
+        "rgbMae": 0.0
+      }
+    ]
+  },
+  "hair": {
+    "rows": [
+      {
+        "weight": 0,
+        "guideErrorM": 0,
+        "meshErrorM": 0,
+        "vertexCount": 563912,
+        "fits": 0,
+        "activeFor": 0
+      },
+      {
+        "weight": 0.08,
+        "guideErrorM": 0,
+        "meshErrorM": 0,
+        "vertexCount": 563912,
+        "fits": 0,
+        "activeFor": 0
+      },
+      {
+        "weight": 0.5,
+        "guideErrorM": 0,
+        "meshErrorM": 0,
+        "vertexCount": 563912,
+        "fits": 0,
+        "activeFor": 0
+      },
+      {
+        "weight": 1,
+        "guideErrorM": 0,
+        "meshErrorM": 0,
+        "vertexCount": 563912,
+        "fits": 0,
+        "activeFor": 0
+      },
+      {
+        "weight": 0.7,
+        "guideErrorM": 0,
+        "meshErrorM": 0,
+        "vertexCount": 563912,
+        "fits": 0,
+        "activeFor": 0
+      },
+      {
+        "weight": 0,
+        "guideErrorM": 0,
+        "meshErrorM": 0,
+        "vertexCount": 563912,
+        "fits": 0,
+        "activeFor": 0
+      }
+    ],
+    "lengthEdit": {
+      "guideErrorM": 0.02188618254286874,
+      "meshErrorM": 0.021829597651958466,
+      "vertexCount": 563912,
+      "fits": 1,
+      "activeFor": 2.9333333333333336
+    }
+  },
+  "neutralRgbIdentical": true,
+  "closedGlobePixels": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+  },
+  "bridgeS2": {
+    "faces": 5895,
+    "maxVertexMm": 0.0,
+    "maxFaceNormalDegrees": 0.0
+  },
+  "clearance": [
+    {
+      "file": "native0.bin",
+      "rootClearanceMm": 0.5086576145247462,
+      "fiberClearanceMm": 0.9661799079468125
+    },
+    {
+      "file": "gaze0_-36_0.bin",
+      "rootClearanceMm": 0.9954184407456879,
+      "fiberClearanceMm": 1.4373251030760925
+    },
+    {
+      "file": "gaze0_0_-24.bin",
+      "rootClearanceMm": 0.8035610162871049,
+      "fiberClearanceMm": 1.0519055245872544
+    },
+    {
+      "file": "gaze0_0_7.bin",
+      "rootClearanceMm": 0.35037412698027404,
+      "fiberClearanceMm": 0.7987678327181502
+    },
+    {
+      "file": "gaze0_36_0.bin",
+      "rootClearanceMm": 0.9954132384866476,
+      "fiberClearanceMm": 1.4373208977100094
+    },
+    {
+      "file": "native10.bin",
+      "rootClearanceMm": 1.480035411568048,
+      "fiberClearanceMm": 2.0129027231703818
+    },
+    {
+      "file": "gaze10_-36_0.bin",
+      "rootClearanceMm": 1.7640226903369167,
+      "fiberClearanceMm": 2.3526099668834677
+    },
+    {
+      "file": "gaze10_0_-24.bin",
+      "rootClearanceMm": 1.7202543427285026,
+      "fiberClearanceMm": 2.176463867510303
+    },
+    {
+      "file": "gaze10_0_7.bin",
+      "rootClearanceMm": 1.8364184823828344,
+      "fiberClearanceMm": 2.364679091103661
+    },
+    {
+      "file": "gaze10_36_0.bin",
+      "rootClearanceMm": 1.7640197249071676,
+      "fiberClearanceMm": 2.3526050632383666
+    },
+    {
+      "file": "native4.bin",
+      "rootClearanceMm": 4.517765315778161,
+      "fiberClearanceMm": 4.773893010385222
+    },
+    {
+      "file": "gaze4_-36_0.bin",
+      "rootClearanceMm": 4.517438216691206,
+      "fiberClearanceMm": 4.773302138400312
+    },
+    {
+      "file": "gaze4_0_-24.bin",
+      "rootClearanceMm": 3.3474604592085426,
+      "fiberClearanceMm": 3.6285935944813663
+    },
+    {
+      "file": "gaze4_0_7.bin",
+      "rootClearanceMm": 4.5595703731102635,
+      "fiberClearanceMm": 4.8151582874119
+    },
+    {
+      "file": "gaze4_36_0.bin",
+      "rootClearanceMm": 4.517458742444997,
+      "fiberClearanceMm": 4.773329269675414
+    }
+  ],
+  "closedGlbExactSkin": true,
+  "sha256": {
+    "scripts\\data\\approved-blink\\approved.png": "ffc79b106de8cdcdb284cbc21408003e6de7359b9e52c1756b531710040c6891",
+    "gifs\\07_blink.gif": "f907f4cfb5b17c5e9a704e3d086a1cdc089736f3926902281b0d05963b612908",
+    "dist\\assets\\fitted.json": "432d90ca802200990eed0e625f9fdbb2f9fb1cd301c53074223db4cb553d66ff",
+    "dist\\assets\\fitted-vertices.bin": "46d460a3414561f7ab4254e6829e49a08c9e03da19b13d945cd9e642b27a4efb",
+    "dist\\assets\\fitted-displacement.bin": "5fca6d42082016e8fcea0d393552f2981bebb19a1eccf616a4d6e66dad4a78b6",
+    "dist\\assets\\skin-neck-chest.png": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "dist\\assets\\blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "dist\\assets\\face-animation-symmetry-sternocleidomastoid.json": "fe3b6859724b2259e817006eed722943cf4ef3ce20bb006e28f4ab84073b116d",
+    "dist\\assets\\reference-blink-rim.bin": "73e7d06eb1e688ed12ca445a9626ae9de96993adfdf7196f75103342c45d121f",
+    "dist\\assets\\reference-brow-mask.bin": "b6a45325d6c6f3957cce8f7bb195f49b6ed37878d90572f6a92368dd40fdd812",
+    "dist\\assets\\blink-closed-lids.json": "83583211c50eb80778c9cbfa663b96cd70729e61d69f08657a190b37ca35578d",
+    "dist\\assets\\blink-closed-lid-0.png": "f48367720e68a845e038e94ed45cda0ad23393fe27a2da819510fb6b2425f491",
+    "dist\\assets\\blink-closed-lid-1.png": "5734e51e89baa15565f4ddf2d3c35067bba27b67e95d779c24260c400188a041",
+    "dist\\app.js": "ab167404e47cb7e70eec2270ccefb81d97c91ebfec64647023703ab174b47c8d",
+    "dist\\vendor\\BlinkAppearance.js": "fe083214d2456211fbff447af632243b7e1b78162897306837ec87fb98b84a6a",
+    "dist\\vendor\\EyelashGeometry.js": "4459917bf4d1b3208ce862819632ac0ccc313a9b11c98f4ba5f3d30d9a2fdb40",
+    "dist\\vendor\\SymmetricDeformation.js": "40a069166512739be29f61838bcf98a463d725088a98dfa08cd0b61328e7cb74",
+    "dist\\vendor\\SoftwareRenderer.js": "f4672f6fb87f1f3f26364ca1e0ee94c830ecf845996f59988b5b02e7f75452c9",
+    "dist\\vendor\\HairGroom.js": "4a62137510db55dc1a8d6f2df642ad782f9cbfc0ec2cd46d3f737706a1476e41",
+    "dist\\vendor\\HairSystem.js": "97e07eac241a18670839dbda2c98dea2adbeeb67aac7476a7a2203c76ea6979f"
+  }
+}

@@ -1,8 +1,9 @@
 import * as THREE from './three.module.js';
+import {densityIntegralGLSL} from './HairDensity.js';
 
 // Dark eumelanin-rich fibers. Reflection at the cuticle is nearly neutral;
 // the longer paths inside the cortex contribute wavelength-dependent radiance.
-const pigment=[.0093,.0083,.0093], internal=[.0081,.0074,.0087], transmission=[.0234,.0216,.0234];
+const pigment=[.0115,.0103,.0113], internal=[.0126,.0106,.0113], transmission=[.0259,.0233,.0241];
 const glsl=v=>'vec3('+v.join(',')+')';
 
 // Approximate the reference photographs with a portrait rig. Lights
@@ -11,12 +12,13 @@ const glsl=v=>'vec3('+v.join(',')+')';
 // Positions in meters relative to the cranium. Radiance is linear RGB at that origin.
 const portraitOrigin=new THREE.Vector3(0,.309,.031);
 const portraitLamps=[
-  {position:[0.00113,0.16814,-0.73262],radiance:[1.93450,1.89938,1.62077]},
-  {position:[1.72714,0.96735,0.45724],radiance:[0.36503,0.34346,0.38808]},
-  {position:[0.15254,0.17786,-0.02994],radiance:[0.68073,0.68681,0.79860]},
-  {position:[0.06107,0.07116,0.31281],radiance:[0.07540,0.07540,0.07540]}
+  {position:[.00113,.16814,-.73262],radiance:[1.6450,1.6451,1.5431]},
+  {position:[.22,.19,.15],radiance:[.0866,.0788,.0919]},
+  {position:[.22,.105,.31],radiance:[.1973,.1897,.2280]},
+  {position:[.22,.105,.04],radiance:[.1063,.0952,.1042]},
+  {position:[.10,.105,.04],radiance:[.1137,.1122,.1454]}
 ];
-const portraitAmbient=1.11882;
+const portraitAmbient=1.22151;
 
 function evaluateLamp(direction,intensity){
   return `{
@@ -26,9 +28,22 @@ function evaluateLamp(direction,intensity){
         float wrap=clamp(.28+.72*nl,0.0,1.0);
         float tl=dot(T,L);
         float cortex=sqrt(max(0.0,1.0-tl*tl));
+        float tv=clamp(dot(T,V),-1.0,1.0);
+        float viewAcross=sqrt(max(0.0,1.0-tv*tv));
+        // Azimuth around the fiber, independent of the card's normal.
+        float azimuth=clamp((dot(L,V)-tl*tv)/max(.0001,cortex*viewAcross),-1.0,1.0);
+        float forward=.5*(1.0-azimuth);
+        float cosDifference=sqrt(max(.0001,.5*(1.0+tl*tv+cortex*viewAcross)));
+        // Refraction shortens the transverse angle inside the cortex.
+        // Beer absorption increases with the oblique internal path length.
+        float insideCos=sqrt(1.0-(1.0-cosDifference*cosDifference)/(1.55*1.55));
+        vec3 oblique=exp(-vec3(2.4,2.7,2.5)*(1.0/insideCos-1.0));
         float rootLight=.52+.48*smoothstep(.006,.14,t);
-        float mask=rootLight*smoothstep(-.20,.76,nh)*clamp(.25+.75*nl,0.0,1.0);
-        float tilt=.073+.055*clump+.024*fiber;
+        float surfaceMask=smoothstep(-.20,.76,nh)*clamp(.25+.75*nl,0.0,1.0);
+        // A bundle presents a distribution of cylinder normals to the light.
+        float fiberMask=cortex*sqrt(max(0.0,1.0-forward));
+        float mask=rootLight*mix(surfaceMask,fiberMask,.124);
+        float tilt=.083+.062*clump+.027*fiber;
         // Schlick approximation for the air/cuticle interface (IOR ~1.55).
         float fresnel=.046+.954*pow(1.0-clamp(dot(L,H),0.0,1.0),5.0);
         float longitudinal=th-tilt*nh;
@@ -37,35 +52,68 @@ function evaluateLamp(direction,intensity){
         // Integrate the local angular footprint to suppress subpixel shimmer.
         float slope=.074*sin(6.28318*(s*92.0+.32*sin(31.0*s+5.0*t)))+.025*fiber;
         float offset=longitudinal-slope*nh;
-        float variance=0.002741+pow(fwidth(offset),2.0)/12.0;
+        float variance=mix(.00355,.00869,clump)+pow(fwidth(offset),2.0)/12.0;
         float narrow=sqrt(.0035/variance)*exp(-.5*offset*offset/variance);
-        float R=fresnel*(.43*broad+2.22*narrow);
+        float R=fresnel*(.70*broad+1.53*narrow);
+        #ifdef HAIR_FILAMENT
+          // The visible arc of an isolated cylinder still reflects at grazing
+          // incidence, even when the supporting lock faces away from the lamp.
+          mask=max(mask,.54*rootLight*cortex*sqrt(max(.015,1.0-forward)));
+        #endif
         float internalOffset=th+.18*nh;
-        float TRT=exp(-48.0*internalOffset*internalOffset);
+        float TRT=exp(-48.0*internalOffset*internalOffset)*(.35+.65*(1.0-forward));
         // Light entering the back of a packed lock crosses its bulk. A
         // silhouette fiber presents a shorter chord to the same source.
         float chord=max(0.0,-nl);
         float through=exp(-1.8*chord*chord*(.22+.78*clamp(vDepth*3500.0,0.0,1.0)));
-        float TT=pow(max(0.0,-dot(L,V)),3.0)*cortex*through;
+        float TT=forward*forward*forward*cortex*through*exp(-3.0*(tl+tv)*(tl+tv));
         vec3 scatter=absorption*wrap*(.28+.72*cortex)
-          + mask*(mix(.96,1.48,clump)*R+dye*${glsl(internal)}*TRT)
-          + ${glsl(transmission)}*TT*(1.0-wrap);
+          + mask*(mix(.96,1.48,clump)*R+dye*${glsl(internal)}*TRT*oblique*oblique)
+          + ${glsl(transmission)}*oblique*TT*(1.0-wrap);
         float visibility=exp(-150.0*vDepth/(.22+abs(nl)));
+        #ifdef HAIR_DENSITY
+          vec3 direction=normalize(mat3(viewToGroom)*L)/densitySize;
+          float opticalDepth=${densityIntegralGLSL()};
+          visibility=exp(-96.0*vDepth/(.30+abs(nl))-.69*opticalDepth);
+        #endif
         outgoingLight+=flux*scatter*visibility;
       }`;
 }
 
-export function hairMaterial(portrait,filament){
+export function hairMaterial(portrait,filament,density=null,edge=false){
   const mat=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.56,
-    transparent:filament,depthWrite:!filament});
+    transparent:filament||edge,depthWrite:!(filament||edge)});
   mat.forceSinglePass=true;
   mat.userData.portraitLighting=portrait;
+  if(edge)mat.defines.HAIR_EDGE=1;
+  if(density){
+    mat.defines.HAIR_DENSITY=1;
+    mat.userData.density=density;
+    mat.userData.viewToGroom=new THREE.Matrix4();
+  }
   if(filament){
     mat.defines.HAIR_FILAMENT=1;
     mat.userData.viewportHeight={value:1};
   }
   mat.onBeforeCompile=shader=>{
     shader.uniforms.portraitLighting=portrait;
+    if(edge||filament){
+      shader.vertexShader='attribute float rootCoverage; varying float vCoverage;\n'+shader.vertexShader;
+      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n vCoverage=rootCoverage;');
+      shader.fragmentShader='varying float vCoverage;\n'+shader.fragmentShader;
+    }
+    if(density){
+      shader.uniforms.hairDensity={value:density.texture};
+      shader.uniforms.densityOrigin={value:density.origin};
+      shader.uniforms.densitySize={value:density.size};
+      shader.uniforms.densityCell=density.cellUniform;
+      shader.uniforms.viewToGroom={value:mat.userData.viewToGroom};
+      shader.vertexShader='varying vec3 groomPosition;\n'+shader.vertexShader;
+      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n groomPosition=position;');
+      shader.fragmentShader='uniform highp sampler3D hairDensity; uniform vec3 densityOrigin,densitySize; uniform float densityCell; uniform mat4 viewToGroom; varying vec3 groomPosition;\n'+shader.fragmentShader;
+    }
     shader.vertexShader='varying vec3 portraitPosition; attribute vec3 fiberTangent; attribute float fiberDepth; varying vec3 vFiber; varying vec2 vComb; varying float vDepth;\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\n portraitPosition=mat3(modelViewMatrix)*(position-vec3(0.,.309,.031)); vFiber=mat3(modelViewMatrix)*fiberTangent; vComb=vec2(uv.x,1.0-uv.y); vDepth=fiberDepth;');
@@ -87,9 +135,15 @@ export function hairMaterial(portrait,filament){
     shader.fragmentShader='varying vec3 portraitPosition; uniform bool portraitLighting; varying vec3 vFiber; varying vec2 vComb; varying float vDepth;\n'+shader.fragmentShader;
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 T=normalize(vFiber), V=geometryViewDir;
+      #ifdef HAIR_EDGE
+        diffuseColor.a=vCoverage;
+      #endif
+      #ifdef HAIR_DENSITY
+        vec3 coord=(groomPosition-densityOrigin)/(densitySize*densityCell);
+      #endif
       #ifdef HAIR_FILAMENT
         normal=normalize(V-T*dot(V,T)+.00001*normal);
-        diffuseColor.a=clamp(min(2.0*vFiberFootprint.y,vFiberFootprint.y+.5-abs(vFiberFootprint.x)),0.0,1.0);
+        diffuseColor.a=vCoverage*clamp(min(2.0*vFiberFootprint.y,vFiberFootprint.y+.5-abs(vFiberFootprint.x)),0.0,1.0);
       #endif
       float s=vComb.x, t=vComb.y;
       float phase=6.28318*(s*360.0+.65*sin(s*39.0+7.0*t)+.30*sin(s*117.0-9.0*t));
@@ -99,7 +153,7 @@ export function hairMaterial(portrait,filament){
       // Exposed outer fibers lose more pigment towards their older ends.
       float tipLightening=1.0+(.39+.76*clump)*smoothstep(.46,.95,t);
       vec3 absorption=${glsl(pigment)}*dye*tipLightening;
-      float skyVisibility=exp(-200.0*vDepth);
+      float skyVisibility=exp(-245.0*vDepth);
       outgoingLight=skyVisibility*absorption*reflectedLight.indirectDiffuse/max(diffuseColor.rgb,vec3(.01));
       if(portraitLighting){
         outgoingLight=skyVisibility*absorption*${portraitAmbient};
@@ -119,7 +173,7 @@ export function hairMaterial(portrait,filament){
   };
   // Canvas uses the same lobe parameters and actual light half-vectors. It
   // interpolates vertex radiance in its existing depth-buffered rasterizer.
-  mat.userData.softwareColors=softwareColors;
+  mat.userData.prepareFiberColors=prepareFiberColors;
   return mat;
 }
 
@@ -144,11 +198,15 @@ export function prepareSoftwareFibers(pairs,mesh,camera,mvp,screen,normals,width
   return edges;
 }
 
-function softwareColors(mesh,worldNormals,frame,camera){
+function prepareFiberColors(mesh,worldNormals,frame,camera){
   const geometry=mesh.geometry, tangent=geometry.attributes.fiberTangent.array;
   const tint=geometry.attributes.color.array,uv=geometry.attributes.uv.array,m=mesh.matrixWorld.elements;
   const depth=geometry.attributes.fiberDepth.array;
+  const density=mesh.material[0].userData.density;
+  const inverseWorld=density?new THREE.Matrix4().copy(mesh.matrixWorld).invert().elements:null;
   const out=mesh.userData.fiberRadiance??=new Float32Array(tangent.length);
+  const shaded=mesh.userData.shadedFibers??=new Uint8Array(tangent.length/3);
+  shaded.fill(0);
   const {eye}=frame;
   let {ambient,hemi,lights}=frame;
   const portrait=mesh.material[0].userData.portraitLighting.value;
@@ -161,11 +219,17 @@ function softwareColors(mesh,worldNormals,frame,camera){
       const light=new THREE.Vector3(...position);
       const distanceSquared=light.lengthSq();
       light.applyMatrix3(rotation).add(origin);
-      return {x:light.x,y:light.y,z:light.z,r:radiance[0],g:radiance[1],b:radiance[2],intensity:.43*distanceSquared};
+      return {x:light.x,y:light.y,z:light.z,r:radiance[0],g:radiance[1],b:radiance[2],intensity:distanceSquared};
     });
   }
   const positions=geometry.attributes.position.array;
-  for(let k=0;k<tangent.length;k+=3){
+  const radii=geometry.attributes.fiberRadius?.array;
+  function shadeVertex(vertex){
+    // Ribbon edges are raster support for the same centerline sample.
+    if(radii?.[vertex]>0)vertex--;
+    if(shaded[vertex])return;
+    shaded[vertex]=1;
+    const k=vertex*3;
     const x=tangent[k],y=tangent[k+1],z=tangent[k+2];
     const tx=m[0]*x+m[4]*y+m[8]*z, ty=m[1]*x+m[5]*y+m[9]*z,tz=m[2]*x+m[6]*y+m[10]*z;
     let nx=worldNormals[k],ny=worldNormals[k+1],nz=worldNormals[k+2];
@@ -181,8 +245,11 @@ function softwareColors(mesh,worldNormals,frame,camera){
       g+=pigment[1]*albedo*h.intensity*(h.ground.g+(h.sky.g-h.ground.g)*w);
       b+=pigment[2]*albedo*h.intensity*(h.ground.b+(h.sky.b-h.ground.b)*w);
     }
-    const skyVisibility=Math.exp(-200*depth[k/3]);
+    const skyVisibility=Math.exp(-245*depth[k/3]);
     r*=skyVisibility;g*=skyVisibility;b*=skyVisibility;
+    const gx=density?(positions[k]-density.origin.x)/density.cell-.5:0;
+    const gy=density?(positions[k+1]-density.origin.y)/density.cell-.5:0;
+    const gz=density?(positions[k+2]-density.origin.z)/density.cell-.5:0;
     for(const l of lights){
       let lx=l.x,ly=l.y,lz=l.z,hx=l.hx,hy=l.hy,hz=l.hz,intensity=l.intensity;
       if(portrait){
@@ -197,25 +264,43 @@ function softwareColors(mesh,worldNormals,frame,camera){
         hx*=invH;hy*=invH;hz*=invH;
       }
       const nh=nx*hx+ny*hy+nz*hz,nl=nx*lx+ny*ly+nz*lz,th=tx*hx+ty*hy+tz*hz;
-      const wrap=Math.max(0,.28+.72*nl),cortex=Math.sqrt(Math.max(0,1-(tx*lx+ty*ly+tz*lz)**2));
-      const mask=rootLight*THREE.MathUtils.smoothstep(nh,-.2,.76)*Math.max(0,.25+.75*nl);
-      const tilt=.073+.055*clump;
+      const tl=tx*lx+ty*ly+tz*lz,tv=Math.max(-1,Math.min(1,tx*eye.x+ty*eye.y+tz*eye.z));
+      const wrap=Math.max(0,.28+.72*nl),cortex=Math.sqrt(Math.max(0,1-tl*tl));
+      const viewAcross=Math.sqrt(Math.max(0,1-tv*tv)),lv=lx*eye.x+ly*eye.y+lz*eye.z;
+      const azimuth=THREE.MathUtils.clamp((lv-tl*tv)/Math.max(.0001,cortex*viewAcross),-1,1);
+      const forward=.5*(1-azimuth),cos2=Math.max(.0001,.5*(1+tl*tv+cortex*viewAcross));
+      const path=1/Math.sqrt(1-(1-cos2)/(1.55*1.55))-1;
+      const ar=Math.exp(-2.4*path),ag=Math.exp(-2.7*path),ab=Math.exp(-2.5*path);
+      const surfaceMask=THREE.MathUtils.smoothstep(nh,-.2,.76)*Math.max(0,.25+.75*nl);
+      let mask=rootLight*(.876*surfaceMask+.124*cortex*Math.sqrt(1-forward));
+      if(radii?.[k/3]<0)mask=Math.max(mask,.54*rootLight*cortex*Math.sqrt(Math.max(.015,1-forward)));
+      const tilt=.083+.062*clump;
       const fresnel=.046+.954*(1-Math.min(1,Math.max(0,lx*hx+ly*hy+lz*hz)))**5;
       const longitudinal=th-tilt*nh;
       const broad=Math.exp(-(18+12*clump)*longitudinal*longitudinal);
       const slope=.074*Math.sin(2*Math.PI*(s*92+.32*Math.sin(31*s+5*t)));
-      const narrow=1.13001*Math.exp(-.5*(longitudinal-slope*nh)**2/0.002741);
-      const R=(.96+.52*clump)*fresnel*(.43*broad+2.22*narrow),TRT=dye*Math.exp(-48*(th+.18*nh)**2);
+      const variance=.00355+.00514*clump;
+      const narrow=Math.sqrt(.0035/variance)*Math.exp(-.5*(longitudinal-slope*nh)**2/variance);
+      const R=(.96+.52*clump)*fresnel*(.70*broad+1.53*narrow);
+      const TRT=dye*Math.exp(-48*(th+.18*nh)**2)*(.35+.65*(1-forward));
       const chord=Math.max(0,-nl);
       const through=Math.exp(-1.8*chord*chord*(.22+.78*Math.min(1,depth[k/3]*3500)));
-      const TT=through*Math.max(0,-(lx*eye.x+ly*eye.y+lz*eye.z))**3*cortex*(1-wrap);
-      const strength=intensity/.43*Math.exp(-150*depth[k/3]/(.22+Math.abs(nl)));
+      const TT=through*forward**3*cortex*(1-wrap)*Math.exp(-3*(tl+tv)**2);
+      let opticalDepth=150*depth[k/3]/(.22+Math.abs(nl));
+      if(density){
+        const inv=inverseWorld;
+        const dx=inv[0]*lx+inv[4]*ly+inv[8]*lz,dy=inv[1]*lx+inv[5]*ly+inv[9]*lz,dz=inv[2]*lx+inv[6]*ly+inv[10]*lz;
+        const norm=1/Math.max(1e-8,Math.sqrt(dx*dx+dy*dy+dz*dz));
+        opticalDepth=96*depth[k/3]/(.30+Math.abs(nl))+.69*density.opticalDepth(gx,gy,gz,dx*norm,dy*norm,dz*norm);
+      }
+      const strength=intensity*Math.exp(-opticalDepth);
       const base=albedo*wrap*(.28+.72*cortex);
-      r+=l.r*strength*(pigment[0]*base+mask*(R+internal[0]*TRT)+transmission[0]*TT);
-      g+=l.g*strength*(pigment[1]*base+mask*(R+internal[1]*TRT)+transmission[1]*TT);
-      b+=l.b*strength*(pigment[2]*base+mask*(R+internal[2]*TRT)+transmission[2]*TT);
+      r+=l.r*strength*(pigment[0]*base+mask*(R+internal[0]*TRT*ar*ar)+transmission[0]*TT*ar);
+      g+=l.g*strength*(pigment[1]*base+mask*(R+internal[1]*TRT*ag*ag)+transmission[1]*TT*ag);
+      b+=l.b*strength*(pigment[2]*base+mask*(R+internal[2]*TRT*ab*ab)+transmission[2]*TT*ab);
     }
     out[k]=r;out[k+1]=g;out[k+2]=b;
+    if(radii?.[vertex]<0){out[k+3]=r;out[k+4]=g;out[k+5]=b;}
   }
-  return out;
+  return {colors:out,shadeVertex};
 }

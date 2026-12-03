@@ -1,0 +1,37 @@
+{
+  "neutral": {
+    "sectionCount": 145,
+    "medianReliefMm": 0.9754151278695802,
+    "medianScreenDownPx": 0.0,
+    "maximumScreenDownPx": 0.0,
+    "minimumAnatomicalRiseMm": 0.0
+  },
+  "previousFull": {
+    "sectionCount": 145,
+    "medianReliefMm": 0.26104189804785016,
+    "medianScreenDownPx": -2.7178495691128433,
+    "maximumScreenDownPx": 0.24042709478050028,
+    "minimumAnatomicalRiseMm": 0.24634482904295485
+  },
+  "current0": {
+    "sectionCount": 145,
+    "medianReliefMm": 0.9754151278695802,
+    "medianScreenDownPx": 0.0,
+    "maximumScreenDownPx": 0.0,
+    "minimumAnatomicalRiseMm": 0.0
+  },
+  "current50": {
+    "sectionCount": 145,
+    "medianReliefMm": 0.9732286278529706,
+    "medianScreenDownPx": -0.2723450616509808,
+    "maximumScreenDownPx": -0.054691313721150436,
+    "minimumAnatomicalRiseMm": 0.164208749277861
+  },
+  "current100": {
+    "sectionCount": 145,
+    "medianReliefMm": 0.8934618344242723,
+    "medianScreenDownPx": -0.5447148465704572,
+    "maximumScreenDownPx": -0.10939975318416373,
+    "minimumAnatomicalRiseMm": 0.32842903001850665
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "perFrameHeldOutRgbMae": [
+    {
+      "frame": 0,
+      "before": 17.024900962082626,
+      "after": 17.024900962082626
+    },
+    {
+      "frame": 1,
+      "before": 17.22379826635146,
+      "after": 16.90011820330969
+    },
+    {
+      "frame": 2,
+      "before": 34.16922773837668,
+      "after": 20.85756501182033
+    },
+    {
+      "frame": 3,
+      "before": 39.99231678486998,
+      "after": 19.715721040189127
+    },
+    {
+      "frame": 4,
+      "before": 43.632584712371944,
+      "after": 20.607762017336487
+    },
+    {
+      "frame": 5,
+      "before": 41.89913317572892,
+      "after": 19.6968085106383
+    },
+    {
+      "frame": 6,
+      "before": 37.50078802206462,
+      "after": 20.169621749408982
+    },
+    {
+      "frame": 7,
+      "before": 27.06540583136328,
+      "after": 21.349487785658
+    },
+    {
+      "frame": 8,
+      "before": 16.94739952718676,
+      "after": 16.578014184397162
+    },
+    {
+      "frame": 9,
+      "before": 15.603659686851538,
+      "after": 15.603659686851538
+    }
+  ],
+  "meanBefore": 29.10592147072478,
+  "meanAfter": 18.85036591516922,
+  "movingLinerWidthAtPeak": {
+    "reference": {
+      "medianPixels": 5.2,
+      "minPixels": 3.5,
+      "maxPixels": 6.300000000000001
+    },
+    "delivered": {
+      "medianPixels": 4.3,
+      "minPixels": 2.7,
+      "maxPixels": 4.9
+    }
+  },
+  "measurement": "Mean absolute 8-bit RGB channel error at 512 px source scale in both eye boxes, using alternate five-pixel columns withheld from the image fit. Excludes the two fixed detached wing masks during motion. Equal weight per frame. Width is the half-contrast width of the connected moving dark band at 64 columns excluding the outer tips."
+}

@@ -7,7 +7,7 @@
 - 这是基于 Google GNM Head 3.0 的无发头雕工作台，采用原生 JavaScript、Three.js 和静态资源，无前端框架构建步骤。
 - `dist/` 同时是可直接编辑的网页源码和可部署目录；不要因为目录名称而把它当作可删除的构建缓存。
 - 本仓库是清理后的当前开发源码。历史文件按实际依赖保留，范围见 `SOURCE_SCOPE.md`；不要按版本号删除仍被使用的输入。
-- 当前模型为 `2026-12-03-neck-fairing-v31`，双侧侧颈与后颈的局部修整见 `scripts/data/neck-fairing/release-v31.json`。双侧面颊、耳前颊面与口周衔接的局部修整见 `scripts/data/cheek-perioral/release-v30.json`。正面颈侧轮廓见 `scripts/data/front-neck/release-v29.json`。v28 撤销 v23 的鼻孔前移，局部修圆孔缘，见 `scripts/data/rounded-nostril/release-v28.json`。前颈至胸口侧影见 `scripts/data/neck-profile/release-v27.json`。颈根与上胸修整见 `scripts/data/neck-chest/release-v26.json`。耳下轮廓和侧颈修整以 `scripts/data/v24/release-v24.json` 为准。鼻孔后缘修整记录在 `scripts/data/posterior-nostril/release-v23.json`。鼻部 v21 与耳颈 v22 的记录分别位于 `scripts/data/v21/` 和 `scripts/data/v22/`。
+- 当前模型为 `2026-12-03-subjaw-neck-v36`，下颌后方颈侧外轮廓与镜像核验见 `scripts/data/subjaw-neck/release-v36.json`。v35 胸锁乳突肌位置、转头形变和浏览器导出核验见 `scripts/data/sternocleidomastoid/release-v35.json`。v34 唇周曲面、闭唇线与表情核验见 `scripts/data/perioral-shading/release-v34.json`。v33 面颊与后颈的侧光修整和镜像核验见 `scripts/data/profile-shading/release-v33.json`。v32 左前图颈部轮廓与镜像核验见 `scripts/data/oblique-neck/release-v32.json`。v31 的双侧侧颈与后颈的局部修整见 `scripts/data/neck-fairing/release-v31.json`。双侧面颊、耳前颊面与口周衔接的局部修整见 `scripts/data/cheek-perioral/release-v30.json`。正面颈侧轮廓见 `scripts/data/front-neck/release-v29.json`。v28 撤销 v23 的鼻孔前移，局部修圆孔缘，见 `scripts/data/rounded-nostril/release-v28.json`。前颈至胸口侧影见 `scripts/data/neck-profile/release-v27.json`。颈根与上胸修整见 `scripts/data/neck-chest/release-v26.json`。耳下轮廓和侧颈修整以 `scripts/data/v24/release-v24.json` 为准。鼻孔后缘修整记录在 `scripts/data/posterior-nostril/release-v23.json`。鼻部 v21 与耳颈 v22 的记录分别位于 `scripts/data/v21/` 和 `scripts/data/v22/`。
 - `package.json` 的版本是项目元数据，不是模型修订号。旧脚本和旧报告中的 v1–v17 记录属于历史状态。
 - 没有本次需求时，不重新拟合身份、基础表情、相机或全头形状；从当前已验收模型开始局部修改。
 
@@ -51,9 +51,10 @@ python3 -m http.server 8080 --directory dist
 6. **保护拓扑、组件与 UV。** 原生模型有 17,821 个控制点；最高 S2 为 283,198 个 welded 顶点、565,184 个头部三角面。渲染顶点包含 UV 副本，不能混用 render 与 welded 索引。
 7. **眼球整体变换。** 每眼两层共 771 个 native 点及其显示副本共同刚性移动/旋转，保留层间关系、虹膜尺度和瞳孔设置。不要只移动虹膜贴片。
 8. **眼睑与睫毛跟随一致。** 睫毛绑定到实际眼睑表面。眼位变化后检查闭眼公式对虹膜中心的依赖；不要把眼内后壁的射线间隙当成向前鼓起的修正量。
-9. **视线保持现有耦合限制。** 水平 ±28°、上 18°、下 22°及斜向/会聚限制由 `EyeGaze.js` 统一处理。追视采用短暂停留后快速眼跳，不改回每帧即时指向或持续慢速拖尾。
+9. **视线保持睑裂与会聚限制。** 眼球水平 ±36°、上 7°、下 24°，大角度侧看时俯仰范围向下偏移。镜头跟随使用独立的椭圆范围，水平 ±42°、上 42°、下 30°，由 `EyeGaze.js` 统一处理。追视采用短暂停留后快速眼跳，不改回每帧即时指向或持续慢速拖尾。
 10. **鼻部默认保护。** v18 的鼻背、鼻尖和鼻翼外轮廓保持固定；鼻孔造型与鼻下根部过渡是分别限定的修改域。后续没有相关需求时不要扩大到鼻子主体。
 11. **贴图按真实 UV 支持修改。** 保存实际像素差异掩码，核对材质归属；范围外像素保持原样。两套眼部贴图、嘴环和耳根有各自保护域，不能靠图像矩形框替代曲面归属。
+12. **头眼协同追视。** 手动头姿与追视时的实际头姿分别保存。颈根和头部使用当前身份的 GNM 关节及原生镜像权重。头部跟随以胸像坐标检测镜头，头眼协同范围为水平 ±84°、上 54°、下 46°，目光在当前头部坐标中补偿剩余角度。
 
 ## 5. 并行开发与候选管理
 

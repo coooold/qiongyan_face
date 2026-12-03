@@ -1,0 +1,91 @@
+{
+  "modelRevision": "2026-12-03-perioral-shading-v34",
+  "gifSha256": "f907f4cfb5b17c5e9a704e3d086a1cdc089736f3926902281b0d05963b612908",
+  "sourceResolution": [
+    512,
+    512
+  ],
+  "frameDurationMs": [
+    1100,
+    30,
+    30,
+    30,
+    60,
+    30,
+    40,
+    40,
+    40,
+    40
+  ],
+  "weights": [
+    0,
+    0.08,
+    0.7,
+    0.88,
+    1,
+    0.96,
+    0.82,
+    0.52,
+    0.08,
+    0
+  ],
+  "fit": "The moving lid margins, attached dark-band center and width were registered to the fixed frontal camera. A symmetric native-space field reshapes the lids and restores the neutral infraorbital ridge profile. The final fit constrains upward anatomical and image-plane position on the ridge. The isolated wing remnants were excluded. The reference is only used offline.",
+  "assets": {
+    "fitted.json": "9c0ac200726b564df755c0def083c3b9628d9c9540fe9017099f0d9e4b5e58ed",
+    "fitted-vertices.bin": "ce36372b92390d55b22ca35d193400d971b1eac9f273913242123f21b8066fdd",
+    "fitted-displacement.bin": "26bfa468835c74c47d43fc4fc883aed1a4ec5638258a70ff6b3ba3bb66a97b58",
+    "face-animation-symmetry-perioral-shading.json": "e6c59b1d19ea2225fde842a0bd4beeb07ab5aef294616bd34bae5e08c20baea2",
+    "skin-neck-chest.png": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "reference-blink-rim.bin": "73e7d06eb1e688ed12ca445a9626ae9de96993adfdf7196f75103342c45d121f"
+  },
+  "sourceHashes": {
+    "dist/app.js": "ece820f24010c6c25071b7874fb1a601e84137c9d2c33bad3d78cea3919b5112",
+    "dist/vendor/ReferenceExpressions.js": "4c1be13e0c0d894379105d1947fb26fb86b592c0f0ef16967b62c1d7e0d21ca7",
+    "dist/vendor/EyelashGeometry.js": "5db04adcff6ab1dd24ea7dedb4876bd01fc4684a9986213234595385a5246b67",
+    "scripts/audit_blink_rim.py": "c6447315e86cf47dae39837348c73c1f327ddf324103c783e01c0a6e54c29b35"
+  },
+  "correction": {
+    "encoding": "little-endian Float32 XYZ metres per native vertex",
+    "changedControls": 2846,
+    "outsideSkinComponents": 0,
+    "maxMirrorDisplacementDifferenceMetres": 0.0
+  },
+  "rimPositionReport": "ridge-tracking.json",
+  "appearanceReport": "image-metrics.json",
+  "browserExport": "browser-export.json",
+  "eyes": {
+    "gazePosesAndCombinations": 30,
+    "minDryLashRootClearanceMm": 0.45906398935133264,
+    "minFreeLashBodyClearanceMm": 0.8722743504523955,
+    "fullClosedVisibleEyePixelsAt512pxCrops": {
+      "frontal": 0,
+      "leftFront": 0,
+      "leftProfile": 0,
+      "medial": 0,
+      "under": 0,
+      "mirrorUnder": 0
+    }
+  },
+  "path": {
+    "integerSliderPercentages": 100,
+    "newEyelidSkinSkinTriangleCrossingsRelativeToNeutral": {
+      "L0": 0,
+      "S1": 0,
+      "S2": 0
+    },
+    "minimumOrbitalTriangleAreaAsFractionOfOwnNeutralArea": {
+      "L0": 0.0049753048,
+      "S1": 0.044673116,
+      "S2": 0.04248526
+    },
+    "scope": "Checks compare orbital skin against itself. The native wet lining can contact the globe. The smallest raw-mesh triangles become thin at closure."
+  },
+  "mixedGlbWeights": {
+    "smileClosed": 0.08064,
+    "anger": 0,
+    "pride": 0.148,
+    "blink": 0.63
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atlasSize": 4096,
+  "tiles": [
+    {
+      "file": "blink-closed-lid-0.png",
+      "x": 1434,
+      "y": 1314,
+      "width": 526,
+      "height": 386
+    },
+    {
+      "file": "blink-closed-lid-1.png",
+      "x": 2123,
+      "y": 1327,
+      "width": 622,
+      "height": 386
+    }
+  ]
+}

@@ -249,7 +249,7 @@ def main():
     surface+=blend*(gaussian_filter(surface,(0,.45,1.65,0))-surface)
     # Smooth residuals measured on the visible browser hair contour, including
     # the edges that are occluded by the ears and shoulders in different views.
-    cage_path = Path(__file__).parent/'data/center-part-fibers/outline-cage.json'
+    cage_path = Path(__file__).parent/'data/center-part-drape/outline-cage.json'
     cage = np.asarray(json.loads(cage_path.read_bytes())['displacements']) * .001
     u, t = np.indices((37, 33)) / np.array([6, 4])[:, None, None]
     i, j = np.minimum(u.astype(int), 5), np.minimum(t.astype(int), 7)

@@ -1,0 +1,167 @@
+{
+  "model": "2026-12-03-subjaw-neck-v36",
+  "skin": {
+    "cheekMedianRGB": [
+      210.0,
+      181.0,
+      178.0
+    ],
+    "neckMedianBefore": [
+      193.0,
+      166.0,
+      158.0
+    ],
+    "neckMedianAfter": [
+      211.0,
+      182.0,
+      179.0
+    ],
+    "changedTexels": 7060929,
+    "changedGutterTexels": 79815,
+    "cheekDonorCenterXY": [
+      2481,
+      1888
+    ],
+    "cheekDonorSidePixels": 158,
+    "asset": "skin-fair-neck.png",
+    "assetSha256": "4c69aa3b82320ad5d80e7f16629304868061fe6ab6691bb74d53b09b4b409aac",
+    "baselineTextureAsset": "skin-neck-chest.png",
+    "baselineTextureSha256": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "mappingGeometrySha256": "118008e4ad24ea154ef2831aeda0dee5e06e7c655a3697ba471f15818f1ccb33",
+    "changedMaskSha256": "4ea1ef8240fece29dac5b930a74a9228c5f82c991ba6ad050a71ee6a18c9b7b3",
+    "normalFile": "skin-micro-normal.png",
+    "roughnessFile": "skin-roughness.png",
+    "normalSha256": "5b33126736b6f65d7522eee4976c58870d7fd2b140c1e6392ffe0e7c6574e126",
+    "roughnessSha256": "466a9384399942bc90c2a4b7b9fc341fb426871b32650d76005177106ec629b7"
+  },
+  "renderChecks": {
+    "webgl": {
+      "presets": [
+        "balanced",
+        "side",
+        "soft",
+        "studio",
+        "reference"
+      ],
+      "views": [
+        "front",
+        "left45",
+        "right",
+        "back"
+      ],
+      "additionalLights": [
+        "warm",
+        "cool",
+        "rim"
+      ],
+      "opaquePixelsNearWhiteMaxFraction": 0,
+      "warmRedBlueRatio": 1.3664391040802002,
+      "coolRedBlueRatio": 1.0192612409591675,
+      "meanSRGBBacklit": 94.30294799804688,
+      "meanSRGBSide": 157.43133544921875,
+      "exposureSliderMeanByteDifference": 88.85785675048828,
+      "roughnessSliderChangedPixels": 83698
+    },
+    "canvas": {
+      "presets": [
+        "balanced",
+        "side",
+        "soft",
+        "studio",
+        "reference"
+      ],
+      "views": [
+        "front",
+        "left45",
+        "right",
+        "back"
+      ],
+      "additionalLights": [
+        "warm",
+        "cool",
+        "rim"
+      ],
+      "opaquePixelsNearWhiteMaxFraction": 0,
+      "warmRedBlueRatio": 1.36033296585083,
+      "coolRedBlueRatio": 1.022892951965332,
+      "meanSRGBBacklit": 95.27062225341797,
+      "meanSRGBSide": 158.45350646972656,
+      "exposureSliderMeanByteDifference": 88.83663177490234,
+      "roughnessSliderChangedPixels": 18057
+    }
+  },
+  "browser": "Chromium headless, WebGL2 SwiftShader and forced Canvas2D",
+  "referenceExportChecks": 85,
+  "studioExport": {
+    "studioGLBSha256": "a74a3154a6cf9f18d36424f3588c696689d70e68f91267f30f432197f63ce693",
+    "referenceGLBSha256": "c38a727dddddc643fe6ce5526ccf123a3b6bf385a346f5c86e674bee7be06f64",
+    "settingsSha256": "749995e59f32f8632ec471341bb53c9fccf076bc03aefcd73a2171a3b4be99ca",
+    "identicalGeometryAccessors": 24,
+    "verifiedEmbeddedImages": [
+      "skin colour",
+      "tangent-space normal",
+      "roughness",
+      "studio eyes"
+    ]
+  },
+  "additionalLightProbes": {
+    "warm": {
+      "srgbHex": "ffbd91",
+      "direction": [
+        -0.65,
+        0.32,
+        0.85
+      ],
+      "key": 1.95,
+      "hemisphere": 1.9
+    },
+    "cool": {
+      "srgbHex": "a5caff",
+      "direction": [
+        0.62,
+        0.25,
+        0.74
+      ],
+      "key": 1.95,
+      "hemisphere": 1.9
+    },
+    "rim": {
+      "srgbHex": "ffe5d2",
+      "direction": [
+        0.8,
+        0.25,
+        -1
+      ],
+      "key": 3.1,
+      "hemisphere": 0.85
+    }
+  },
+  "hashes": {
+    "dist/assets/fitted-vertices.bin": "118008e4ad24ea154ef2831aeda0dee5e06e7c655a3697ba471f15818f1ccb33",
+    "dist/assets/fitted-displacement.bin": "afde854fc913bd7b8dd9957222f1a6ce0e7040bd18fd3ab0b99a4946e637e3b3",
+    "dist/assets/blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "dist/assets/face-animation-symmetry-subjaw-neck.json": "1dedc8081d3d8be06e1f52a38a892f6fb643923d9c0eac66927ad1a06fda67de",
+    "dist/assets/eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "dist/assets/eye-studio-v16.png": "1c2ed4f6f629d953f594dc5023d4f37036716c7a7e260d18720c1ca17a7fb47d",
+    "dist/assets/skin-fair-neck.png": "4c69aa3b82320ad5d80e7f16629304868061fe6ab6691bb74d53b09b4b409aac",
+    "dist/assets/skin-micro-normal.png": "5b33126736b6f65d7522eee4976c58870d7fd2b140c1e6392ffe0e7c6574e126",
+    "dist/assets/skin-roughness.png": "466a9384399942bc90c2a4b7b9fc341fb426871b32650d76005177106ec629b7",
+    "dist/assets/fitted.json": "2bdf996e4058f9b272a01b96f3503195ec870fa70dbe4b8677997d02941bf802",
+    "dist/assets/skin-material.json": "3a658a9b9a1ac62aa4424ea36f66601d464a3bf106ce36eb2c2edb1757c007d9",
+    "dist/assets/browser-export-audit-skin-material.json": "89688ce075cc74994480075b5f4ce36f859480309bdbffc4d4cd8ad636946f9c",
+    "dist/assets/blink-closed-lids.json": "83583211c50eb80778c9cbfa663b96cd70729e61d69f08657a190b37ca35578d",
+    "dist/assets/blink-closed-lid-0.png": "f48367720e68a845e038e94ed45cda0ad23393fe27a2da819510fb6b2425f491",
+    "dist/assets/blink-closed-lid-1.png": "5734e51e89baa15565f4ddf2d3c35067bba27b67e95d779c24260c400188a041",
+    "dist/app.js": "46a3b623857682127f0ca798204de9c8db073ff795033012553c30f7876a94bd",
+    "dist/index.html": "2f0cc2316914e39c76b0193dff273e0f70c03fe1decea8ea8ee2e15a6f5bb0db",
+    "dist/vendor/SkinMaterial.js": "6bab7856fda0fe22f8f7ed56e795b26ce4f40b6898a2fcaba2fe2eeab62f72ca",
+    "dist/vendor/SoftwareRenderer.js": "896eddbec586588ae1fb010678a66b36ac8a1b2c1a836fa4ac86d3c7132aee6e",
+    "dist/vendor/PortraitShadow.js": "d67a4954a2b7c442d176487d4c2b6caf2c65253f79720a12e35242444e3e7e3d",
+    "dist/vendor/BlinkAppearance.js": "fe083214d2456211fbff447af632243b7e1b78162897306837ec87fb98b84a6a",
+    "scripts/bake_skin_material.py": "611b0a340e7026692da725271be9d05b25ca59e72dcde1d2cdc6f95cd6806f83",
+    "scripts/audit_skin_material_export.py": "97cc74ed06696253159d90a898de608eea54ec43371b6acc421262c4423e6cac",
+    "scripts/data/skin-material/changed-texels.png": "4ea1ef8240fece29dac5b930a74a9228c5f82c991ba6ad050a71ee6a18c9b7b3",
+    "scripts/data/skin-material/face-neck.jpg": "14bb34eadefc150c289738cae893f916d898a4e32006b10e5233fe2133bedced",
+    "scripts/data/skin-material/lighting.jpg": "63944aaee70773c1c4c7d127a192e0d44382b7c8de8963c842b79869a6dab7e4"
+  }
+}

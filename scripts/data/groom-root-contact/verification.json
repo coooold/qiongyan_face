@@ -1,0 +1,633 @@
+{
+  "model": "2026-12-03-perioral-shading-v34",
+  "snapshotSha256": {
+    "app.js": "eea1f2432c96b3a41a41d8f58a368912a5ed415686656d13d142482496b455f6",
+    "assets/fitted.json": "9c0ac200726b564df755c0def083c3b9628d9c9540fe9017099f0d9e4b5e58ed",
+    "assets/fitted-vertices.bin": "ce36372b92390d55b22ca35d193400d971b1eac9f273913242123f21b8066fdd",
+    "assets/fitted-displacement.bin": "26bfa468835c74c47d43fc4fc883aed1a4ec5638258a70ff6b3ba3bb66a97b58",
+    "vendor/HairSystem.js": "97e07eac241a18670839dbda2c98dea2adbeeb67aac7476a7a2203c76ea6979f",
+    "vendor/HairOptics.js": "a21040265f6e4f60219116f6eec68d33e6b1de3a433569ea408a26ca6a6ca0e1",
+    "vendor/HairGroom.js": "4a62137510db55dc1a8d6f2df642ad782f9cbfc0ec2cd46d3f737706a1476e41",
+    "vendor/HairDensity.js": "b74846a1ea2b01d9123321c23ec188050719747b8a5d246b0930988f9f833840",
+    "vendor/HairScalpShadow.js": "67f9796354cf725301959ce9c86dc3c278a30bed0b3fde928345678117892acc",
+    "vendor/SoftwareRenderer.js": "580b6619e3b2f061c39999f9c4ec15d08f84dc5a69aa725996778502b7354435"
+  },
+  "photoSha256": "b002449af2defb57e475b308cb71e1238fc1ed1961dddfac94b3bba205b07b1a",
+  "frontHairline": {
+    "method": "Source photo, 512px tile, x=185..373 inclusive. Edge is last Gaussian sigma 1.2 grayscale pixel below 106 before forehead cutoff at row 184 or 208 at temples. Measure RGB MAE on rows edge-2 through edge+1 in both renders. This uses a fitting view.",
+    "pixels": 756,
+    "rgbMAE255": {
+      "proof-before": 36.682,
+      "proof-after": 28.843
+    }
+  },
+  "layerIsolation": {
+    "crop": "x=151:390, y=20:215, front 512px render. Fixed camera, head, source lights and hair. Software WebGL2.",
+    "directShadowPixelsAbove2of255": 4150,
+    "contactShadowPixelsAbove2of255": 5461,
+    "alphaPixelsBetweenOpaqueAndHidden": 2995
+  },
+  "physics": {
+    "model": "2026-12-03-perioral-shading-v34",
+    "guides": 74,
+    "individualFibers": 11207,
+    "follicleCount": 6880,
+    "neutralRootGapMm": 1.5333921366833306e-05,
+    "editedRootGapMm": 1.5529990030263306e-05,
+    "renderVertices": 563912,
+    "right": {
+      "meanTipMm": 38.42443311733046,
+      "meanWispMm": 10.840875506013573,
+      "maxStretch": 0.00022050064270051628
+    },
+    "left": {
+      "meanTipMm": -30.961429842718495,
+      "meanWispMm": -10.166693787616413,
+      "maxStretch": 0.00019603054671124553
+    },
+    "stopped": {
+      "meanTipMm": 0,
+      "meanWispMm": 0,
+      "maxStretch": 5.278818271392538e-08
+    },
+    "turn": {
+      "peakYawDegrees": 66.46310423517549,
+      "peakTipMm": 38.17139114165698
+    },
+    "gust": {
+      "peakYawDegrees": 0,
+      "peakTipMm": 55.96700824107915
+    }
+  },
+  "webglBefore": {
+    "sourceSha256": "b002449af2defb57e475b308cb71e1238fc1ed1961dddfac94b3bba205b07b1a",
+    "views": {
+      "front": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 26156,
+          "edgeGrayMAE": 32.08,
+          "lowerHairAndMarginGrayMAE": 28.86
+        },
+        "flowSamplePixels": 44438,
+        "meanFlowAngleErrorDeg": 11.53,
+        "foreheadEdge": {
+          "columns": [
+            196,
+            362
+          ],
+          "meanVerticalErrorPx": 1.25,
+          "p95VerticalErrorPx": 3.0
+        },
+        "maskIoU": 0.8243,
+        "meanBoundaryPx": 5.05,
+        "p95BoundaryPx": 14.82,
+        "commonHairRGBmae": 19.55
+      },
+      "left45": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 23380,
+          "edgeGrayMAE": 24.37,
+          "lowerHairAndMarginGrayMAE": 21.59
+        },
+        "flowSamplePixels": 46626,
+        "meanFlowAngleErrorDeg": 11.15,
+        "maskIoU": 0.8614,
+        "meanBoundaryPx": 6.63,
+        "p95BoundaryPx": 31.71,
+        "commonHairRGBmae": 15.9
+      },
+      "left": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 14741,
+          "edgeGrayMAE": 23.75,
+          "lowerHairAndMarginGrayMAE": 16.68
+        },
+        "flowSamplePixels": 76534,
+        "meanFlowAngleErrorDeg": 9.09,
+        "maskIoU": 0.9189,
+        "meanBoundaryPx": 4.67,
+        "p95BoundaryPx": 14.03,
+        "commonHairRGBmae": 14.37
+      },
+      "back": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 12721,
+          "edgeGrayMAE": 71.75,
+          "lowerHairAndMarginGrayMAE": 22.61
+        },
+        "flowSamplePixels": 109409,
+        "meanFlowAngleErrorDeg": 7.29,
+        "maskIoU": 0.8769,
+        "meanBoundaryPx": 11.45,
+        "p95BoundaryPx": 31.14,
+        "commonHairRGBmae": 11.75
+      },
+      "right": {
+        "offPixelDelta": 0
+      },
+      "right45": {
+        "offPixelDelta": 0
+      }
+    },
+    "lights": {
+      "studio": {
+        "meanRGB": [
+          38.74,
+          36.83,
+          38.45
+        ],
+        "brightestDecileCentroidPx": [
+          258.68,
+          127.2
+        ]
+      },
+      "soft": {
+        "meanRGB": [
+          30.26,
+          28.41,
+          29.92
+        ],
+        "brightestDecileCentroidPx": [
+          263.86,
+          149.08
+        ],
+        "meanAbsChangeFromStudio": 8.7,
+        "brightestDecileIoUWithStudio": 0.497
+      },
+      "side": {
+        "meanRGB": [
+          37.47,
+          35.62,
+          37.2
+        ],
+        "brightestDecileCentroidPx": [
+          250.11,
+          130.84
+        ],
+        "meanAbsChangeFromStudio": 4.75,
+        "brightestDecileIoUWithStudio": 0.6116
+      },
+      "balanced": {
+        "meanRGB": [
+          35.85,
+          33.94,
+          35.54
+        ],
+        "brightestDecileCentroidPx": [
+          262.92,
+          138.61
+        ],
+        "meanAbsChangeFromStudio": 3.95,
+        "brightestDecileIoUWithStudio": 0.5632
+      }
+    },
+    "referenceSilhouettes": {
+      "depthStepMm": 0.5,
+      "silhouetteMarginPx": 6,
+      "boxMetres": [
+        [
+          -0.22,
+          0.02,
+          -0.22
+        ],
+        [
+          0.22,
+          0.54,
+          0.24
+        ]
+      ],
+      "frontDarkHairPixels": 62955,
+      "unmatchedSampledRays": 632,
+      "unmatchedAboveRow200": 632
+    },
+    "renderer": "WebGL2",
+    "subpixelStrand": {
+      "diameterPx": 0.24,
+      "columns": 336,
+      "brokenColumns": 0,
+      "minCoverage": 0.23921568627450981,
+      "maxCoverage": 0.24313725490196078,
+      "meanCoverage": 0.24033613445378169,
+      "relight": {
+        "horizontalFiberLightX": [
+          37,
+          36,
+          37
+        ],
+        "horizontalFiberLightY": [
+          64,
+          63,
+          64
+        ],
+        "verticalFiberLightX": [
+          63,
+          62,
+          63
+        ],
+        "verticalFiberLightY": [
+          38,
+          36,
+          38
+        ],
+        "redLight": [
+          64,
+          2,
+          0
+        ],
+        "blueLight": [
+          0,
+          2,
+          64
+        ]
+      }
+    }
+  },
+  "webglAfter": {
+    "sourceSha256": "b002449af2defb57e475b308cb71e1238fc1ed1961dddfac94b3bba205b07b1a",
+    "views": {
+      "front": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 26156,
+          "edgeGrayMAE": 32.75,
+          "lowerHairAndMarginGrayMAE": 29.4
+        },
+        "flowSamplePixels": 44528,
+        "meanFlowAngleErrorDeg": 12.9,
+        "foreheadEdge": {
+          "columns": [
+            196,
+            362
+          ],
+          "meanVerticalErrorPx": 1.6,
+          "p95VerticalErrorPx": 3.0
+        },
+        "maskIoU": 0.814,
+        "meanBoundaryPx": 5.65,
+        "p95BoundaryPx": 16.61,
+        "commonHairRGBmae": 20.07
+      },
+      "left45": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 23380,
+          "edgeGrayMAE": 24.9,
+          "lowerHairAndMarginGrayMAE": 21.92
+        },
+        "flowSamplePixels": 47222,
+        "meanFlowAngleErrorDeg": 11.81,
+        "maskIoU": 0.8487,
+        "meanBoundaryPx": 7.13,
+        "p95BoundaryPx": 31.13,
+        "commonHairRGBmae": 17.15
+      },
+      "left": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 14741,
+          "edgeGrayMAE": 23.18,
+          "lowerHairAndMarginGrayMAE": 16.39
+        },
+        "flowSamplePixels": 76743,
+        "meanFlowAngleErrorDeg": 9.46,
+        "maskIoU": 0.9038,
+        "meanBoundaryPx": 5.71,
+        "p95BoundaryPx": 18.03,
+        "commonHairRGBmae": 14.56
+      },
+      "back": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 12721,
+          "edgeGrayMAE": 69.44,
+          "lowerHairAndMarginGrayMAE": 21.83
+        },
+        "flowSamplePixels": 109378,
+        "meanFlowAngleErrorDeg": 7.06,
+        "maskIoU": 0.8728,
+        "meanBoundaryPx": 12.02,
+        "p95BoundaryPx": 31.26,
+        "commonHairRGBmae": 11.26
+      },
+      "right": {
+        "offPixelDelta": 0
+      },
+      "right45": {
+        "offPixelDelta": 0
+      }
+    },
+    "lights": {
+      "studio": {
+        "meanRGB": [
+          44.81,
+          42.18,
+          43.22
+        ],
+        "brightestDecileCentroidPx": [
+          253.08,
+          146.85
+        ]
+      },
+      "soft": {
+        "meanRGB": [
+          36.89,
+          34.28,
+          35.3
+        ],
+        "brightestDecileCentroidPx": [
+          255.55,
+          169.91
+        ],
+        "meanAbsChangeFromStudio": 8.7,
+        "brightestDecileIoUWithStudio": 0.554
+      },
+      "side": {
+        "meanRGB": [
+          43.72,
+          41.14,
+          42.17
+        ],
+        "brightestDecileCentroidPx": [
+          241.82,
+          149.65
+        ],
+        "meanAbsChangeFromStudio": 4.44,
+        "brightestDecileIoUWithStudio": 0.6205
+      },
+      "balanced": {
+        "meanRGB": [
+          42.23,
+          39.56,
+          40.63
+        ],
+        "brightestDecileCentroidPx": [
+          263.42,
+          155.24
+        ],
+        "meanAbsChangeFromStudio": 3.76,
+        "brightestDecileIoUWithStudio": 0.5946
+      }
+    },
+    "referenceSilhouettes": {
+      "depthStepMm": 0.5,
+      "silhouetteMarginPx": 6,
+      "boxMetres": [
+        [
+          -0.22,
+          0.02,
+          -0.22
+        ],
+        [
+          0.22,
+          0.54,
+          0.24
+        ]
+      ],
+      "frontDarkHairPixels": 62955,
+      "unmatchedSampledRays": 632,
+      "unmatchedAboveRow200": 632
+    },
+    "renderer": "WebGL2",
+    "subpixelStrand": {
+      "diameterPx": 0.24,
+      "columns": 336,
+      "brokenColumns": 0,
+      "minCoverage": 0.23921568627450981,
+      "maxCoverage": 0.24313725490196078,
+      "meanCoverage": 0.24033613445378169,
+      "relight": {
+        "horizontalFiberLightX": [
+          48,
+          47,
+          48
+        ],
+        "horizontalFiberLightY": [
+          78,
+          77,
+          78
+        ],
+        "verticalFiberLightX": [
+          78,
+          77,
+          77
+        ],
+        "verticalFiberLightY": [
+          50,
+          48,
+          49
+        ],
+        "redLight": [
+          78,
+          4,
+          1
+        ],
+        "blueLight": [
+          1,
+          4,
+          78
+        ]
+      }
+    }
+  },
+  "canvasAfter": {
+    "sourceSha256": "b002449af2defb57e475b308cb71e1238fc1ed1961dddfac94b3bba205b07b1a",
+    "views": {
+      "front": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 26156,
+          "edgeGrayMAE": 32.45,
+          "lowerHairAndMarginGrayMAE": 30.7
+        },
+        "flowSamplePixels": 44537,
+        "meanFlowAngleErrorDeg": 12.97,
+        "foreheadEdge": {
+          "columns": [
+            196,
+            362
+          ],
+          "meanVerticalErrorPx": 1.75,
+          "p95VerticalErrorPx": 3.0
+        },
+        "maskIoU": 0.8103,
+        "meanBoundaryPx": 5.81,
+        "p95BoundaryPx": 17.0,
+        "commonHairRGBmae": 21.72
+      },
+      "left45": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 23380,
+          "edgeGrayMAE": 24.42,
+          "lowerHairAndMarginGrayMAE": 22.71
+        },
+        "flowSamplePixels": 46981,
+        "meanFlowAngleErrorDeg": 11.91,
+        "maskIoU": 0.8462,
+        "meanBoundaryPx": 7.29,
+        "p95BoundaryPx": 31.33,
+        "commonHairRGBmae": 18.16
+      },
+      "left": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 14741,
+          "edgeGrayMAE": 22.47,
+          "lowerHairAndMarginGrayMAE": 18.2
+        },
+        "flowSamplePixels": 76119,
+        "meanFlowAngleErrorDeg": 10.1,
+        "maskIoU": 0.9032,
+        "meanBoundaryPx": 5.94,
+        "p95BoundaryPx": 18.44,
+        "commonHairRGBmae": 17.16
+      },
+      "back": {
+        "offPixelDelta": 0,
+        "drapePhotometry": {
+          "edgePixels": 12721,
+          "edgeGrayMAE": 66.06,
+          "lowerHairAndMarginGrayMAE": 23.35
+        },
+        "flowSamplePixels": 106898,
+        "meanFlowAngleErrorDeg": 7.13,
+        "maskIoU": 0.8646,
+        "meanBoundaryPx": 12.71,
+        "p95BoundaryPx": 31.06,
+        "commonHairRGBmae": 12.18
+      },
+      "right": {
+        "offPixelDelta": 0
+      },
+      "right45": {
+        "offPixelDelta": 0
+      }
+    },
+    "lights": {
+      "studio": {
+        "meanRGB": [
+          46.38,
+          43.67,
+          44.72
+        ],
+        "brightestDecileCentroidPx": [
+          246.89,
+          152.99
+        ]
+      },
+      "soft": {
+        "meanRGB": [
+          38.65,
+          35.95,
+          36.98
+        ],
+        "brightestDecileCentroidPx": [
+          250.63,
+          173.81
+        ],
+        "meanAbsChangeFromStudio": 8.55,
+        "brightestDecileIoUWithStudio": 0.6029
+      },
+      "side": {
+        "meanRGB": [
+          45.41,
+          42.75,
+          43.79
+        ],
+        "brightestDecileCentroidPx": [
+          235.85,
+          159.49
+        ],
+        "meanAbsChangeFromStudio": 4.37,
+        "brightestDecileIoUWithStudio": 0.6381
+      },
+      "balanced": {
+        "meanRGB": [
+          43.84,
+          41.09,
+          42.17
+        ],
+        "brightestDecileCentroidPx": [
+          257.09,
+          161.77
+        ],
+        "meanAbsChangeFromStudio": 3.61,
+        "brightestDecileIoUWithStudio": 0.6141
+      }
+    },
+    "renderer": "Canvas2D",
+    "subpixelStrand": {
+      "diameterPx": 0.24,
+      "columns": 336,
+      "brokenColumns": 0,
+      "minCoverage": 0.23921568627450981,
+      "maxCoverage": 0.23921568627450981,
+      "meanCoverage": 0.2392156862745097,
+      "relight": {
+        "horizontalFiberLightX": [
+          34,
+          32,
+          33
+        ],
+        "horizontalFiberLightY": [
+          121,
+          120,
+          120
+        ],
+        "verticalFiberLightX": [
+          121,
+          120,
+          120
+        ],
+        "verticalFiberLightY": [
+          33,
+          31,
+          32
+        ],
+        "redLight": [
+          121,
+          2,
+          0
+        ],
+        "blueLight": [
+          0,
+          2,
+          120
+        ]
+      }
+    }
+  },
+  "workspaceSmokeCheck": {
+    "headRevision": "2026-12-03-sternocleidomastoid-v35",
+    "renderers": {
+      "webgl": {
+        "renderer": "WebGL2",
+        "offPixelDelta": {
+          "front": 0,
+          "left45": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0,
+          "right45": 0
+        },
+        "subpixelBrokenColumns": 0
+      },
+      "canvas": {
+        "renderer": "Canvas2D",
+        "offPixelDelta": {
+          "front": 0,
+          "left45": 0,
+          "left": 0,
+          "back": 0,
+          "right": 0,
+          "right45": 0
+        },
+        "subpixelBrokenColumns": 0
+      }
+    }
+  }
+}

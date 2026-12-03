@@ -2,7 +2,8 @@
  * positive pitch is up. Delayed acquisition and finite saccades approximate
  * the observed latency/main sequence, not an individual's clinical physiology.
  */
-export const GAZE_LIMITS = Object.freeze({yaw:28,up:18,down:22,vergence:1.6});
+export const GAZE_LIMITS = Object.freeze({yaw:36,up:7,down:24,vergence:1.6});
+export const CAMERA_GAZE_LIMITS = Object.freeze({yaw:42,up:42,down:30});
 export const GAZE_DYNAMICS = Object.freeze({
   delaySeconds:.20,fixationSeconds:.08,triggerDegrees:.35,settleDegrees:.12,
   durationInterceptSeconds:.030,durationPerDegreeSeconds:.0028,
@@ -19,13 +20,17 @@ function smoothstep(low,high,value){
   return t*t*(3-2*t);
 }
 
+// S2 pupil-center visibility with the fitted lids open. Sideways gaze reaches
+// farther below the horizontal axis, where the medial lid leaves more room.
+function upperPitch(side){
+  return GAZE_LIMITS.up-.10*side-.012*side*side;
+}
+function clampEyePitch(pitch,side){
+  return clamp(finite(pitch),-GAZE_LIMITS.down+.19*side,upperPitch(side));
+}
 export function clampGaze(yaw=0,pitch=0){
   yaw=clamp(finite(yaw),-GAZE_LIMITS.yaw,GAZE_LIMITS.yaw);
-  pitch=clamp(finite(pitch),-GAZE_LIMITS.down,GAZE_LIMITS.up);
-  const vertical=pitch>=0?GAZE_LIMITS.up:GAZE_LIMITS.down;
-  const r=Math.hypot(yaw/GAZE_LIMITS.yaw,pitch/vertical);
-  if(r>1){yaw/=r;pitch/=r;}
-  return {yaw,pitch};
+  return {yaw,pitch:clampEyePitch(pitch,Math.abs(yaw))};
 }
 export function normalizeGaze(settings={}){
   settings=settings&&typeof settings==='object'?settings:{};
@@ -33,12 +38,10 @@ export function normalizeGaze(settings={}){
 }
 function limitTarget(target){
   target=target&&typeof target==='object'?target:{};
-  const pose=clampGaze(target.yaw,target.pitch);
-  const v=[pose.yaw,pose.pitch,clamp(finite(target.vergence),0,GAZE_LIMITS.vergence)];
-  const vertical=v[1]>=0?GAZE_LIMITS.up:GAZE_LIMITS.down;
-  const r=Math.max(Math.hypot((v[0]-v[2])/GAZE_LIMITS.yaw,v[1]/vertical),Math.hypot((v[0]+v[2])/GAZE_LIMITS.yaw,v[1]/vertical));
-  if(r>1)for(let i=0;i<3;i++)v[i]/=r;
-  return v;
+  const vergence=clamp(finite(target.vergence),0,GAZE_LIMITS.vergence);
+  const maxYaw=GAZE_LIMITS.yaw-vergence;
+  const yaw=clamp(finite(target.yaw),-maxYaw,maxYaw);
+  return [yaw,clampEyePitch(target.pitch,Math.abs(yaw)+vergence),vergence];
 }
 // Conjugate rotation and vergence add in one eye. Measure the larger globe
 // movement, rather than the norm of three controller coordinates.
@@ -120,12 +123,26 @@ export class GazeMotion {
     }
     this.phase=this.saccade?'saccade':this.pending?'latency':'fixation';
     // Every pose lies on the segment between two feasible endpoints. The
-    // coupled-eye ellipse is convex, so no boundary clamp causes an impulse.
+    // coupled-eye limits are convex, so no boundary clamp causes an impulse.
     return before.some((v,i)=>Math.abs(v-this.position[i])>1e-8);
   }
   snapshot(){
     const [yaw,pitch,vergence]=this.position;
     return {yaw,pitch,vergence,eyes:[clampGaze(yaw-vergence,pitch),clampGaze(yaw+vergence,pitch)]};
+  }
+  compensateHeadTurn(yaw,pitch){
+    if(!yaw&&!pitch)return false;
+    // Re-express the existing fixation and both ends of a running saccade in
+    // the new head frame. The camera's own motion still incurs saccadic latency.
+    const shift=v=>limitTarget({yaw:v[0]+yaw,pitch:v[1]+pitch,vergence:v[2]});
+    this.position=shift(this.position);
+    if(this.pending)this.pending.to=shift(this.pending.to);
+    if(this.saccade){
+      const s=this.saccade;
+      s.from=shift(s.from);s.to=shift(s.to);
+      s.delta=s.to.map((v,i)=>v-s.from[i]);
+    }
+    return true;
   }
 }
 
@@ -135,8 +152,8 @@ export function orthographicGaze({x,y,z}){
   // Test the actual viewing ray before applying any eye-contact calibration.
   const yaw=Math.atan2(x,z)/rad;
   const elevation=Math.atan2(y,Math.hypot(x,z))/rad;
-  const vertical=elevation>=0?GAZE_LIMITS.up:GAZE_LIMITS.down;
-  const reach=Math.hypot(yaw/GAZE_LIMITS.yaw,elevation/vertical);
+  const vertical=elevation>=0?CAMERA_GAZE_LIMITS.up:CAMERA_GAZE_LIMITS.down;
+  const reach=Math.hypot(yaw/CAMERA_GAZE_LIMITS.yaw,elevation/vertical);
   if(z<=0 || reach>1+1e-12)return {yaw:0,pitch:0,vergence:0,inRange:false};
 
   // Base calibration for the fitted open eyes, before the frontal adjustment.
@@ -146,16 +163,41 @@ export function orthographicGaze({x,y,z}){
   const restingPitch=aperturePitch+3*(1-y*y)*(1-Math.abs(x))*Math.tanh(elevation/15)
     +3*front**3*Math.tanh((elevation-8.5)/12)-4*x*x*front;
 
-  // Give the frontal photo camera (+8.5° elevation) the full 4° lift.
+  // Give the frontal photo camera (+8.5° elevation) the full 7° lift.
   // Fade it out before the first three-quarter preset on either side.
   const fromFront=Math.acos(clamp(z,-1,1))/rad;
-  const frontalLift=4*(1-smoothstep(10,25,fromFront));
+  const frontalLift=7*(1-smoothstep(10,25,fromFront));
   const calibrated=Math.max(restingPitch,elevation-18.6)+frontalLift;
-  // Fade the pitch offset towards the edge so the entire reachable ellipse,
-  // including pure horizontal ±28°, remains available for tracking.
-  const pitch=elevation+(calibrated-elevation)*(1-smoothstep(.5,1,Math.abs(elevation)/vertical));
-  const pitchFraction=Math.sqrt(Math.max(0,1-(yaw/GAZE_LIMITS.yaw)**2));
-  return {yaw,pitch:clamp(pitch,-GAZE_LIMITS.down*pitchFraction,GAZE_LIMITS.up*pitchFraction),vergence:0,inRange:true};
+  // Near the camera cone's vertical edges, move towards the lid opening.
+  // Looking straight along steep viewing rays would hide the pupil center.
+  const upwardPitch=-2.45+.17*(elevation-9)-.9*smoothstep(29,42,elevation);
+  const pitch=elevation>=0
+    ?Math.min(calibrated,upwardPitch)
+    :calibrated+(.55*elevation-5-calibrated)*smoothstep(9,20,-elevation);
+
+  // Trade some sideways rotation for upward travel at raised oblique views.
+  // At the widest angles, the far pupil approaches the upper lid and nose.
+  const cameraSide=Math.abs(yaw);
+  const yawScale=1-.18*smoothstep(9,30,elevation)*smoothstep(10,24,cameraSide);
+  const yawLimit=GAZE_LIMITS.yaw-11*smoothstep(12,40,elevation)
+    -3*smoothstep(32,42,cameraSide)*smoothstep(3,12,elevation);
+  const eyeSide=Math.min(cameraSide*yawScale,yawLimit);
+  const obliqueOffset=2*smoothstep(25,36,eyeSide)
+    +(2*smoothstep(6,18,elevation)+5*smoothstep(19,38,elevation))*smoothstep(12,32,eyeSide)
+    +4*smoothstep(17,25,elevation)*smoothstep(8,26,eyeSide);
+  return {...clampGaze(Math.sign(yaw)*eyeSide,Math.min(pitch,upperPitch(eyeSide)-obliqueOffset)),vergence:0,inRange:true};
+}
+
+// While the neck catches up, the eyes aim at the nearest radial boundary of
+// their own calibrated viewing cone. The bust-space acquisition test is upstream.
+export function coordinatedGaze(direction){
+  const yaw=Math.atan2(direction.x,direction.z)/rad;
+  const pitch=Math.atan2(direction.y,Math.hypot(direction.x,direction.z))/rad;
+  const vertical=pitch>=0?CAMERA_GAZE_LIMITS.up:CAMERA_GAZE_LIMITS.down;
+  const reach=Math.max(1,Math.hypot(yaw/CAMERA_GAZE_LIMITS.yaw,pitch/vertical));
+  if(reach===1)return orthographicGaze(direction);
+  const y=yaw*rad/reach,p=pitch*rad/reach;
+  return orthographicGaze({x:Math.sin(y)*Math.cos(p),y:Math.sin(p),z:Math.cos(y)*Math.cos(p)});
 }
 
 export function cameraGaze(cameraPosition,pivots){
@@ -208,12 +250,23 @@ export class EyeGazeRig {
   updatePivots(native){this.pivots=this.getPivots(native);}
   capture(native,topology,positions,normals){
     this.updatePivots(native);
-    this.cache=[1,2].map(cid=>{
-      const ids=[];for(let i=0;i<topology.renderToVertex.length;i++)if(topology.componentId[topology.renderToVertex[i]]===cid)ids.push(i);
-      const p=new Float32Array(ids.length*3),n=new Float32Array(ids.length*3);
-      ids.forEach((id,i)=>{p.set(positions.subarray(id*3,id*3+3),i*3);n.set(normals.subarray(id*3,id*3+3),i*3);});
-      return {ids,p,n};
-    });
+    if(this.topology!==topology){
+      this.cache=[1,2].map(cid=>{
+        const ids=[];
+        for(let i=0;i<topology.renderToVertex.length;i++){
+          if(topology.componentId[topology.renderToVertex[i]]===cid)ids.push(i);
+        }
+        return {ids,p:new Float32Array(ids.length*3),n:new Float32Array(ids.length*3)};
+      });
+      this.topology=topology;
+    }
+    for(const {ids,p,n} of this.cache){
+      for(let i=0;i<ids.length;i++){
+        const src=ids[i]*3,dst=i*3;
+        p[dst]=positions[src];p[dst+1]=positions[src+1];p[dst+2]=positions[src+2];
+        n[dst]=normals[src];n[dst+1]=normals[src+1];n[dst+2]=normals[src+2];
+      }
+    }
   }
   applySurface(positions,normals,pose){
     if(!this.cache)return;
@@ -230,7 +283,7 @@ export class EyeGazeRig {
     }
     return native;
   }
-  exportState(settings,pose){return {version:16,settings:normalizeGaze(settings),appliedPose:pose,limits:GAZE_LIMITS,dynamics:GAZE_DYNAMICS,
+  exportState(settings,pose){return {version:16,settings:normalizeGaze(settings),appliedPose:pose,limits:GAZE_LIMITS,cameraLimits:CAMERA_GAZE_LIMITS,dynamics:GAZE_DYNAMICS,
     mode:'Rigid whole-globe rotation after facial symmetry; eyelashes remain on the unrotated eyelids.',
-    glbPolicy:'Current applied gaze is baked into neutral and all three facial morph endpoints. Camera-follow motion is a browser behavior, not a GLB animation.'};}
+    glbPolicy:'Current applied gaze is baked into neutral and all facial morph endpoints. Camera-follow motion is a browser behavior, not a GLB animation.'};}
 }

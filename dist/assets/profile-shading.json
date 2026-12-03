@@ -1,0 +1,57 @@
+{
+  "baseline": "2026-12-03-oblique-neck-v32",
+  "changedControls": 840,
+  "maximumMoveMm": 2.173040062189102,
+  "maxMirrorDeltaMm": 3.725290298461914e-06,
+  "maxBindDeltaErrorMm": 1.1641532182693481e-07,
+  "levels": {
+    "0": {
+      "affectedFaces": 2014,
+      "addedContacts": 0,
+      "existingContacts": 0,
+      "minPathAreaRatio": 0.6990419392572577
+    },
+    "1": {
+      "affectedFaces": 9724,
+      "addedContacts": 0,
+      "existingContacts": 0,
+      "minPathAreaRatio": 0.8206316812655913
+    },
+    "2": {
+      "affectedFaces": 42028,
+      "addedContacts": 0,
+      "existingContacts": 0,
+      "minPathAreaRatio": 0.8370268028190758
+    }
+  },
+  "regions": {
+    "cheek": {
+      "s2NormalTurnRmsPerMetre": [
+        27.354764990645066,
+        20.11110943214304
+      ]
+    },
+    "neck": {
+      "s2NormalTurnRmsPerMetre": [
+        46.3762267894444,
+        36.16943058204833
+      ]
+    }
+  },
+  "silhouetteChangedPixels1024": {
+    "front": 7,
+    "left_three_quarter": 7,
+    "left_profile": 0,
+    "back": 25,
+    "right_profile_mirrored_left": 0,
+    "right_three_quarter_mirrored_left": 7
+  },
+  "maximumAffectedS2MirrorErrorMm": 9.065293930223492e-05,
+  "nativeSha256": "d24acd69d43d68d33e11fed90e9f0153ac9f1b7d13753e40354d6fea3a688345",
+  "bindSha256": "ea689194e9a4eeedf4f65c878429060039c5c001651e546c1731323e9469e499",
+  "baselineNativeSha256": "d99efbbc339606d7a9595453dc5756c5f6e0078b22a084aed42dfd5d8bb2ca46",
+  "baselineBindSha256": "7ad678d9e4dc95d84993790bc2f062bcc1e3b4cbbed69da5824823b0f6f61120",
+  "revision": "2026-12-03-profile-shading-v33",
+  "method": "Paired lateral native offsets fitted to local surface curvature in the two annotated profile patches. Existing asymmetric S2 stencils, pinnae, eyes, nose and mouth locked. Same changes applied in bind space.",
+  "units": "Movement and mirror errors in millimetres. Curvature is the area-weighted RMS turn of adjacent S2 normals per metre in the weighted region core."
+}

@@ -1,0 +1,242 @@
+{
+  "baseline": "2026-12-03-profile-shading-v33",
+  "changedControls": 367,
+  "maximumMoveMm": 2.016425132751465,
+  "levels": {
+    "0": {
+      "affectedFaces": 872,
+      "existingContacts": 0,
+      "newContacts": 0,
+      "minPathAreaRatio": 0.5836344894527072
+    },
+    "1": {
+      "affectedFaces": 4144,
+      "existingContacts": 0,
+      "newContacts": 0,
+      "minPathAreaRatio": 0.6742888599110706
+    },
+    "2": {
+      "affectedFaces": 17816,
+      "existingContacts": 0,
+      "newContacts": 0,
+      "minPathAreaRatio": 0.6821884992234071
+    }
+  },
+  "regions": {
+    "upper": {
+      "s2NormalTurnRmsPerMetre": [
+        131.97460735323614,
+        69.15079724679029
+      ]
+    },
+    "lower": {
+      "s2NormalTurnRmsPerMetre": [
+        144.0353985642888,
+        97.91053876503388
+      ]
+    },
+    "corners": {
+      "s2NormalTurnRmsPerMetre": [
+        49.856029162344186,
+        45.118908495686384
+      ]
+    }
+  },
+  "silhouette": {
+    "front": 0,
+    "left_three_quarter": 0,
+    "left_profile": 69,
+    "back": 0,
+    "right_profile_mirrored_left": 69,
+    "right_three_quarter_mirrored_left": 0
+  },
+  "maximumAffectedS2MirrorErrorMm": 1.0113581083714962e-06,
+  "nativeSha256": "ce36372b92390d55b22ca35d193400d971b1eac9f273913242123f21b8066fdd",
+  "bindSha256": "26bfa468835c74c47d43fc4fc883aed1a4ec5638258a70ff6b3ba3bb66a97b58",
+  "baselineNativeSha256": "d24acd69d43d68d33e11fed90e9f0153ac9f1b7d13753e40354d6fea3a688345",
+  "baselineBindSha256": "ea689194e9a4eeedf4f65c878429060039c5c001651e546c1731323e9469e499",
+  "revision": "2026-12-03-perioral-shading-v34",
+  "expressionContacts": {
+    "anger0.5": {
+      "0": {
+        "affectedFaces": 872,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4144,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 17816,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "anger1": {
+      "0": {
+        "affectedFaces": 872,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4144,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 17816,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "mouthOpen0.5": {
+      "0": {
+        "affectedFaces": 872,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4144,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 17816,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "mouthOpen1": {
+      "0": {
+        "affectedFaces": 872,
+        "baselineContacts": 5,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4144,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 17816,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "neutral0": {
+      "0": {
+        "affectedFaces": 872,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4144,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 17816,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "pride0.5": {
+      "0": {
+        "affectedFaces": 872,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4144,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 17816,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "pride1": {
+      "0": {
+        "affectedFaces": 872,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4144,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 17816,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "smileClosed0.5": {
+      "0": {
+        "affectedFaces": 872,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4144,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 17816,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      }
+    },
+    "smileClosed1": {
+      "0": {
+        "affectedFaces": 872,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "1": {
+        "affectedFaces": 4144,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      },
+      "2": {
+        "affectedFaces": 17816,
+        "baselineContacts": 0,
+        "finalContacts": 0,
+        "addedContacts": 0
+      }
+    }
+  },
+  "method": "Paired depth-only fairing of the visible cutaneous upper lip, commissural skin and labiomental transition. S2 lip seam, oral cavity, nasal support and native oral rings fixed. Curvature is area-weighted RMS turning of neighboring S2 normals per metre on each patch core. Silhouette values are changed occupancy pixels at 1024 square."
+}

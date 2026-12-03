@@ -1,0 +1,85 @@
+{
+  "revision": "2026-12-03-oblique-neck-v32",
+  "reference": "gifs/07_blink.gif",
+  "referenceSha256": "f907f4cfb5b17c5e9a704e3d086a1cdc089736f3926902281b0d05963b612908",
+  "frameDurationMs": [
+    1100,
+    30,
+    30,
+    30,
+    60,
+    30,
+    40,
+    40,
+    40,
+    40
+  ],
+  "estimatedClosureFromMovingLids": [
+    0,
+    0.26,
+    0.68,
+    0.91,
+    1,
+    0.98,
+    0.82,
+    0.62,
+    0.29,
+    0
+  ],
+  "observation": "Tracked the moving lid margin and visible aperture, excluding detached eyeliner. No reference pixels are composited.",
+  "productionAssetSha256": {
+    "fitted.json": "b24fc4bb23f82b1464a9c04c3b458208d4998746770a9a44853d476db298ccac",
+    "fitted-vertices.bin": "d99efbbc339606d7a9595453dc5756c5f6e0078b22a084aed42dfd5d8bb2ca46",
+    "fitted-displacement.bin": "7ad678d9e4dc95d84993790bc2f062bcc1e3b4cbbed69da5824823b0f6f61120",
+    "skin-neck-chest.png": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "face-animation-symmetry-oblique-neck.json": "8618b9a9f94e780ea4306f0d0dc16282b1f8d30dd1a29f84e240a346c07790a7",
+    "blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86"
+  },
+  "nativeMatchesExistingLidRigAtPercent": {
+    "0": true,
+    "50": true,
+    "100": true
+  },
+  "s2VisibleGlobePixelsInFrontEyeCrop": {
+    "cropIn512Source": [
+      185,
+      180,
+      375,
+      370
+    ],
+    "rasterSize": 512,
+    "countsAtPercent": {
+      "0": 5514,
+      "50": 2467,
+      "100": 0
+    }
+  },
+  "s2LidSkinTrianglePairsRelativeToNeutral": {
+    "half": 0,
+    "full": 1048,
+    "fullPairsAbsentFromArchivedFullBlink": 0
+  },
+  "eyeAndLashClearance": {
+    "posesSampled": 30,
+    "states": "blink alone and mixed with smile, anger and pride at 100%; blink at 0, 50 and 100%; straight ahead, yaw +/-28, pitch +18/-22",
+    "minimumDryRootMm": 0.45906398935133264,
+    "minimumFreeLashBodyMm": 0.8722743504523955
+  },
+  "mixedBrowserExport": {
+    "requested": {
+      "smileClosed": 0,
+      "anger": 0,
+      "pride": 0.4,
+      "blink": 0.63
+    },
+    "glbWeights": {
+      "smileClosed": 0.08064,
+      "anger": 0,
+      "pride": 0.148,
+      "blink": 0.63
+    },
+    "glbSha256": "ecfef87a8b82ff005a4e1b1a796e68b352402488b6a9e824689f0446c3f596f1"
+  },
+  "browserExportAudit": "browser-export.json"
+}

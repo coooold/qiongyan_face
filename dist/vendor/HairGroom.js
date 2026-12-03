@@ -53,6 +53,39 @@ function bindSurface(ray, faces) {
   return {ids:face.ids, weights, point:closest};
 }
 
+// Bind visible edge follicles to nearby skin triangles once. A small spatial
+// grid also works with a sculpted head at the moment the groom is enabled.
+export function follicleBinder(model,positions){
+  const cells=new Map(),size=.009,faces=scalpFaces(model,positions);
+  const box=new Triangle(),probe=new Vector3(),closest=new Vector3();
+  const key=(x,y,z)=>x+1024*y+1048576*z;
+  for(const face of faces){
+    const [a,b,c]=face.points;
+    const lo=a.clone().min(b).min(c).divideScalar(size).floor();
+    const hi=a.clone().max(b).max(c).divideScalar(size).floor();
+    for(let z=lo.z;z<=hi.z;z++)for(let y=lo.y;y<=hi.y;y++)for(let x=lo.x;x<=hi.x;x++){
+      const k=key(x,y,z);
+      if(!cells.has(k))cells.set(k,[]);
+      cells.get(k).push(face);
+    }
+  }
+  return function bind(point){
+    const x=Math.floor(point.x/size),y=Math.floor(point.y/size),z=Math.floor(point.z/size);
+    let nearest=null,best=Infinity;
+    for(let dz=-2;dz<=2;dz++)for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+      const cell=cells.get(key(x+dx,y+dy,z+dz));
+      if(!cell)continue;
+      for(const face of cell){
+        box.set(...face.points).closestPointToPoint(point,probe);
+        const d=probe.distanceToSquared(point);
+        if(d<best){best=d;nearest=face;closest.copy(probe);}
+      }
+    }
+    if(!nearest)return null;
+    return {ids:nearest.ids,weights:Triangle.getBarycoord(closest,...nearest.points,new Vector3())};
+  };
+}
+
 const a = new Vector3(), b = new Vector3(), c = new Vector3(), normal = new Vector3();
 const gravityFrame=new Quaternion();
 function followSkin(binding, positions, result) {
@@ -156,6 +189,8 @@ export class HairGroom {
         wisp:new Vector3(),wispVelocity:new Vector3(),lengths:new Float32Array(STEPS+1)});
     }
     this.phase=0; this.accumulator=0; this.activeFor=0;
+    this.gravity=vec(0,-9.81,0);
+    this.windAxis=vec(1,0,0);
   }
 
   fit(positions,lengthScale=1) {
@@ -182,6 +217,22 @@ export class HairGroom {
             a.fromArray(this.offsets,g.first+3*j);a.y*=lengthScale;
             rest[j].add(a);this.collider.limit(rest[j]);
           }
+        }
+        if(j>PIN){
+          const t=(j-PIN)/(STEPS-PIN);
+          // A long U cut: the side layers clear the shoulders and the middle
+          // back retains length. Set rest lengths after cutting and draping.
+          const hem=.018*(1-u)**2-.033*smoothstep(u,.08,.89);
+          rest[j].y+=hem*lengthScale*smoothstep(t,.43,1);
+          if(j>STEPS-6){
+            const anchor=rest[STEPS-6],fall=(j-(STEPS-6))/6;
+            // Reduce the outward flare below the shoulders. The tips take a
+            // slight inward bend, limited by the actual bust surface.
+            const weight=.78*smoothstep(fall,0,1);
+            rest[j].x=lerp(rest[j].x,anchor.x-side*.003*(1-u),weight);
+            rest[j].z=lerp(rest[j].z,anchor.z-.004,weight);
+          }
+          this.collider.limit(rest[j]);
         }
         if(!this.initialized || j<=PIN){
           g.position[j].copy(rest[j]); g.previous[j].copy(rest[j]);
@@ -211,7 +262,15 @@ export class HairGroom {
       this.accumulator-=dt; this.phase+=dt; this.activeFor-=dt;
       this.step(dt,wind,turnAcceleration,turnVelocity); stepped=true;
     }
-    if(this.activeFor<=0)this.reset();
+    // Keep the settled pose under its current gravity and body contacts.
+    // A pitched head has a different equilibrium from the authored rest pose.
+    if(this.activeFor<=0){
+      const threshold=(.0008*dt)**2;
+      const moving=this.guides.some(g=>g.wispVelocity.lengthSq()>.0008**2 ||
+        g.position.some((p,j)=>j>PIN && p.distanceToSquared(g.previous[j])>threshold));
+      if(moving)this.activeFor=.20;
+      else this.accumulator=0;
+    }
     return stepped;
   }
 
@@ -222,11 +281,13 @@ export class HairGroom {
       // First bending mode of the much lighter loose fibers. Drive the
       // deflection independently of the pinned crown and dense falling locks.
       const shelter=.72+.22*Math.sin(7*g.u+g.side+2.7*this.phase);
-      const flow=wind*shelter-g.wispVelocity.x;
+      const flow=wind*shelter-g.wispVelocity.dot(this.windAxis);
       const stiffness=245+65*g.u;
       const lever=rest[PIN-3];
-      const force=normal.set(1.65*flow*Math.abs(flow)-angularAcceleration*lever.z,
-        .18*Math.abs(wind)*Math.sin(3*this.phase+9*g.u),angularAcceleration*lever.x);
+      const force=normal.copy(this.windAxis).multiplyScalar(1.65*flow*Math.abs(flow));
+      force.x-=angularAcceleration*lever.z;
+      force.y+=.18*Math.abs(wind)*Math.sin(3*this.phase+9*g.u);
+      force.z+=angularAcceleration*lever.x;
       force.addScaledVector(g.wisp,-stiffness).addScaledVector(g.wispVelocity,-13);
       g.wispVelocity.addScaledVector(force,dt);
       g.wisp.addScaledVector(g.wispVelocity,dt).clampLength(0,.025);
@@ -235,19 +296,20 @@ export class HairGroom {
         velocity.subVectors(point,previous[j]).multiplyScalar(.95);
         previous[j].copy(point);
         const gust=1+.20*Math.sin(this.phase*2.3+point.y*17)+.11*Math.sin(this.phase*4.4+point.z*33);
-        const air=wind*gust-velocity.x/dt;
-        const restoring=115-53*t;
+        const air=wind*gust-velocity.dot(this.windAxis)/dt;
+        const drag=(1.4-.38*t)*air*Math.abs(air);
+        const restoring=115-71*t;
         // The authored hanging curve is the equilibrium under gravity. Rotate
         // its balancing elastic force with the hanging span, then add world gravity.
         // This gives pendulum restoring torque without sagging a settled groom twice.
         b.subVectors(rest[j],rest[PIN]).normalize();
         c.subVectors(point,p[PIN]).normalize();
         gravityFrame.setFromUnitVectors(b,c);
-        normal.set(0,9.81,0).applyQuaternion(gravityFrame);
+        normal.set(0,9.81,0).applyQuaternion(gravityFrame).add(this.gravity).addScaledVector(this.windAxis,drag);
         point.add(velocity);
-        point.x+=dt*dt*(normal.x+restoring*(rest[j].x-point.x)+1.4*air*Math.abs(air)
+        point.x+=dt*dt*(normal.x+restoring*(rest[j].x-point.x)
           -angularAcceleration*point.z+angularVelocity**2*point.x);
-        point.y+=dt*dt*(normal.y-9.81+restoring*(rest[j].y-point.y));
+        point.y+=dt*dt*(normal.y+restoring*(rest[j].y-point.y));
         point.z+=dt*dt*(normal.z+restoring*(rest[j].z-point.z)+angularAcceleration*point.x+angularVelocity**2*point.z);
       }
       // Inextensible links, a compliant bend towards the combed rest curvature,

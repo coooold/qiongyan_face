@@ -17,6 +17,7 @@ async ({software})=>{
   }
   const radius=diameter*.001/2;
   geometry.setAttribute('fiberRadius',new THREE.Float32BufferAttribute([-radius,radius,-radius,radius],1));
+  geometry.setAttribute('rootCoverage',new THREE.Float32BufferAttribute([1,1,1,1],1));
   geometry.setIndex([0,2,1,1,2,3]);geometry.addGroup(0,6,1);
   const portrait={value:true},cards=hairMaterial(portrait,false),fibers=hairMaterial(portrait,true);
   fibers.userData.viewportHeight.value=size;
@@ -44,6 +45,44 @@ async ({software})=>{
       }
     }
   }
-  geometry.dispose();cards.dispose();fibers.dispose();renderer.dispose();
-  return {diameterPx:diameter,columns,brokenColumns,minCoverage,maxCoverage,meanCoverage:sum/columns};
+  function integratedFiberAlpha(opacity){
+    const attribute=geometry.getAttribute('rootCoverage');
+    attribute.array.fill(opacity);attribute.needsUpdate=true;
+    renderer.render(scene,camera);
+    let rgba;
+    if(software)rgba=renderer.context.getImageData(0,0,size,size).data;
+    else{
+      rgba=new Uint8Array(size*size*4);
+      const gl=renderer.getContext();gl.readPixels(0,0,size,size,gl.RGBA,gl.UNSIGNED_BYTE,rgba);
+    }
+    let sum=0;
+    for(let k=3;k<rgba.length;k+=4)sum+=rgba[k];
+    return sum;
+  }
+  const full=integratedFiberAlpha(1),halfOpacityRatio=integratedFiberAlpha(.5)/full;
+  scene.remove(mesh);
+  const patch=new THREE.PlaneGeometry(.035,.035);
+  for(const name of ['fiberTangent','fiberDepth','color'])patch.setAttribute(name,geometry.getAttribute(name));
+  const lock=new THREE.Mesh(patch,cards);lock.userData.headAccessory=true;
+  // The software hair shader shares both material passes on one mesh.
+  lock.material=[cards,fibers];patch.addGroup(0,6,0);
+  const lamp=new THREE.DirectionalLight(0xffffff,2);scene.add(lock,lamp);
+  portrait.value=false;
+  function sample(rotation,x,y,color){
+    lock.rotation.z=rotation;lamp.position.set(x,y,.77);lamp.color.set(color);
+    renderer.render(scene,camera);
+    if(software)return Array.from(renderer.context.getImageData(32,32,1,1).data).slice(0,3);
+    const pixel=new Uint8Array(4),gl=renderer.getContext();
+    gl.readPixels(32,32,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+    return Array.from(pixel).slice(0,3);
+  }
+  const relight={
+    horizontalFiberLightX:sample(0,.64,0,0xffffff),
+    horizontalFiberLightY:sample(0,0,.64,0xffffff),
+    verticalFiberLightX:sample(Math.PI/2,.64,0,0xffffff),
+    verticalFiberLightY:sample(Math.PI/2,0,.64,0xffffff),
+    redLight:sample(0,0,.64,0xff2008),blueLight:sample(0,0,.64,0x0820ff)
+  };
+  geometry.dispose();patch.dispose();cards.dispose();fibers.dispose();renderer.dispose();
+  return {diameterPx:diameter,columns,brokenColumns,minCoverage,maxCoverage,meanCoverage:sum/columns,halfOpacityRatio,relight};
 }

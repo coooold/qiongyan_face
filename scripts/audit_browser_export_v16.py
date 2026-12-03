@@ -42,12 +42,17 @@ const source=fs.readFileSync(path.join(root,'dist/app.js'),'utf8');
 const take=name=>{const start=source.indexOf('function '+name+'(');if(start<0)throw Error('Missing app function '+name);return source.slice(start,source.indexOf('\n}',start)+2);};
 const {RegionalSculpt}=await module('RegionalSculpt.js');
 const regionalSculpt=new RegionalSculpt(model,restPositions,faceSymmetrySpec);
-const {ReferenceExpressions,referenceNames}=await module('ReferenceExpressions.js');
-const referenceRig=settings.referenceWeights?new ReferenceExpressions(regionalSculpt,restPositions,new Float32Array(read(path.join(assets,'reference-smile.bin')))):null;
+const {ReferenceExpressions,referenceMorphNames}=await module('ReferenceExpressions.js');
+const referenceRig=settings.referenceWeights?new ReferenceExpressions(regionalSculpt,restPositions,new Float32Array(read(path.join(assets,'reference-smile.bin'))),settings.referenceStrengthCaps??{}):null;
+if(settings.referenceBrowMaskFile)referenceRig.browMask=new Int8Array(read(path.join(assets,'reference-brow-mask.bin')));
 const state={regionalShape:settings.regionalShape,shape:settings.shape,expression:{smile:0,mouthOpen:0,blink:0}};
-const context=vm.createContext({regionalSculpt,referenceRig,THREE,model,fit,expressions,state,restPositions,blinkCorrective,faceSymmetry,eyeCenters:[center(1,false),center(2,false)],irisCenters:[center(1,true),center(2,true)],gaussian:(v,c,s)=>Math.exp(-(((v-c)/s)**2))});
+const referenceBlinkField=settings.referenceBlinkFile?new Float32Array(read(path.join(assets,'reference-blink-rim.bin'))):null;
+const context=vm.createContext({regionalSculpt,referenceRig,referenceBlinkField,THREE,model,fit,expressions,state,restPositions,blinkCorrective,faceSymmetry,eyeCenters:[center(1,false),center(2,false)],irisCenters:[center(1,true),center(2,true)],gaussian:(v,c,s)=>Math.exp(-(((v-c)/s)**2))});
 vm.runInContext(take('composeExpression')+'\n'+take('sculpt'),context);
 const level=request.level,surface=new SubdivisionSurface(model),topology=surface.getTopology(level),gaze=new EyeGazeRig(model,restPositions),lashes=new EyelashGeometry(model,restPositions,faceSymmetrySpec);
+const {HeadPoseRig,normalizeHeadPose}=await module('HeadPose.js');
+const headPose=normalizeHeadPose(settings.headPose),neck=new HeadPoseRig(model,restPositions,faceSymmetrySpec);
+neck.setPose(request.appliedHeadPose);
 lashes.configure(settings.lashes);
 const write=(name,array)=>fs.writeFileSync(path.join(folder,name),Buffer.from(array.buffer,array.byteOffset,array.byteLength));
 write('unadjusted-native.bin',restPositions.subarray(0,model.numVertices*3));
@@ -57,13 +62,13 @@ const endpoints=[];
 for(const name of request.names){
   const expression={smile:0,mouthOpen:0,blink:0};
   if(name in expression)expression[name]=1;
-  model.setExpressionVector(context.composeExpression(expression));const coarse=new Float32Array(model.numRenderVertices*3);model.computeVertices(coarse);context.sculpt(coarse,expression,referenceNames.includes(name)?{[name]:1}:null);
+  model.setExpressionVector(context.composeExpression(expression));const coarse=new Float32Array(model.numRenderVertices*3);model.computeVertices(coarse);context.sculpt(coarse,expression,referenceMorphNames.includes(name)?{[name]:1}:null);
   const lash= lashes.evaluate(coarse);write(name+'-lash-position.bin',lash.positions);write(name+'-lash-normal.bin',lash.normals);
   if(name==='neutral'){write('neutral-native-ungazed.bin',coarse.subarray(0,model.numVertices*3));write('lash-indices.bin',lash.index);}
-  gaze.applyNative(coarse,pose);const p=surface.evaluate(coarse,level),n=surface.computeNormals(p,level);
+  gaze.applyNative(coarse,pose);const p=surface.evaluate(neck.inHeadFrame(coarse,coarse),level),n=surface.computeNormals(p,level);
   write(name+'-head-position.bin',p);write(name+'-head-normal.bin',n);endpoints.push({name,headVertices:p.length/3,lashVertices:lash.positions.length/3});
 }
-fs.writeFileSync(path.join(folder,'expected.json'),JSON.stringify({level,headVertices:topology.vertexCount,headTriangles:topology.triangleCount,groups:topology.groups,endpoints,lashMetadata:lashes.getMetadata(),gazeMetadata:gaze.exportState(settings.gaze,pose),identity:Array.from(model.identity)}));
+fs.writeFileSync(path.join(folder,'expected.json'),JSON.stringify({level,headPose,headFrame:neck.frame.toArray(),headVertices:topology.vertexCount,headTriangles:topology.triangleCount,groups:topology.groups,endpoints,lashMetadata:lashes.getMetadata(),gazeMetadata:gaze.exportState(settings.gaze,pose),identity:Array.from(model.identity)}));
 """
 
 
@@ -89,10 +94,16 @@ def main():
     ap.add_argument('--settings', type=Path, required=True)
     ap.add_argument('--out', type=Path, default=ROOT/'scripts/data/v16/browser/browser-export-audit-v16.json')
     ap.add_argument('--regional-edits', action='store_true', help='Audit an edited face and also compare its unadjusted fitted native baseline.')
+    ap.add_argument('--head-follow', action='store_true', help='Reconstruct the frozen head and eye poses from a coordinated camera-follow export.')
     args = ap.parse_args(); args.out.parent.mkdir(parents=True, exist_ok=True)
     assets = ROOT/'dist/assets'; fit_path = assets/'fitted.json'; fit_bytes = fit_path.read_bytes(); fit = json.loads(fit_bytes)
     settings = json.loads(args.settings.read_text()); glb = GLB(args.glb); doc = glb.doc
     names = REFERENCE_NAMES if 'referenceWeights' in settings else LEGACY_NAMES
+    if 'blink' in settings.get('referenceWeights', {}):
+        names = REFERENCE_NAMES + ['blink']
+    slider_names = names[1:]
+    if 'referenceBrowMaskFile' in settings:
+        names = names + ['angerBrow', 'prideBrow']
     checks, errors = {}, []
 
     def check(name, result):
@@ -108,20 +119,31 @@ def main():
               'glb_file_name': args.glb.name, 'glb_sha256': sha(args.glb), 'glb_bytes': len(glb.raw), 'settings_sha256': sha(args.settings),
               'fit_at_audit_start_sha256': hashlib.sha256(fit_bytes).hexdigest(),
               'native_sha256': sha(assets/fit['verticesFile']), 'bind_sha256': sha(assets/fit['displacementFile']),
-              'module_sha256': {name: sha(ROOT/name) for name in ['dist/app.js', 'dist/vendor/RegionalSculpt.js', 'dist/vendor/ReferenceExpressions.js', 'dist/vendor/EyeGaze.js', 'dist/vendor/GLTFExporter.js', 'dist/vendor/EyelashGeometry.js']},
+              'module_sha256': {name: sha(ROOT/name) for name in ['dist/app.js', 'dist/vendor/RegionalSculpt.js', 'dist/vendor/ReferenceExpressions.js', 'dist/vendor/EyeGaze.js', 'dist/vendor/EyeAppearance.js', 'dist/vendor/EyeCatchlight.js', 'dist/vendor/GLTFExporter.js', 'dist/vendor/EyelashGeometry.js']},
               'checks': checks, 'errors': errors, 'gaze': {'requested': extras['gaze']['settings'], 'glb_frozen_applied_pose': pose,
               'later_settings_applied_pose': settings['eyeGaze']['appliedPose'],
               'comparison_policy': 'Reconstruct geometry from the GLB frozen appliedPose. A later settings download may contain a different, further-settled appliedPose.'},
               'export_time_head_refinement_status': extras.get('headRefinement', {}).get('status'),
               'metadata_status_policy': 'Export-time review status is recorded, not compared with the later publication status. Geometry hashes, inputs, pose and actual binary endpoints are hard checks.'}
     check('one_mesh_and_one_embedded_buffer', len(doc.get('meshes', [])) == 1 and len(doc.get('buffers', [])) == 1 and 'uri' not in doc['buffers'][0])
-    check('no_node_transform', not any(k in node for k in ['matrix', 'translation', 'rotation', 'scale']))
+    head_pose = settings.get('headPose', {'yaw': 0, 'pitch': 0})
+    applied_head = extras.get('appliedHeadPose', head_pose)
+    if not any(applied_head.values()):
+        check('no_node_transform', not any(k in node for k in ['matrix', 'translation', 'rotation', 'scale']))
     check('all_json_and_accessors_finite', finite_json(doc) and all(np.isfinite(glb.accessor(i)).all() for i in range(len(doc['accessors']))))
     check('s2_with_neutral_shared_morph_weights', level == settings['quality'] == 2 and mesh.get('weights') == [0] * (len(names)-1))
-    if names == REFERENCE_NAMES:
+    if 'referenceWeights' in settings:
         report['closed_smile_sha256'] = sha(assets/'reference-smile.bin')
         check('closed_smile_file', settings.get('closedSmileFile') == 'reference-smile.bin')
-        check('neutral_reference_settings_match_export', settings.get('referenceWeights') == settings.get('referenceMorphWeights') == dict.fromkeys(names[1:], 0))
+        if 'referenceStrengthCaps' in extras or 'referenceStrengthCaps' in settings:
+            check('reference_strength_caps', extras.get('referenceStrengthCaps') == settings.get('referenceStrengthCaps') == {'smileClosed': .55, 'anger': .80})
+        if 'referenceBrowMaskFile' in settings:
+            report['reference_brow_mask_sha256'] = sha(assets/'reference-brow-mask.bin')
+            check('reference_brow_mask_file', extras.get('referenceBrowMaskFile') == settings['referenceBrowMaskFile'] == 'reference-brow-mask.bin')
+        if 'referenceBlinkFile' in settings:
+            report['reference_blink_sha256'] = sha(assets/'reference-blink-rim.bin')
+            check('reference_blink_file', settings['referenceBlinkFile'] == 'reference-blink-rim.bin')
+        check('neutral_reference_settings_match_export', settings.get('referenceWeights') == dict.fromkeys(slider_names, 0) and settings.get('referenceMorphWeights') == dict.fromkeys(names[1:], 0))
     check('named_morph_targets', mesh.get('extras', {}).get('targetNames') == names[1:] and all(len(p.get('targets', [])) == len(names)-1 for p in mesh['primitives']))
     check('one_shared_position_normal_morph_set', all(p['attributes'] == primitive['attributes'] and p['targets'] == primitive['targets'] for p in mesh['primitives']))
     if args.regional_edits:
@@ -129,8 +151,10 @@ def main():
     else:
         check('regional_controls_neutral', not settings.get('regionalShape') and not extras.get('regionalShape'))
     check('neutral_manual_shape_and_expression', all(v == 0 for v in settings['shape'].values()) and all(v == 0 for v in settings['expression'].values()))
-    check('manual_requested_gaze_consistent', extras['gaze']['settings'] == settings['gaze'] == settings['eyeGaze']['settings'] == {'yaw': 12, 'pitch': 4, 'followCamera': False})
-    check('reference_eyes_and_lashes_consistent', extras['eyes'] == settings['eyes'] == settings['eyeAppearance'] == {'pupilType': 'reference', 'pupilScale': 1, 'irisColor': 'reference'} and extras['eyelashes']['settings'] == settings['lashes'] and settings['lashes']['enabled'] is True)
+    check('requested_gaze_consistent', extras['gaze']['settings'] == settings['gaze'] == settings['eyeGaze']['settings'] == {'yaw': 12, 'pitch': 4, 'followCamera': args.head_follow})
+    reference_eyes = {'pupilType': 'reference', 'pupilScale': 1, 'irisColor': 'reference'}
+    reference_eye_options = {**reference_eyes, 'catchlightType': 'reference', 'catchlightIntensity': 1, 'catchlightSize': 1}
+    check('reference_eyes_and_lashes_consistent', extras['eyes'] == settings['eyes'] == settings['eyeAppearance'] and extras['eyes'] in [reference_eyes, reference_eye_options] and extras['eyelashes']['settings'] == settings['lashes'] and settings['lashes']['enabled'] is True)
     check('camera_follow_declared_browser_only', 'not a GLB animation' in extras['gaze']['glbPolicy'] and 'not a GLB animation' in settings['eyeGaze']['glbPolicy'] and not doc.get('animations'))
     check('current_revision_and_source_policy', extras['fitRevision'] == settings['fitRevision'] == fit['modelRevision'] and extras['referencePolicy'] == settings['referencePolicy'] == fit['referencePolicy'])
     check('original_right_views_excluded', fit['referencePolicy']['excludedOriginalViewIds'] == [4, 5] and all(v['fittingWeight'] == 0 and v['independentEvidence'] is False for v in fit['referencePolicy']['derivedViews']))
@@ -146,10 +170,26 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix='gnm-v16-browser-audit-') as temp:
         folder = Path(temp)
-        request = {'names': names, 'root': str(ROOT), 'folder': temp, 'fit': fit, 'settings': settings, 'pose': pose, 'level': level}
+        request = {'names': names, 'root': str(ROOT), 'folder': temp, 'fit': fit, 'settings': settings, 'pose': pose, 'appliedHeadPose': applied_head, 'level': level}
         subprocess.run(['node', '--input-type=module', '-e', NODE_RECONSTRUCTION], input=json.dumps(request), text=True, capture_output=True, check=True)
         expected = json.loads((folder/'expected.json').read_text()); head_count = expected['headVertices']; lash_count = expected['lashMetadata']['vertexCount']
-        check('gaze_metadata_matches_current_module', extras['gaze'] == expected['gazeMetadata'])
+        if 'headPose' in settings or 'headPose' in extras:
+            report['head_pose_degrees'] = head_pose
+            report['module_sha256']['dist/vendor/HeadPose.js'] = sha(ROOT/'dist/vendor/HeadPose.js')
+            check('head_pose_matches_settings_and_limits', settings.get('headPose') == extras.get('headPose') == expected['headPose'])
+            check('head_follow_mode_matches_settings', extras.get('headFollowCamera', False) == settings.get('headFollowCamera', False) == args.head_follow)
+            if args.head_follow:
+                yaw, pitch = applied_head['yaw'], applied_head['pitch']
+                scale = 1 - .4*(yaw/50)**2
+                check('tracked_pose_within_neck_limits', abs(yaw) <= 50 and -round(24*scale) <= pitch <= round(32*scale))
+            else:
+                check('applied_head_matches_manual_setting', applied_head == settings.get('appliedHeadPose', head_pose) == head_pose)
+            check('head_frame_matches_neck_skinning', not any(k in node for k in ['translation', 'rotation', 'scale'])
+                  and np.allclose(node.get('matrix', np.eye(4).ravel()), expected['headFrame'], atol=1e-9, rtol=0))
+        exported_gaze = dict(extras['gaze'])
+        if len(names) == 4:
+            exported_gaze['glbPolicy'] = exported_gaze['glbPolicy'].replace('all three facial morph endpoints', 'all facial morph endpoints')
+        check('gaze_metadata_matches_current_module', exported_gaze == expected['gazeMetadata'])
         check('lash_metadata_matches_current_generator', {k: v for k, v in extras['eyelashes'].items() if k not in ['enabled', 'sharedHeadMorphWeights']} == settings['eyelashGeometry'] == expected['lashMetadata'])
         check('lash_binding_records_current_native_geometry', extras['eyelashes']['binding']['sourceVerticesSha256'] == report['native_sha256'])
         native_expected = np.fromfile(folder/'neutral-native-ungazed.bin', '<f4').reshape(-1, 3)

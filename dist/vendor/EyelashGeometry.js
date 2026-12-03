@@ -9,7 +9,7 @@
  */
 import {EYELASH_BINDINGS, EYELASH_BINDING_META} from './EyelashBindings.js';
 
-export const EYELASH_GEOMETRY_VERSION='gnm-lashes-symmetric-photo-fan-v13';
+export const EYELASH_GEOMETRY_VERSION='gnm-lashes-approved-blink-fan-v14';
 export const DEFAULT_EYELASH_SETTINGS=Object.freeze({enabled:true,density:1,length:1,curl:.70});
 export const EYELASH_SETTING_RANGES=Object.freeze({density:[0,2],length:[.25,2],curl:[0,1]});
 export const EYELASH_MATERIAL=Object.freeze({name:'Natural brown-black eyelash fibers',color:0x241916,
@@ -257,6 +257,11 @@ export class EyelashGeometry {
           p2=add(p2,mul(adjustment,.66));p3=add(p3,adjustment);
         }
         // Half-embed each closed base ring in its actual skin triangle.
+        // The upper fan follows the descending lid. Subtract the same radial
+        // term at rest below, so the neutral curl and every root ring stay fixed.
+        const followLength=length*(arc.upper?1.10:.65);
+        lash.restRadialY=stable.radial[1];
+        lash.outerSweep=arc.upper?(arc.eyeComponent===1?1:-1)*1.9*smooth(.45,.95,t):0;
         const offsets=[],radialFollow=[];
         for(const along of RINGS){
           const center=add(rootOffset,bezier(p1,p2,p3,along));
@@ -267,11 +272,11 @@ export class EyelashGeometry {
           for(let side=0;side<SIDES;side++){
             const angle=side/SIDES*Math.PI*2;
             offsets.push(add(center,add(mul(lateral,r*Math.cos(angle)),mul(normal,r*Math.sin(angle)))));
-            radialFollow.push(length*.65*along);
+            radialFollow.push(followLength*along);
           }
         }
         offsets.push(rootOffset,add(rootOffset,p3));
-        radialFollow.push(0,length*.65);
+        radialFollow.push(0,followLength);
         // Near a canthus the skin tangent and radial directions can be almost
         // parallel. Stable globe diameter axes carry tube thickness; a bounded
         // linear radial term lets its length/curl follow lid motion naturally.
@@ -320,11 +325,15 @@ export class EyelashGeometry {
     if(!(output.positions instanceof Float32Array)||output.positions.length!==length)output.positions=new Float32Array(length);
     if(!(output.normals instanceof Float32Array)||output.normals.length!==length)output.normals=new Float32Array(length);
     for(let i=0;i<this.lashes.length;i++){
-      const f=stableFrame(this.lashes[i],coarsePositions);
+      const lash=this.lashes[i],f=stableFrame(lash,coarsePositions);
+      // Bring the outer fan toward the rim as the root descends. This is
+      // linear in native controls and zero at the neutral constructor pose.
+      const sweep=lash.outerSweep*(f.radial[1]-lash.restRadialY);
       for(let vertex=i*VERTICES_PER_LASH;vertex<(i+1)*VERTICES_PER_LASH;vertex++){
         const j=vertex*3,c=vertex*4;
         const x=this.coefficients[c],y=this.coefficients[c+1],z=this.coefficients[c+2],radial=this.coefficients[c+3];
         for(let axis=0;axis<3;axis++)output.positions[j+axis]=f.root[axis]+x*f.axes[0][axis]+y*f.axes[1][axis]+z*f.axes[2][axis]+radial*f.radial[axis];
+        output.positions[j]+=radial*sweep;
       }
     }
     computeNormals(output.positions,this.index,output.normals);

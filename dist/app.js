@@ -1,14 +1,19 @@
 import {RegionalSculpt,readSculptValues} from './vendor/RegionalSculpt.js';
+import {loadBlinkAppearance} from './vendor/BlinkAppearance.js';
+import {IdleMotion,restingIdle} from './vendor/IdleMotion.js';
+import {HeadPoseRig,HeadFollowMotion,cameraHeadTarget,HEAD_LIMITS,normalizeHeadPose,pitchLimits} from './vendor/HeadPose.js';
 import {mountSculptPanel} from './vendor/RegionalSculptPanel.js';
-import {ReferenceExpressions,referenceNames,referenceWeightAt,mixReferenceWeights} from './vendor/ReferenceExpressions.js';
+import {ReferenceExpressions,referenceNames,referenceMorphNames,referenceWeightAt,blinkWeightAt,mixReferenceWeights,referenceStrengthCaps} from './vendor/ReferenceExpressions.js?v=blink-brow-translation';
 import * as THREE from './vendor/three.module.js';
+import {applyPortraitShadow,blockerDistance,shadowDepthSpan} from './vendor/PortraitShadow.js';
+import {shadeSkin} from './vendor/SkinMaterial.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {parseContainer, GNMHeadModel, fetchWithProgress} from './vendor/GNMModel.js';
 import {SubdivisionSurface} from './vendor/SubdivisionSurface.js';
-import {EyeAppearance} from './vendor/EyeAppearance.js?v=12';
-import {EyelashGeometry, DEFAULT_EYELASH_SETTINGS, EYELASH_MATERIAL, normalizeEyelashSettings} from './vendor/EyelashGeometry.js?v=13';
-import {SymmetricDeformation} from './vendor/SymmetricDeformation.js?v=13';
-import {EyeGazeRig,GazeMotion,DEFAULT_GAZE,normalizeGaze,orthographicGaze} from './vendor/EyeGaze.js?v=2026-12-03-tracking-range';
+import {EyeAppearance,DEFAULT_EYE_OPTIONS,normalizeEyeOptions,hasProceduralCatchlight,EYE_CATCHLIGHT_GLB_POLICY} from './vendor/EyeAppearance.js?v=catchlights';
+import {EyelashGeometry, DEFAULT_EYELASH_SETTINGS, EYELASH_MATERIAL, normalizeEyelashSettings} from './vendor/EyelashGeometry.js?v=approved-blink';
+import {SymmetricDeformation} from './vendor/SymmetricDeformation.js?v=blink-bridge';
+import {EyeGazeRig,GazeMotion,DEFAULT_GAZE,normalizeGaze,orthographicGaze,coordinatedGaze} from './vendor/EyeGaze.js?v=2026-12-03-head-follow';
 
 // A real GNM mesh is evaluated here. The reference is only shown as an explicit
 // comparison overlay; it is never used as a view-facing billboard.
@@ -20,8 +25,9 @@ const state = {
   regionalShape:{},
   shape:Object.fromEntries(shapeKeys.map(k=>[k,0])),
   expression:{smile:0,mouthOpen:0,blink:0},
-  referenceWeights:{smileClosed:0,anger:0,pride:0},
-  eyes:{pupilType:'reference',pupilScale:1,irisColor:'reference'},
+  headPose:normalizeHeadPose(),headFollowCamera:false,idleEnabled:false,
+  referenceWeights:{smileClosed:0,anger:0,pride:0,blink:0},
+  eyes:{...DEFAULT_EYE_OPTIONS},
   gaze:{...DEFAULT_GAZE},
   lashes:{...DEFAULT_EYELASH_SETTINGS},
   hairPreview:{enabled:false,length:1,wind:0},
@@ -33,17 +39,35 @@ const STORAGE_SCHEMA = 3;
 const ARCHIVE_PREFIX = `${STORAGE}:archive:`;
 let renderer, scene, camera, controls, model, fit, expressions, mesh, geometry;
 let skinMaterials, referenceMaterials, clayMaterial, wires, refTexture, eyeTexture, restPositions, positions;
+let skinNormalMap, skinRoughnessMap;
+let blinkAppearance;
+const restingFiberColor=new THREE.Color(EYELASH_MATERIAL.color);
+const closedFiberColor=new THREE.Color(0x55392e);
 let surface, coarsePositions, coarseColors, bindDisplacement, blinkCorrective;
 let faceSymmetry=null, faceSymmetrySpec=null;
 let regionalSculpt,sculptPanel;
-let referenceRig,closedSmile,previewStart=null,previewWeight=1;
+let referenceRig,closedSmile,referenceBlinkField,referenceBrowMask,previewStart=null,previewWeight=1,previewBlink=1;
 let headAssembly,hairSystem,hairLoading;
+let headPoseRig,neckPositions,previewTurn=0,neckDirty=false;
+const inverseHeadRotation=new THREE.Quaternion(),previousHeadRotation=new THREE.Quaternion();
+const headFollowMotion=new HeadFollowMotion(),localSightline=new THREE.Vector3();
+let headTargetInRange=true;
+const idleMotion=new IdleMotion();
+let idle=restingIdle,appliedHeadPose={yaw:0,pitch:0};
+let idlePausedMs=0;
+let lastCameraChange=-Infinity;
+const manualUntil={head:0,gaze:0,expression:0,blink:0};
+const heldControls=new Map();
+const idleHeadOffset={yaw:0,pitch:0},priorIdleHeadOffset={yaw:0,pitch:0};
 let eyeAppearance, lashGenerator, lashMesh, lashMaterial, referenceLashMaterial;
 let gazeRig, gazeMotion=new GazeMotion(), lastGazeLabel=0;
 const gazeDirection=new THREE.Vector3();
+const corneaEuler=new THREE.Euler(0,0,0,'YXZ');
+const corneaView=new THREE.Quaternion();
+const corneaRotation=new THREE.Matrix4();
 let eyesDirty=false, lashesDirty=false, exporting=false;
 let sceneDirty=true, geometryDirty=true, lastFrame=0, viewportSquare=512;
-let hemisphere, ambient, keyLight, fillLight, rimLight, shadow, eyeCenters, irisCenters;
+let lightRig, directionalRig, hemisphere, ambient, keyLight, fillLight, rimLight, shadow, eyeCenters, irisCenters;
 let ready=false, toastTimer, frameCount=0, frameStarted=performance.now();
 let internalCameraChange=false, currentCamera, activePointers=0;
 let fitRevision='', preferenceWriteBlocked=false, recoveredPreset=null, presetRecoveryNotice='';
@@ -73,7 +97,7 @@ function select(selector,key,value) {
 }
 function persist(){
   if(!fitRevision||preferenceWriteBlocked)return;
-  try {localStorage.setItem(STORAGE,JSON.stringify({schema:STORAGE_SCHEMA,fitRevision,regionalShape:state.regionalShape,shape:state.shape,expression:state.expression,referenceWeights:state.referenceWeights,eyes:state.eyes,gaze:state.gaze,lashes:state.lashes,hairPreview:state.hairPreview,settings:state.settings,material:state.material,light:state.light,quality:state.quality}));} catch{}
+  try {localStorage.setItem(STORAGE,JSON.stringify({schema:STORAGE_SCHEMA,fitRevision,regionalShape:state.regionalShape,shape:state.shape,expression:state.expression,headPose:state.headPose,headFollowCamera:state.headFollowCamera,idleEnabled:state.idleEnabled,referenceWeights:state.referenceWeights,eyes:state.eyes,gaze:state.gaze,lashes:state.lashes,hairPreview:state.hairPreview,settings:state.settings,material:state.material,light:state.light,quality:state.quality}));} catch{}
 }
 async function resolveFitRevision(){
   if(typeof fit.modelRevision==='string'&&fit.modelRevision.trim())return fit.modelRevision.trim();
@@ -115,8 +139,12 @@ function restorePreferences(){
   if(['reference','studio','soft','side','balanced'].includes(saved.light))state.light=saved.light;
   if([0,1,2].includes(saved.quality))state.quality=saved.quality;
   if(saved.schema===STORAGE_SCHEMA&&saved.fitRevision===fitRevision){
+    state.idleEnabled=saved.idleEnabled===true;
     state.hairPreview.enabled=saved.hairPreview?.enabled===true;
     restore('hairPreview','wind',-1.8,1.8);restore('hairPreview','length',.72,1.12);
+    state.headPose=normalizeHeadPose(saved.headPose);
+    state.headFollowCamera=saved.headFollowCamera===true;
+    headFollowMotion.reset(state.headPose);
     state.regionalShape=readSculptValues(saved.regionalShape);
     for(const key of shapeKeys)restore('shape',key,-1,1);
     if(saved.referenceWeights){
@@ -128,12 +156,7 @@ function restorePreferences(){
       state.referenceWeights.smileClosed=THREE.MathUtils.clamp(saved.expression.smile,0,1);
     }
     restore('settings','zoom',.7,3);
-    if(saved.eyes&&typeof saved.eyes==='object'){
-      if(['reference','round','vertical','horizontal'].includes(saved.eyes.pupilType))state.eyes.pupilType=saved.eyes.pupilType;
-      if(saved.eyes.irisColor==='reference'||/^#[0-9a-f]{6}$/i.test(saved.eyes.irisColor||''))state.eyes.irisColor=saved.eyes.irisColor;
-      restore('eyes','pupilScale',.6,1.6);
-      if(state.eyes.pupilType==='reference')state.eyes.pupilScale=1;
-    }
+    if(saved.eyes&&typeof saved.eyes==='object')state.eyes=normalizeEyeOptions(saved.eyes);
     if(saved.lashes&&typeof saved.lashes==='object')state.lashes=normalizeEyelashSettings(saved.lashes);
     if(saved.gaze&&typeof saved.gaze==='object')state.gaze=normalizeGaze(saved.gaze);
   }else archivePreset(saved);
@@ -150,201 +173,49 @@ function archivedPresets(){
   if(recoveredPreset)records.set(recoveredPreset.archiveKey,recoveredPreset);
   return Array.from(records.values());
 }
+function syncHeadControls(){
+  const following=state.headFollowCamera,pose=following?headFollowMotion.pose:state.headPose;
+  const limits=pitchLimits(pose.yaw);
+  $('head-follow').checked=following;
+  $('head-pitch').min=limits.min;$('head-pitch').max=limits.max;
+  $('head-yaw').min=-HEAD_LIMITS.yaw;$('head-yaw').max=HEAD_LIMITS.yaw;
+  for(const axis of ['yaw','pitch']){
+    const input=$('head-'+axis),degrees=Math.round(pose[axis]);
+    input.disabled=following;input.value=degrees;
+    const direction=axis==='yaw'?(degrees<0?'向左':'向右'):(degrees<0?'低头':'抬头');
+    const label=degrees?`${direction} ${Math.abs(degrees)}°`:'正中 0°';
+    input.setAttribute('aria-valuetext',label);
+    document.querySelector(`output[for="${input.id}"]`).value=label;
+    input.style.setProperty('--range-progress',`${100*(degrees-input.min)/(input.max-input.min)}%`);
+  }
+  $('head-follow-info').hidden=!following;
+  $('head-follow-info').textContent=headTargetInRange?'头部追随中':'镜头超出追视范围，头部回正';
+}
 function syncSliders(){
-  document.querySelectorAll('input[type=range]:not([data-axis])').forEach(input=>{
+  syncHeadControls();
+  document.querySelectorAll('input[type=range]:not([data-axis]):not([data-head])').forEach(input=>{
     const key=input.dataset.param||input.dataset.setting||input.dataset.eye||input.dataset.lash||input.dataset.gaze||input.dataset.hair;
     const group=input.dataset.param?state.shape:input.dataset.setting?state.settings:input.dataset.eye?state.eyes:input.dataset.lash?state.lashes:input.dataset.gaze?state.gaze:input.dataset.hair?state.hairPreview:null;
     if(group) input.value=group[key];
     const output=document.querySelector(`output[for="${input.id}"]`);
-    if(output) output.value=input.dataset.gaze?`${Number(input.value).toFixed(1)}°`:Number(input.value).toFixed(2);
+    if(output) output.value=input.dataset.gaze?`${group[key].toFixed(1)}°`
+      :input.dataset.eye?.startsWith('catchlight')?`${Math.round(Number(input.value)*100)}%`:Number(input.value).toFixed(2);
     const fraction=(Number(input.value)-Number(input.min))/(Number(input.max)-Number(input.min));
     input.style.setProperty('--range-progress',`${fraction*100}%`);
   });
   select('.pupil-btn','pupil',state.eyes.pupilType);
+  select('.catchlight-btn','catchlight',state.eyes.catchlightType);
+  $('catchlight-controls').disabled=!hasProceduralCatchlight(state.eyes.catchlightType);
   syncReferenceControls();
   select('.iris-btn','iris',state.eyes.irisColor);
   $('lash-enabled').checked=state.lashes.enabled;
   $('lash-controls').setAttribute('aria-disabled',String(!state.lashes.enabled));
   document.querySelectorAll('[data-lash]').forEach(input=>input.disabled=!state.lashes.enabled);
   $('gaze-follow').checked=state.gaze.followCamera;
+  $('idle-enabled').checked=state.idleEnabled;
   document.querySelectorAll('[data-gaze]').forEach(input=>input.disabled=state.gaze.followCamera);
   $('gaze-manual').setAttribute('aria-disabled',String(state.gaze.followCamera));
 }
-function syncFitSummary(){
-  const symmetry=fit.jawSymmetry;
-  if(fit.comparisonFile==='cheek-perioral.json'){
-    $('fit-info').textContent='面颊与口周精修';
-    $('fit-info').title='在原侧光下修顺眼下至面颊、唇周至下巴的曲面过渡。';
-    $('fit-contour').textContent='面部曲面 · 双侧对称';
-    $('fit-contour').title='切换正面与左前白模，查看颊部及唇下沟的起伏。';
-    return;
-  }
-  if(fit.headRefinement?.version===29){
-    $('fit-info').textContent='正面颈侧轮廓精修';
-    $('fit-info').title='按正面原图修整两侧颈缘的宽度和弧线。';
-    $('fit-contour').textContent='正面颈缘 · 双侧镜像';
-    $('fit-contour').title='在正面白模下查看下颌下方至颈根的轮廓。';
-    return;
-  }
-  if(fit.headRefinement?.version===28){
-    $('fit-info').textContent='鼻孔孔缘精修';
-    $('fit-info').title='底视图查看双侧鼻孔圆弧。';
-    $('fit-contour').textContent='底视椭圆 · 侧面孔角收窄';
-    $('fit-contour').title='侧面查看靠脸一端的开口，底面查看鼻小柱两侧的弧线。';
-    return;
-  }
-  if(fit.headRefinement?.version===27){
-    $('fit-info').textContent='前颈至胸口侧影';
-    $('fit-info').title='按左侧原图修顺喉部中央与颈根前缘。';
-    $('fit-contour').textContent='左侧轮廓 · 平顺前颈';
-    $('fit-contour').title='切换左侧视角查看前颈弧线与胸口转折。';
-    return;
-  }
-  if(fit.headRefinement?.version===26){
-    $('fit-info').textContent='颈部与上胸精修';
-    $('fit-info').title='按四个固定视角调整颈根宽度、前颈位置和皮肤色调。';
-    $('fit-contour').textContent='颈肩轮廓 · 上胸肤色';
-    $('fit-contour').title='侧面查看前颈到上胸的过渡，正面查看颈根与锁骨区。';
-    return;
-  }
-  if(fit.headRefinement?.version===23){
-    $('fit-info').textContent='鼻孔后缘精修';
-    $('fit-info').title='双侧鼻孔靠脸的一端向鼻尖方向收短。';
-    $('fit-contour').textContent='侧面开口收短 · 双侧镜像';
-    $('fit-contour').title='切换左侧或右侧视角查看鼻孔后端。';
-    return;
-  }
-  if([22,24].includes(fit.headRefinement?.version)){
-    $('fit-info').textContent='耳下颊缘与侧颈精修';
-    $('fit-info').title='按正面照片修整耳垂与面颊的交接，平顺耳下方的侧颈隆起。';
-    $('fit-contour').textContent='正面轮廓 · 侧颈曲面';
-    $('fit-contour').title='正面查看耳下转折，切换左侧或耳背视角，用白模侧光观察颈部过渡。';
-    return;
-  }
-  if(fit.headRefinement?.version===21){
-    $('fit-info').textContent='鼻孔侧面精修';
-    $('fit-info').title='局部收顺鼻孔后缘，并调整浅层内壁的明暗过渡。';
-    $('fit-contour').textContent='双侧镜像 · 鼻翼轮廓保留';
-    $('fit-contour').title='切换左侧、左前及右侧视图可查看孔缘。';
-    return;
-  }
-  if(fit.headRefinement?.version===20){
-    $('fit-info').textContent='耳下至下巴 · 下颌线精修';
-    $('fit-info').title='依据正面、左前和左侧照片，修整下颌角到下巴的过渡。';
-    $('fit-contour').textContent='左前与侧面 · 双侧镜像';
-    $('fit-contour').title='切换左前、左侧和侧光白模，可查看耳下颌缘与颈部的转折。';
-    return;
-  }
-  if(fit.headRefinement?.version===19){
-    $('fit-info').textContent='正面下颌线精修';
-    $('fit-info').title='按正面照片对齐嘴角下方至下巴两侧的轮廓。';
-    $('fit-contour').textContent='双侧镜像 · 下巴圆弧过渡';
-    $('fit-contour').title='切换正面白模与侧光，可查看颌缘向下巴过渡的曲线。';
-    return;
-  }
-  if(fit.headRefinement?.version>=18){
-    $('fit-info').textContent='侧面眼位校准 · 内眼角精修';
-    $('fit-info').title='依据原左侧照片校准双眼位置，修顺内眼角过渡，并同步调整闭眼时的连接。';
-    $('fit-contour').textContent='鼻孔轮廓精修 · 双侧镜像';
-    $('fit-contour').title='保留鼻梁、鼻尖和鼻翼外形，收顺鼻孔开口及鼻底过渡；可切换白模与鼻底斜视检查。';
-    return;
-  }
-  if(fit.headRefinement?.version>=17){
-    $('fit-info').textContent='正面耳垂连接 · 双侧曲线同步';
-    $('fit-info').title='依据正面照片收顺耳垂底部回接头部的凹口，保留耳垂厚度和连续过渡，双耳保持镜像。';
-    $('fit-contour').textContent='耳根转折精修 · 真实网格';
-    $('fit-contour').title='可切换正面白模和左右耳特写，检查耳垂底部弧线与耳根附着曲线。';
-    return;
-  }
-  if(fit.headRefinement){
-    $('fit-info').textContent='耳旁与眼白修复 · 耳垂曲线精修';
-    $('fit-info').title='修顺耳旁头皮色带和眼白杂色；依正面图调整下耳垂与头部的连接曲线，左右保持镜像。';
-    $('fit-contour').textContent='正面耳垂 · 停顿后快速追视';
-    $('fit-contour').title='从正面和左右耳特写检查耳垂过渡；查看眼部并开启目光跟随镜头，观察短暂停留后快速转眼的节奏。';
-    return;
-  }
-  if(fit.earNoseRefinement){
-    $('fit-info').textContent='耳廓明暗对齐 · 耳根与鼻翼精修';
-    $('fit-info').title='耳部肤色和明暗与真实耳廓曲面重新对应，圆顺耳垂至脸部的连接以及鼻孔口缘；双侧保持镜像。';
-    $('fit-contour').textContent='耳部侧面与背面 · 鼻底白模检查';
-    $('fit-contour').title='皮肤、白模、表情与导出共用同一几何；可从耳部特写、耳背和鼻底斜视查看连接过渡。';
-    return;
-  }
-  if(fit.profileDetailRefinement){
-    $('fit-info').textContent='侧面精修 · 对称颈肩 · 自然视线';
-    $('fit-info').title='以原左侧照片精修鼻唇、下巴到颈部及双耳真实轮廓；眼球位置与颈肩形态同步校准。';
-    $('fit-contour').textContent='白模查看几何 · 眼部可调视线';
-    $('fit-contour').title='视线在有限转角内平缓运动，跟随镜头带有短暂延迟；左右脸保持同一镜像几何约束。';
-    return;
-  }
-  if(fit.faceRefinement){
-    $('fit-info').textContent='左前轮廓拟合 · 全脸对称平顺';
-    $('fit-info').title='以左前照片约束脸型，平顺额头、颞部、脸颊和下颌的异常凹凸；两侧眼睑、嘴唇和眼球同步镜像。';
-    $('fit-contour').textContent='白模检查全脸 · 侧光检查曲面';
-    $('fit-contour').title='同一真实网格用于肤色、白模、表情与导出；眼睑、唇线及鼻孔保留自然折线。';
-    return;
-  }
-  if(fit.detailRefinement){
-    $('fit-info').textContent='下巴与耳缘精修 · 眼部匹配';
-    $('fit-info').title='下巴肤色连续衔接，耳朵上缘按同一侧镜像；虹膜、眼白和睫毛依据原正面参考图校准。';
-    $('fit-contour').textContent='查看眼部、耳部特写与下巴底面';
-    $('fit-contour').title='所有视角共用同一网格与贴图。可切换肤色、白模，或在表情面板查看眉眼和嘴角的动作。';
-    return;
-  }
-  if(fit.surfaceCleanup){
-    $('fit-info').textContent='双耳镜像 · 耳后与鼻底精修';
-    $('fit-info').title='耳廓、耳背和耳根采用成对镜像曲面；清理耳后与鼻孔的旧贴图轮廓，修整颌下肤色过渡。';
-    $('fit-contour').textContent='可检查耳背、下巴底面与鼻底斜视';
-    $('fit-contour').title='下方快捷视角使用固定观察距离与俯仰角。左右检查视角关于模型对称平面镜像；肤色与白模可分别检查贴图和真实曲面。';
-    return;
-  }
-  if(fit.symmetricRefinement){
-    const refinement=fit.symmetricRefinement;
-    $('fit-info').textContent='下巴精修 · 鼻耳对称';
-    $('fit-info').title='下巴依据左侧参考精修；鼻部核心左右对称；耳朵以正面照片画面左耳为标准。';
-    const error=refinement.leftChinContourRMSEPx;
-    $('fit-contour').textContent=Number.isFinite(error)?`左侧下巴轮廓 ${error.toFixed(2)} px · 右侧及右前采用镜像参考`:'右侧与右前参考均来自左侧镜像';
-    $('fit-contour').title='在 512 × 512 原左侧照片的固定轮廓样本上测量。右侧镜像不作为独立照片重复计权；数值不是全图像素误差，手工调整后不会自动重算。';
-    return;
-  }
-  if(fit.profileContourRefinement){
-    const profile=fit.profileContourRefinement.targetedProfile;
-    $('fit-info').textContent='左侧轮廓精修 · 左右同步';
-    $('fit-info').title='依据左侧 90° 照片精修下巴、颌下与颈部衔接，左右两侧同步调整；可切换白模及下颌正视检查。';
-    $('fit-contour').textContent=`左侧下脸 ${profile.leftRMSE.toFixed(2)} px · 对称误差 ${symmetry.pairedSurfaceRmseMm.toFixed(2)} mm`;
-    $('fit-contour').title=`${profile.definition}。对称误差沿用固定下颌区域与面积权重，数值对应中性参考头型；手工调整后不会自动重算。`;
-    return;
-  }
-  if(fit.anatomyRefinement){
-    $('fit-info').textContent='耳鼻精修 · 曲面与局部肤色';
-    $('fit-info').title='耳垂与耳内褶皱、鼻孔边缘与内壁经过局部修整；可用下方特写按钮切换肤色和白模检查。';
-    $('fit-contour').textContent=`下颌局部对称误差：${symmetry.pairedSurfaceRmseMm.toFixed(2)} mm`;
-    $('fit-contour').title=`${symmetry.metricDefinition}。数值对应中性参考头型，手工调整后不会自动重算。`;
-    return;
-  }
-  if(symmetry){
-    $('fit-info').textContent='下颌镜像 · 以正视图左侧为基准';
-    $('fit-info').title='采用正视图中画面左侧的下颌轮廓，镜像到右侧，并平滑衔接下巴中线、脸颊和颈部。';
-    $('fit-contour').textContent=`下颌局部对称误差：${symmetry.pairedSurfaceRmseMm.toFixed(2)} mm`;
-    $('fit-contour').title=`${symmetry.metricDefinition}。数值对应中性参考头型的二级曲面，手工调整后不会自动重算；它不是全脸对称误差或照片拟合误差。`;
-    return;
-  }
-  const local=fit.profileValidation;
-  if(local?.jawNeck&&local?.lipSeam){
-    $('fit-info').textContent=`颏颈轮廓：左 ${local.jawNeck.leftRMSE.toFixed(2)} / 右 ${local.jawNeck.rightRMSE.toFixed(2)} px`;
-    $('fit-info').title=`${local.referenceTilePixels} × ${local.referenceTilePixels} 参考图，${local.surfaceLevel===2?'二级':'一级'}曲面。${local.jawNeck.definition}。数值对应中性参考头型，手工调整后不会自动重算。`;
-    $('fit-contour').textContent=`唇缝纵向：最差视角 ${local.lipSeam.worstViewRMSE.toFixed(2)} px`;
-    $('fit-contour').title=`正面、左右侧面和两个斜侧面分别测量唇缝，再取五个视角 RMSE 的最大值。${local.lipSeam.definition}。完整各视角结果随参数导出。`;
-    return;
-  }
-  const metric=Array.isArray(fit.metrics)?Math.sqrt(fit.metrics.reduce((sum,m)=>sum+(m.landmark_rmse_px**2)*m.count,0)/fit.metrics.reduce((sum,m)=>sum+m.count,0)):(fit.metrics?.landmark_rmse_px??fit.metrics?.landmarkRmsePx??fit.landmark_rmse_px);
-  const count=fit.aggregateMetrics?.landmark_count;
-  $('fit-info').textContent=typeof metric==='number'?`预设关键点误差 ${metric.toFixed(2)} px${count?` · ${count} 点`:''}`:'六视角形状拟合 · 参考图纹理';
-  $('fit-info').title='512 × 512 参考下，一级曲面固定标注集的重投影均方根误差。数值对应初始参考预设，手工调整后不会自动重算。二级曲面的独立结果保存在参数文件中；它不是全图像素误差。';
-  const contour=fit.aggregateMetrics?.silhouette_rmse_px;
-  $('fit-contour').textContent=typeof contour==='number'?`轮廓误差 ${contour.toFixed(2)} px · 512 px 参考`:'六视角联合求解 · 共享头型参数';
-}
-
 async function loadCompressedModel(){
   const data=await fetchWithProgress('./assets/gnm_head_web.bin.gz',p=>progress(p*.70,'载入 GNM 形状与表情数据'));
   if(!('DecompressionStream' in window)) throw new Error('此浏览器暂不支持模型解压，请使用新版 Chrome、Safari 或 Edge。');
@@ -361,13 +232,15 @@ async function initScene(){
     const context=canvas.getContext('webgl2',options);
     if(!context)throw new Error('WebGL2 unavailable');
     renderer=new THREE.WebGLRenderer({...options,canvas,context});
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=THREE.BasicShadowMap;
+    renderer.shadowMap.autoUpdate=false;
   } catch {
-    const {CanvasMeshRenderer}=await import('./vendor/SoftwareRenderer.js');
+    const {CanvasMeshRenderer}=await import('./vendor/SoftwareRenderer.js?v=skin-material');
     renderer=new CanvasMeshRenderer();
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1;
   renderer.setClearColor(0xecedf0,0);
   renderer.domElement.setAttribute('aria-label','可旋转的 GNM 三维头雕');
@@ -389,28 +262,44 @@ async function initScene(){
   controls.autoRotateSpeed=1;
   controls.addEventListener('change',()=>{
     markDirty();
+    lastCameraChange=performance.now();
     if(!internalCameraChange && state.compare) setCompare(false);
-    if(!internalCameraChange && ready){
+    if(!internalCameraChange && ready && $('view-name').textContent!=='自由视角'){
       $('view-name').textContent='自由视角';
       document.querySelectorAll('.view-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
     }
   });
   renderer.domElement.addEventListener('pointerdown',()=>activePointers++);
   window.addEventListener('pointerup',()=>activePointers=Math.max(0,activePointers-1));
+  window.addEventListener('pointercancel',()=>activePointers=Math.max(0,activePointers-1));
   renderer.domElement.addEventListener('webglcontextlost',event=>{
     event.preventDefault(); ready=false;
     $('loading').style.display='flex';
     progress(0,'图形上下文已中断，请刷新页面恢复模型。');
   });
-  ambient=new THREE.AmbientLight(0xffffff,1.25);
-  hemisphere=new THREE.HemisphereLight(0xe4e9f5,0x8c817a,.65);
-  keyLight=new THREE.DirectionalLight(0xfff3eb,2.0);
-  keyLight.position.set(-.45,.75,1.0);
-  fillLight=new THREE.DirectionalLight(0xe1eaff,.9);
-  fillLight.position.set(.6,.38,.6);
-  rimLight=new THREE.DirectionalLight(0xffffff,1.6);
-  rimLight.position.set(.2,.55,-.7);
-  scene.add(ambient,hemisphere,keyLight,fillLight,rimLight);
+  ambient=new THREE.AmbientLight();
+  hemisphere=new THREE.HemisphereLight();
+  keyLight=new THREE.DirectionalLight();
+  fillLight=new THREE.DirectionalLight();
+  rimLight=new THREE.DirectionalLight();
+  lightRig=new THREE.Group();
+  lightRig.add(ambient,hemisphere);
+  // Orbit the directional lamps about the bust so the depth maps cover it
+  // from every view, including the back. Keep the hemisphere at the origin.
+  directionalRig=new THREE.Group();
+  directionalRig.position.set(0,.235,.04);
+  directionalRig.add(keyLight,fillLight,rimLight,keyLight.target);
+  fillLight.target=rimLight.target=keyLight.target;
+  scene.add(lightRig,directionalRig);
+  for(const light of [keyLight,fillLight]){
+    const map=light.shadow;
+    const size=renderer.isSoftwareRenderer?768:Math.min(2048,renderer.capabilities.maxTextureSize);
+    map.mapSize.set(size,size);
+    Object.assign(map.camera,{left:-.22,right:.22,top:.22,bottom:-.22,near:.3,far:.3+shadowDepthSpan});
+    map.camera.updateProjectionMatrix();
+    map.bias=-.00016;
+    map.normalBias=.00035;
+  }
   const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;
   const ctx=canvas.getContext('2d');
   const radial=ctx.createRadialGradient(64,64,1,64,64,64);
@@ -445,8 +334,11 @@ function makeMesh(){
   coarsePositions=new Float32Array(model.numRenderVertices*3);
   model.computeVertices(coarsePositions);
   restPositions=coarsePositions.slice();
+  neckPositions=new Float32Array(coarsePositions.length);
+  headPoseRig=new HeadPoseRig(model,restPositions,faceSymmetrySpec);
   regionalSculpt=new RegionalSculpt(model,restPositions,faceSymmetrySpec);
   referenceRig=new ReferenceExpressions(regionalSculpt,restPositions,closedSmile);
+  referenceRig.browMask=referenceBrowMask;
   eyeCenters=[1,2].map(id=>{
     let count=0,center=[0,0,0];
     for(let i=0;i<model.numVertices;i++)if(model.componentId[i]===id){for(let j=0;j<3;j++)center[j]+=coarsePositions[i*3+j];count++;}
@@ -474,6 +366,17 @@ function makeMesh(){
   lashGenerator=new EyelashGeometry(model,restPositions,faceSymmetrySpec);
   lashMaterial=new THREE.MeshStandardMaterial({color:EYELASH_MATERIAL.color,roughness:EYELASH_MATERIAL.roughness,metalness:0,side:THREE.DoubleSide});
   referenceLashMaterial=new THREE.MeshBasicMaterial({color:EYELASH_MATERIAL.color,side:THREE.DoubleSide,toneMapped:false});
+  for(const material of [...skinMaterials,clayMaterial,lashMaterial])material.onBeforeCompile=applyPortraitShadow;
+  if(skinNormalMap){
+    const skin=skinMaterials[0];
+    skin.normalMap=skinNormalMap;
+    skin.roughnessMap=skinRoughnessMap;
+    skin.ior=1.42;
+    skin.specularIntensity=.80;
+    skin.onBeforeCompile=shadeSkin;
+  }
+  blinkAppearance.bind(skinMaterials[0]);
+  blinkAppearance.bind(referenceMaterials[0]);
   lashGenerator.configure(state.lashes);
   rebuildSurface();
 }
@@ -489,10 +392,20 @@ function syncEyeAppearance(){
   state.eyes=eyeAppearance.setOptions(state.eyes);
   eyesDirty=false;markDirty();
 }
+function catchlightBasis({yaw,pitch}){
+  const radians=Math.PI/180;
+  // Invert the same Y/X gaze rotation used for the eye mesh. The two eyes
+  // share a reflection map under the workbench's parallel viewing rays.
+  corneaEuler.set(-pitch*radians,yaw*radians,0);
+  corneaView.setFromEuler(corneaEuler).premultiply(headAssembly.quaternion).invert().multiply(camera.quaternion);
+  const m=corneaRotation.makeRotationFromQuaternion(corneaView).elements;
+  return [m[0],m[1],m[2],m[4],m[5],m[6],m[8],m[9],m[10]];
+}
 function applyGazeSurface(){
   if(!gazeRig?.cache)return;
   gazeRig.applySurface(positions,geometry.attributes.normal.array,gazeMotion.snapshot());
   geometry.attributes.position.needsUpdate=true;geometry.attributes.normal.needsUpdate=true;
+  if(renderer.shadowMap)renderer.shadowMap.needsUpdate=true;
   markDirty();
 }
 function captureGazeSurface(){
@@ -501,10 +414,36 @@ function captureGazeSurface(){
 }
 function updateGaze(time){
   if(!gazeRig||exporting)return;
-  const target=state.gaze.followCamera
-    ?orthographicGaze(camera.getWorldDirection(gazeDirection).negate())
-    :{...state.gaze,vergence:0};
-  if(gazeMotion.update(time/1000,target))applyGazeSurface();
+  let target={...state.gaze,vergence:0},compensated=false;
+  if(state.gaze.followCamera){
+    localSightline.copy(gazeDirection).applyQuaternion(inverseHeadRotation);
+    if(!state.headFollowCamera){
+      target=orthographicGaze(localSightline);
+      if(target.inRange&&(idle.headYaw||idle.headPitch||priorIdleHeadOffset.yaw||priorIdleHeadOffset.pitch)&&!previousHeadRotation.equals(inverseHeadRotation)){
+        const prior=orthographicGaze(localSightline.copy(gazeDirection).applyQuaternion(previousHeadRotation));
+        if(prior.inRange)compensated=gazeMotion.compensateHeadTurn(target.yaw-prior.yaw,target.pitch-prior.pitch);
+      }
+    }
+    else if(!headTargetInRange)target={yaw:0,pitch:0,vergence:0,inRange:false};
+    else{
+      target=coordinatedGaze(localSightline);
+      if(!previousHeadRotation.equals(inverseHeadRotation)){
+        const prior=coordinatedGaze(localSightline.copy(gazeDirection).applyQuaternion(previousHeadRotation));
+        compensated=gazeMotion.compensateHeadTurn(target.yaw-prior.yaw,target.pitch-prior.pitch);
+      }
+    }
+  }else{
+    // Keep the fixation anchored to the user's chosen head frame while
+    // a small idle neck movement takes up part of the eye excursion.
+    target.yaw-=idleHeadOffset.yaw;
+    target.pitch-=idleHeadOffset.pitch;
+    compensated=gazeMotion.compensateHeadTurn(priorIdleHeadOffset.yaw-idleHeadOffset.yaw,priorIdleHeadOffset.pitch-idleHeadOffset.pitch);
+  }
+  if(target.inRange!==false){
+    target.yaw+=idle.gazeYaw;
+    target.pitch+=idle.gazePitch;
+  }
+  if(gazeMotion.update(time/1000,target)||compensated)applyGazeSurface();
   if(time-lastGazeLabel>150){
     const p=gazeMotion.snapshot();
     let label=state.gaze.followCamera?'目光跟随中':'当前视线';
@@ -518,7 +457,6 @@ function updateLashes(reconfigure=false){
   if(reconfigure)lashGenerator.configure(state.lashes);
   if(!state.lashes.enabled){
     if(lashMesh)lashMesh.visible=false;
-    $('eye-info').textContent='瞳孔与虹膜设置随模型导出；立体睫毛已关闭。';
     lashesDirty=false;markDirty();return;
   }
   const data=lashGenerator.evaluate(coarsePositions);
@@ -536,9 +474,9 @@ function updateLashes(reconfigure=false){
     current.computeBoundingSphere();
   }
   lashMesh.visible=true;
+  lashMesh.receiveShadow=true;
   lashMesh.material=state.material==='skin'?(state.light==='reference'?referenceLashMaterial:lashMaterial):state.material==='wire'?lashMaterial:clayMaterial;
   lashMesh.userData.settings={...state.lashes};lashMesh.userData.lashCount=data.lashCount;
-  $('eye-info').textContent=`${data.lashCount} 根立体睫毛 · 随眼睑运动，与模型一起导出。`;
   lashesDirty=false;markDirty();
 }
 
@@ -547,6 +485,7 @@ function focusEyes(){
   if(state.compare)setCompare(false);
   state.settings.zoom=2.5;
   setView('front');setMaterial('skin');syncSliders();persist();
+  if($('inspector').classList.contains('open'))$('inspector-close').click();
   toast('眼部特写 · 重置视角可返回完整头部');
 }
 
@@ -584,6 +523,7 @@ function focusJaw(){
 }
 
 const detailViews={
+  'perioral-shading':{name:'唇周正面',target:[0,.232,.122],direction:[0,.12,1],scale:1800},
   'nose-front':{name:'鼻部正面',target:[0,.269,.128],direction:[0,.04,1],scale:3000},
   'nose-bottom':{name:'鼻部底面',target:[0,.262,.130],direction:[0,-.65,.76],scale:3000},
   'nose-bottom-left':{name:'鼻底左斜视',target:[0,.262,.130],direction:[.45,-.65,.61],scale:3000},
@@ -614,7 +554,7 @@ function focusDetail(id){
 function rebuildSurface(){
   const topology=surface.getTopology(state.quality);
   poseHead();
-  const nextPositions=surface.evaluate(coarsePositions,state.quality);
+  const nextPositions=surface.evaluate(posedControls(),state.quality);
   const next=new THREE.BufferGeometry();
   next.setAttribute('position',new THREE.BufferAttribute(nextPositions,3).setUsage(THREE.DynamicDrawUsage));
   next.setAttribute('normal',new THREE.BufferAttribute(surface.computeNormals(nextPositions,state.quality),3).setUsage(THREE.DynamicDrawUsage));
@@ -631,6 +571,7 @@ function rebuildSurface(){
   if(mesh){mesh.geometry=next;}
   else{
     mesh=new THREE.Mesh(next,skinMaterials);mesh.name='GNM_Reference_Bald_Head';
+    mesh.castShadow=mesh.receiveShadow=true;
     mesh.userData={model:'Google GNM Head 3.0',fitRevision,source:'https://github.com/google/GNM',hair:false,reference:fit.referenceFile||'reference.png',fitType:fit.fitMethod};
     headAssembly.add(mesh);
   }
@@ -678,8 +619,9 @@ function composeExpression(values){
 }
 
 const gaussian=(v,center,sigma)=>Math.exp(-(((v-center)/sigma)**2));
-function sculpt(out,expressionValues=state.expression,referenceWeights=null,envelope=1){
+function sculpt(out,expressionValues=state.expression,referenceWeights=null){
   const p=state.shape;
+  const rimWeight=referenceWeights?.blink||0;
   for(let i=0;i<model.numRenderVertices;i++){
     const src=model.uvSource?model.uvSource[i]:i;
     const component=model.componentId[src], region=model.regionId[src];
@@ -695,6 +637,29 @@ function sculpt(out,expressionValues=state.expression,referenceWeights=null,enve
     if(blinkCorrective&&expressionValues.blink>0){
       const b=expressionValues.blink;
       x+=b*blinkCorrective[src*3];y+=b*blinkCorrective[src*3+1];z+=b*blinkCorrective[src*3+2];
+    }
+    if(rimWeight && referenceBlinkField){
+      x+=rimWeight*referenceBlinkField[src*3];
+      y+=rimWeight*referenceBlinkField[src*3+1];
+      z+=rimWeight*referenceBlinkField[src*3+2];
+    }
+    const signedBrow=rimWeight && referenceRig?.browMask?.[src];
+    if(signedBrow){
+      // Rigid brow displacement at the GIF peak: 0.11 mm outward, 0.065 mm down.
+      // Blend only outside the visible brow and its subdivision support.
+      const mask=Math.abs(signedBrow)/127;
+      x+=mask*(rx+Math.sign(signedBrow)*.00011*rimWeight-x);
+      y+=mask*(ry-.000065*rimWeight-y);
+      z+=mask*(rz-z);
+    }
+    // The fitted GNM eye controls also displace the nasal bridge. Remove
+    // both lid and brow displacement before applying any independent sculpt.
+    if(rimWeight && component===0){
+      const midline=Math.abs(rx-faceSymmetry.planeXMetres);
+      const bridge=(1-THREE.MathUtils.smoothstep(midline,.012,.018))*
+        THREE.MathUtils.smoothstep(rz,.077,.096)*THREE.MathUtils.smoothstep(ry,.245,.262)*
+        (1-THREE.MathUtils.smoothstep(ry,.323,.340));
+      x+=bridge*(rx-x);y+=bridge*(ry-y);z+=bridge*(rz-z);
     }
     const headMask=THREE.MathUtils.smoothstep(ry,.16,.28);
     x*=1+p.headWidth*.085*headMask;
@@ -712,26 +677,75 @@ function sculpt(out,expressionValues=state.expression,referenceWeights=null,enve
     }
     out[i*3]=x;out[i*3+1]=y;out[i*3+2]=z;
   }
-  if(referenceWeights && envelope){
-    for(const [name,weight] of Object.entries(referenceWeights))referenceRig.apply(out,name,weight*envelope);
+  if(referenceWeights){
+    for(const [name,weight] of Object.entries(referenceWeights)){
+      if(name!=='blink')referenceRig.apply(out,name,weight);
+    }
   }
   faceSymmetry?.apply(out,restPositions);
   if(state.regionalShape && Object.keys(state.regionalShape).length) regionalSculpt.apply(out,state.regionalShape);
 }
-function poseHead(){
-  coarsePositions.set(restPositions);
-  sculpt(coarsePositions,state.expression,mixReferenceWeights(state.referenceWeights),previewWeight);
+function poseReference(out,weights){
+  const expression={...state.expression,blink:weights.blink??0};
+  if(expression.blink){
+    model.setExpressionVector(composeExpression(expression));
+    model.computeVertices(out);
+  }else out.set(restPositions);
+  sculpt(out,expression,weights);
 }
-function updateGeometry(){
-  poseHead();
-  fitHair();
-  surface.evaluate(coarsePositions,state.quality,positions);
+function currentReferenceWeights(){
+  const values={...state.referenceWeights};
+  if(previewStart===null){
+    if(referenceNames.every(key=>!values[key])){
+      values.smileClosed=idle.smileClosed;
+      values.anger=idle.anger;
+      values.pride=idle.pride;
+    }
+    if(!values.blink)values.blink=idle.blink;
+  }
+  return mixReferenceWeights(values,previewWeight,previewBlink);
+}
+function poseHead(){
+  const weights=currentReferenceWeights();
+  poseReference(coarsePositions,weights);
+  blinkAppearance.weight.value=THREE.MathUtils.smoothstep(weights.blink,0,1);
+  lashMaterial.color.lerpColors(restingFiberColor,closedFiberColor,blinkAppearance.weight.value);
+  referenceLashMaterial.color.copy(lashMaterial.color);
+}
+function posedControls(){
+  const pose=state.headFollowCamera?headFollowMotion.pose:state.headPose;
+  const baseYaw=THREE.MathUtils.clamp(pose.yaw+previewTurn,-HEAD_LIMITS.yaw,HEAD_LIMITS.yaw);
+  const gain=state.headFollowCamera ? .35 : 1;
+  const yaw=THREE.MathUtils.clamp(baseYaw+gain*idle.headYaw,-HEAD_LIMITS.yaw,HEAD_LIMITS.yaw);
+  const {min,max}=pitchLimits(yaw);
+  const pitch=THREE.MathUtils.clamp(pose.pitch+gain*idle.headPitch,min,max);
+  const baseLimits=pitchLimits(baseYaw);
+  idleHeadOffset.yaw=yaw-baseYaw;
+  idleHeadOffset.pitch=pitch-THREE.MathUtils.clamp(pose.pitch,baseLimits.min,baseLimits.max);
+  appliedHeadPose={yaw,pitch};
+  headPoseRig.setPose(appliedHeadPose);
+  headAssembly.position.setFromMatrixPosition(headPoseRig.frame);
+  headAssembly.quaternion.copy(headPoseRig.rotation);
+  inverseHeadRotation.copy(headPoseRig.rotation).invert();
+  neckDirty=false;
+  return headPoseRig.inHeadFrame(coarsePositions,neckPositions);
+}
+function updateNeckSurface(faceChanged=false){
+  surface.evaluate(posedControls(),state.quality,positions);
   geometry.attributes.position.needsUpdate=true;
   surface.computeNormals(positions,state.quality,geometry.attributes.normal.array);geometry.attributes.normal.needsUpdate=true;
   geometry.computeBoundingSphere();
+  if(hairSystem?.mesh.visible)hairSystem.shadow.fit(geometry);
+  // The globes stay rigid in skull space during a neck-only movement.
+  if(faceChanged)captureGazeSurface();else applyGazeSurface();
+  markDirty();
+}
+function updateGeometry(){
+  poseHead();
+  updateNeckSurface(true);
+  fitHair();
   updateCavityLighting();
   updateLashes(lashesDirty);
-  captureGazeSurface();
   geometryDirty=false;markDirty();
 }
 function updateCavityLighting(){
@@ -807,27 +821,53 @@ function syncAppearance(){
   if(mesh){mesh.material=state.material==='skin'?(state.light==='reference'?referenceMaterials:skinMaterials):clayMaterial;wires.visible=state.material==='wire';}
   if(lashMesh)lashMesh.material=state.material==='skin'?(state.light==='reference'?referenceLashMaterial:lashMaterial):state.material==='wire'?lashMaterial:clayMaterial;
   const photo=state.light==='reference'&&state.material==='skin';
+  keyLight.castShadow=!photo;
+  fillLight.castShadow=state.light==='balanced';
+  if(renderer.shadowMap)renderer.shadowMap.needsUpdate=true;
   if(hairSystem)hairSystem.portraitLighting.value=state.light==='reference';
   $('setting-exposure').disabled=photo;
   $('setting-roughness').disabled=photo;
 }
+// The broad source controls diffuse modelling. The weaker directional lamps
+// supply highlights and edge separation on the skin, eyes and hair.
+const portraitLights={
+  studio:   {direction:[-.65,.65,.85], ground:0x989898, broad:2.12, key:1.04, fill:.44, rim:.48, spread:.24},
+  soft:     {direction:[-.30,.55,1.0], ground:0xcacaca, broad:2.64, key:.48, fill:.13, rim:.20, spread:.45},
+  side:     {direction:[-1,.40,.46],   ground:0x969696, broad:2.28, key:1.4, fill:.42, rim:.42, spread:.14},
+  balanced: {direction:[0,.45,1.0],    ground:0xb4b4b4, broad:2.25, key:.58, fill:.58, rim:.30, spread:.26},
+};
 function setLighting(value){
   state.light=value;
-  keyLight.color.set(0xfff3eb);fillLight.color.set(0xe1eaff);
-  fillLight.position.set(.6,.38,.6);rimLight.position.set(.2,.55,-.7);
-  if(value==='balanced'){
-    ambient.intensity=1.25;hemisphere.intensity=.65;keyLight.intensity=1.5;fillLight.intensity=1.5;rimLight.intensity=.8;
+  // Filter width in metres keeps the penumbra consistent across backends.
+  for(const light of [keyLight,fillLight]){
+    const map=light.shadow;
+    map.radius=blockerDistance*(portraitLights[value]?.spread??.24)*map.mapSize.x/(map.camera.right-map.camera.left);
+  }
+  fillLight.position.set(.6,.38,.6);
+  rimLight.position.set(.2,.55,-.7);
+  if(value==='reference'){
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    ambient.intensity=1.25;
+    hemisphere.color.set(0xe4e9f5);hemisphere.groundColor.set(0x8c817a);
+    hemisphere.position.set(0,1,0);hemisphere.intensity=.65;
+    keyLight.color.set(0xfff3eb);keyLight.position.set(-.45,.75,1);
+    fillLight.color.set(0xe1eaff);
+    keyLight.intensity=2;fillLight.intensity=.9;rimLight.intensity=1.6;
+  }else{
+    const rig=portraitLights[value];
+    // The sRGB atlas already carries the photograph's contrast. Apply the
+    // light and exposure in linear space, then encode to sRGB only once.
+    renderer.toneMapping=THREE.LinearToneMapping;
+    ambient.intensity=0;
+    hemisphere.color.set(0xffffff);hemisphere.groundColor.set(rig.ground);
+    hemisphere.position.fromArray(rig.direction);hemisphere.intensity=rig.broad;
     keyLight.color.set(0xffffff);fillLight.color.set(0xffffff);
-    keyLight.position.set(-.65,.55,.8);fillLight.position.set(.65,.55,.8);rimLight.position.set(0,.55,-.7);
-  } else if(value==='soft'){
-    ambient.intensity=1.65;hemisphere.intensity=.45;keyLight.intensity=1.25;fillLight.intensity=.85;rimLight.intensity=.8;
-    keyLight.position.set(-.45,.7,1.0);
-  } else if(value==='side'){
-    ambient.intensity=.45;hemisphere.intensity=.35;keyLight.intensity=3.0;fillLight.intensity=.15;rimLight.intensity=1.3;
-    keyLight.position.set(-1,.55,.4);
-  } else {
-    ambient.intensity=1.25;hemisphere.intensity=.65;keyLight.intensity=2;fillLight.intensity=.9;rimLight.intensity=1.6;
-    keyLight.position.set(-.45,.75,1.0);
+    keyLight.position.fromArray(rig.direction);
+    if(value==='balanced'){
+      keyLight.position.set(-.65,.55,.8);fillLight.position.set(.65,.55,.8);
+      rimLight.position.x=0;
+    }
+    keyLight.intensity=rig.key;fillLight.intensity=rig.fill;rimLight.intensity=rig.rim;
   }
   syncAppearance();select('.light-btn','light',value);markDirty();persist();
 }
@@ -880,17 +920,23 @@ function prepareExportVertexColors(exportGeometry,materials){
 }
 async function exportGLB(){
   if(!ready||exporting)return;
-  stopReferencePreview();
+  if(!state.idleEnabled)stopReferencePreview();
   exporting=true;
+  const freezeTime=performance.now();
   const button=$('export-obj');button.disabled=true;$('export-settings').disabled=true;$('inspector').inert=true;
   toast('正在生成包含眼部、睫毛与表情的 GLB…');
-  let exportedGeometry,exportedMaterials;
+  let exportedGeometry,exportedMaterials,catchlightSnapshot,blinkSnapshot;
   try{
     if(eyesDirty)syncEyeAppearance();
-    if(geometryDirty)updateGeometry();
+    if(previewTurn&&!state.idleEnabled){previewTurn=0;neckDirty=true;}
+    if(geometryDirty)updateGeometry();else if(neckDirty)updateNeckSurface();
     if(lashesDirty)updateLashes(true);
     const gazePose=gazeMotion.snapshot();
+    const weights=currentReferenceWeights(),exportHeadPose={...appliedHeadPose};
     const gazeExport=gazeRig.exportState(state.gaze,gazePose);
+    const exportLight=state.light;
+    const reflectionBasis=catchlightBasis(gazePose);
+    catchlightSnapshot=eyeAppearance.snapshotCatchlight(exportLight,reflectionBasis);
     const {GLTFExporter}=await import('./vendor/GLTFExporter.js');
     exportedGeometry=geometry.clone();
     const temp=restPositions.slice(),neutral={smile:0,mouthOpen:0,blink:0};
@@ -898,17 +944,16 @@ async function exportGLB(){
     const includeLashes=state.lashes.enabled&&lashGenerator.getTopology().vertexCount>0;
     const neutralLashes=includeLashes?lashGenerator.evaluate(temp):null;
     gazeRig.applyNative(temp,gazePose);
-    const neutralPositions=surface.evaluate(temp,state.quality);
+    const neutralPositions=surface.evaluate(headPoseRig.inHeadFrame(temp,temp),state.quality);
     exportedGeometry.setAttribute('position',new THREE.BufferAttribute(neutralPositions,3));
     exportedGeometry.setAttribute('normal',new THREE.BufferAttribute(surface.computeNormals(neutralPositions,state.quality),3));
     if(neutralLashes)appendLashGeometry(exportedGeometry,neutralLashes,skinMaterials.length);
     const targets=[],normalTargets=[];
-    for(const name of referenceNames){
-      temp.set(restPositions);
-      sculpt(temp,neutral,{[name]:1});
+    for(const name of referenceMorphNames){
+      poseReference(temp,{[name]:1});
       const targetLashes=includeLashes?lashGenerator.evaluate(temp):null;
       gazeRig.applyNative(temp,gazePose);
-      const targetPositions=surface.evaluate(temp,state.quality);
+      const targetPositions=surface.evaluate(headPoseRig.inHeadFrame(temp,temp),state.quality);
       const attr=new THREE.BufferAttribute(targetLashes?joinFloatBuffers(targetPositions,targetLashes.positions):targetPositions,3);attr.name=name;targets.push(attr);
       const targetNormals=surface.computeNormals(targetPositions,state.quality);
       const normalAttr=new THREE.BufferAttribute(targetLashes?joinFloatBuffers(targetNormals,targetLashes.normals):targetNormals,3);normalAttr.name=name;normalTargets.push(normalAttr);
@@ -916,33 +961,60 @@ async function exportGLB(){
     exportedGeometry.morphAttributes.position=targets;
     exportedGeometry.morphAttributes.normal=normalTargets;
     exportedGeometry.morphTargetsRelative=false;
-    exportedMaterials=(state.light==='reference'?referenceMaterials:skinMaterials).map(material=>material.clone());
-    if(includeLashes)exportedMaterials.push((state.light==='reference'?referenceLashMaterial:lashMaterial).clone());
+    blinkSnapshot=blinkAppearance.snapshot();
+    exportedMaterials=(exportLight==='reference'?referenceMaterials:skinMaterials).map((material,index)=>{
+      const copy=material.clone();
+      if(blinkSnapshot&&index===0)copy.map=blinkSnapshot;
+      if(catchlightSnapshot&&index>=4){
+        if(exportLight==='reference')copy.map=catchlightSnapshot;
+        else copy.emissiveMap=catchlightSnapshot;
+      }
+      return copy;
+    });
+    if(includeLashes)exportedMaterials.push((exportLight==='reference'?referenceLashMaterial:lashMaterial).clone());
     prepareExportVertexColors(exportedGeometry,exportedMaterials);
     const exported=new THREE.Mesh(exportedGeometry,exportedMaterials);
     exported.name='GNM_Bald_Reference';exported.userData={...mesh.userData,regionalShape:{...state.regionalShape},eyes:eyeAppearance.exportState(),gaze:gazeExport,profileDetailRefinement:fit.profileDetailRefinement,earNoseRefinement:fit.earNoseRefinement,headRefinement:fit.headRefinement,eyelashes:{...lashGenerator.getMetadata(),enabled:includeLashes,sharedHeadMorphWeights:true},totalTriangles:exportedGeometry.index.count/3,fit:fit.metrics||fit.summary||{},profileValidation:fit.profileValidation,jawSymmetry:fit.jawSymmetry,anatomyRefinement:fit.anatomyRefinement,profileContourRefinement:fit.profileContourRefinement,symmetricRefinement:fit.symmetricRefinement,surfaceCleanup:fit.surfaceCleanup,detailRefinement:fit.detailRefinement,faceRefinement:fit.faceRefinement,faceAnimationSymmetry:faceSymmetrySpec,referencePolicy:fit.referencePolicy,reference:fit.referenceFile||'reference.png',cavityLighting:'Material brightness is a snapshot of the current expression; browser cavity-light compensation is not a GLB animation.',license:'Apache-2.0; retain upstream notices for GNM and XR Blocks'};
+    exported.userData.blinkAppearance={weight:blinkAppearance.weight.value,material:'snapshot of the current eyelid colour',lashes:'shared head morph weights'};
+    exported.userData.skinAppearanceProvenance=fit.skinAppearanceProvenance;
+    if(catchlightSnapshot)exported.userData.eyeCatchlight={basis:reflectionBasis,glbPolicy:EYE_CATCHLIGHT_GLB_POLICY};
+    exported.userData.referenceStrengthCaps=referenceStrengthCaps;
+    exported.userData.referenceBrowMaskFile='reference-brow-mask.bin';
+    exported.userData.headPose={...state.headPose};
+    exported.userData.headFollowCamera=state.headFollowCamera;
+    exported.userData.appliedHeadPose=exportHeadPose;
+    exported.userData.idleEnabled=state.idleEnabled;
+    exported.position.copy(headAssembly.position);
+    exported.quaternion.copy(headAssembly.quaternion);
     exported.updateMorphTargets();
-    const weights=mixReferenceWeights(state.referenceWeights);
-    exported.morphTargetInfluences=referenceNames.map(name=>weights[name]);
+    exported.morphTargetInfluences=referenceMorphNames.map(name=>weights[name]);
     const output=await new GLTFExporter().parseAsync(exported,{binary:true,onlyVisible:true});
     const bytes=download(output,'GNM-bald-head.glb','model/gltf-binary');
-    geometryDirty=true;toast(`已导出 GLB · ${(bytes/1048576).toFixed(1)} MB · ${referenceNames.length} 个表情形态`);
+    geometryDirty=true;toast(`已导出 GLB · ${(bytes/1048576).toFixed(1)} MB · ${referenceNames.length} 个表情、2 个眉部校正形态`);
   }catch(error){console.error(error);toast(`导出失败：${error.message}`);}
   finally{
-    exportedGeometry?.dispose();exportedMaterials?.forEach(material=>material.dispose());exporting=false;
+    const paused=performance.now()-freezeTime;
+    idlePausedMs+=paused;
+    if(previewStart!==null)previewStart+=paused;
+    exportedGeometry?.dispose();exportedMaterials?.forEach(material=>material.dispose());catchlightSnapshot?.dispose();blinkSnapshot?.dispose();exporting=false;
     button.disabled=false;$('export-settings').disabled=false;
     $('inspector').inert=window.matchMedia('(max-width:980px)').matches&&!$('inspector').classList.contains('open');geometryDirty=true;
   }
 }
 function exportSettings(){
-  if(!ready)return;
-  stopReferencePreview();
+  if(!ready||exporting)return;
+  if(!state.idleEnabled)stopReferencePreview();
+  if(geometryDirty)updateGeometry();else if(neckDirty)updateNeckSurface();
   if(eyesDirty)syncEyeAppearance();
   if(lashesDirty)updateLashes(true);
+  const basePose=state.headFollowCamera?headFollowMotion.pose:state.headPose;
+  const exportPose=!state.idleEnabled&&previewTurn ? basePose : appliedHeadPose;
   const data={
-    format:'gnm-bald-studio',version:3,model:'GNM Head 3.0',fitRevision,
+    format:'gnm-bald-studio',version:3,model:'GNM Head 3.0',fitRevision,referenceStrengthCaps,
+    skinAppearanceProvenance:fit.skinAppearanceProvenance,
     identity:Array.from(model.identity),baseExpression:fit.expression||[],
-    expressionPresetsFile:'expressions.json',closedSmileFile:'reference-smile.bin',cameras:fit.cameras,
+    blinkAppearance:{file:'blink-closed-lids.json',weight:blinkAppearance.weight.value},
+    expressionPresetsFile:'expressions.json',closedSmileFile:'reference-smile.bin',referenceBlinkFile:'reference-blink-rim.bin',referenceBrowMaskFile:'reference-brow-mask.bin',cameras:fit.cameras,
     cameraConvention:fit.cameraConvention,referenceTilePixels:512,
     eyeTextureFile:fit.eyeTextureFile,eyeStudioTextureFile:fit.eyeStudioTextureFile,eyeAppearanceFile:fit.eyeAppearanceFile,
     eyeAppearance:eyeAppearance.exportState(),eyeGaze:gazeRig.exportState(state.gaze,gazeMotion.snapshot()),profileDetailRefinement:fit.profileDetailRefinement,earNoseRefinement:fit.earNoseRefinement,headRefinement:fit.headRefinement,eyelashGeometry:lashGenerator.getMetadata(),
@@ -950,8 +1022,8 @@ function exportSettings(){
       units:'meters',applyBefore:'identity, expression and skinning; add to original GNM template',
       values:Array.from(bindDisplacement),
     }:null,
-    blinkCorrective:blinkCorrective?{units:'meters',weight:'expression.blink',applyAfter:'base GNM blink and lid closure; before local shape sliders',values:Array.from(blinkCorrective)}:null,
-    ...state,referenceMorphWeights:mixReferenceWeights(state.referenceWeights),subdivision:mesh.userData.subdivision,
+    blinkCorrective:blinkCorrective?{units:'meters',weight:'referenceMorphWeights.blink',applyAfter:'base GNM blink and lid closure; before local shape sliders',values:Array.from(blinkCorrective)}:null,
+    ...state,appliedHeadPose:{...exportPose},referenceMorphWeights:currentReferenceWeights(),subdivision:mesh.userData.subdivision,
     fit:fit.aggregateMetrics||fit.metrics||fit.summary||{},surfaceMetrics:fit.surfaceMetrics,profileValidation:fit.profileValidation,jawSymmetry:fit.jawSymmetry,anatomyRefinement:fit.anatomyRefinement,profileContourRefinement:fit.profileContourRefinement,oralClearance:fit.oralClearance,
     reference:fit.referenceFile||'reference.png',referencePolicy:fit.referencePolicy,symmetricRefinement:fit.symmetricRefinement,surfaceCleanup:fit.surfaceCleanup,detailRefinement:fit.detailRefinement,faceRefinement:fit.faceRefinement,faceAnimationSymmetry:faceSymmetrySpec,source:'https://github.com/google/GNM',hasHair:false,hasScalpHair:false,hasEyelashes:state.lashes.enabled,
     archivedPresets:archivedPresets(),
@@ -995,16 +1067,40 @@ function syncReferenceControls(){
 }
 function stopReferencePreview(){
   if(previewStart===null)return;
-  previewStart=null;previewWeight=1;geometryDirty=true;
+  previewStart=null;previewWeight=1;previewBlink=1;geometryDirty=true;
   syncReferenceControls();
 }
 function chooseReference(name){
+  deferIdle('expression');
+  deferIdle('blink');
   stopReferencePreview();
   for(const key of referenceNames)state.referenceWeights[key]=key===name?1:0;
   syncSliders();geometryDirty=true;persist();
   $('model-status').textContent=name?'表情预览 · 本地保存':'已回到中立表情';
 }
 function setupUI(){
+  $('idle-enabled').addEventListener('change',()=>{
+    state.idleEnabled=$('idle-enabled').checked;
+    persist();
+  });
+  const idleChannel=input=>input.dataset.head?'head':input.dataset.gaze?'gaze':
+    input.dataset.poseWeight==='blink'?'blink':input.dataset.poseWeight?'expression':null;
+  for(const input of document.querySelectorAll('[data-head],[data-gaze],[data-pose-weight]')){
+    input.addEventListener('pointerdown',event=>{
+      const channel=idleChannel(input);
+      heldControls.set(event.pointerId,channel);
+      deferIdle(channel);
+    });
+    input.addEventListener('input',()=>deferIdle(idleChannel(input)));
+  }
+  const release=event=>{
+    const channel=heldControls.get(event.pointerId);
+    if(channel)deferIdle(channel);
+    heldControls.delete(event.pointerId);
+  };
+  window.addEventListener('pointerup',release);
+  window.addEventListener('pointercancel',release);
+  window.addEventListener('blur',()=>heldControls.clear());
   for(const id of ['hair-toggle','hair-enabled'])$(id)?.addEventListener('click',()=>{
     if(ready&&!exporting)setHairEnabled(!state.hairPreview.enabled);
   });
@@ -1028,6 +1124,12 @@ function setupUI(){
     if(state.eyes.pupilType==='reference')state.eyes.pupilScale=1;
     eyesDirty=true;syncSliders();setMaterial('skin');persist();$('model-status').textContent='眼部外观已调整 · 本地保存';
   }));
+  document.querySelectorAll('.catchlight-btn').forEach(button=>button.addEventListener('click',()=>{
+    if(!ready||exporting)return;
+    state.eyes.catchlightType=button.dataset.catchlight;
+    eyesDirty=true;syncSliders();setMaterial('skin');
+    $('model-status').textContent='眼神光已调整 · 本地保存';
+  }));
   document.querySelectorAll('.iris-btn').forEach(b=>b.addEventListener('click',()=>{
     if(!ready||exporting)return;
     state.eyes.irisColor=b.dataset.iris;eyesDirty=true;syncSliders();setMaterial('skin');persist();$('model-status').textContent='眼部外观已调整 · 本地保存';
@@ -1038,20 +1140,41 @@ function setupUI(){
   });
   $('reset-eyes').addEventListener('click',()=>{
     if(!ready||exporting)return;
-    state.eyes={pupilType:'reference',pupilScale:1,irisColor:'reference'};
-    state.lashes={...DEFAULT_EYELASH_SETTINGS};state.gaze={...DEFAULT_GAZE};eyesDirty=true;lashesDirty=true;
+    state.eyes={...DEFAULT_EYE_OPTIONS};
+    state.lashes={...DEFAULT_EYELASH_SETTINGS};eyesDirty=true;lashesDirty=true;
     syncSliders();setMaterial('skin');persist();toast('已还原照片眼部与默认睫毛');
   });
   $('gaze-follow').addEventListener('change',()=>{
     if(!ready||exporting)return;
+    deferIdle('gaze');
     state.gaze.followCamera=$('gaze-follow').checked;syncSliders();persist();
     toast(state.gaze.followCamera?'目光将短暂停顿，再快速跟随镜头':'已回到手动视线');
   });
+  $('head-follow').addEventListener('change',()=>{
+    if(!ready||exporting)return;
+    deferIdle('head');deferIdle('gaze');
+    state.headFollowCamera=$('head-follow').checked;
+    if(state.headFollowCamera){
+      headFollowMotion.reset(state.headPose);
+      state.gaze.followCamera=true;
+    }
+    neckDirty=true;syncSliders();persist();
+  });
+  $('head-center').addEventListener('click',()=>{
+    if(!ready||exporting)return;
+    deferIdle('head');
+    state.headFollowCamera=false;state.headPose=normalizeHeadPose();neckDirty=true;
+    syncSliders();persist();$('model-status').textContent='头部已回正 · 本地保存';
+  });
   $('gaze-center').addEventListener('click',()=>{
     if(!ready||exporting)return;
+    deferIdle('gaze');
     state.gaze={...DEFAULT_GAZE};syncSliders();persist();toast('目光正在回正');
   });
-  document.addEventListener('visibilitychange',()=>{gazeMotion.suspend();lastFrame=performance.now();});
+  document.addEventListener('visibilitychange',()=>{
+    heldControls.clear();idleMotion.reset();
+    gazeMotion.suspend();headFollowMotion.reset(headFollowMotion.pose);lastFrame=performance.now();
+  });
   $('focus-eyes').addEventListener('click',focusEyes);
   $('focus-chin').addEventListener('click',focusChin);
   $('focus-jaw').addEventListener('click',focusJaw);
@@ -1073,8 +1196,12 @@ function setupUI(){
     }
     if(input.dataset.eye){
       state.eyes[input.dataset.eye]=val;
-      if(state.eyes.pupilType==='reference')state.eyes.pupilType='round';
+      if(input.dataset.eye==='pupilScale'&&state.eyes.pupilType==='reference')state.eyes.pupilType='round';
       eyesDirty=true;setMaterial('skin');$('model-status').textContent='眼部外观已调整 · 本地保存';
+    }
+    if(input.dataset.head){
+      state.headPose=normalizeHeadPose({...state.headPose,[input.dataset.head]:val});
+      neckDirty=true;$('model-status').textContent='头部朝向已调整 · 本地保存';
     }
     if(input.dataset.gaze){
       state.gaze=normalizeGaze({...state.gaze,[input.dataset.gaze]:val});
@@ -1111,7 +1238,7 @@ function setupUI(){
   $('pose-play').addEventListener('click',()=>{
     if(!ready||exporting)return;
     if(previewStart!==null){stopReferencePreview();return;}
-    previewStart=performance.now();previewWeight=0;geometryDirty=true;
+    previewStart=performance.now();previewWeight=0;previewBlink=0;geometryDirty=true;
     syncReferenceControls();
   });
   $('export-obj').addEventListener('click',exportGLB);
@@ -1142,8 +1269,18 @@ function setupUI(){
   syncSliders();
 }
 
+let fittedHairShape=null;
 function fitHair(){
-  if(hairSystem?.mesh.visible)hairSystem.fit(coarsePositions,state.hairPreview.length);
+  if(!hairSystem?.mesh.visible)return;
+  hairSystem.shadow.fit(geometry);
+  const key=JSON.stringify([state.shape,state.regionalShape,state.hairPreview.length]);
+  if(key===fittedHairShape)return;
+  // Guides and collisions use the sculpted skull in its neutral expression.
+  // The parent already supplies head rotation and the groom owns its dynamics.
+  const skull=restPositions.slice();
+  sculpt(skull,{smile:0,mouthOpen:0,blink:0});
+  hairSystem.fit(skull,state.hairPreview.length);
+  fittedHairShape=key;
 }
 function syncHairControls(){
   if(!$('hair-toggle')||!$('hair-enabled'))return;
@@ -1153,14 +1290,13 @@ function syncHairControls(){
   $('hair-enabled').checked=enabled;
   $('hair-enabled').disabled=!ready;
   for(const input of document.querySelectorAll('[data-hair],#hair-turn,#hair-gust'))input.disabled=!enabled||!hairSystem;
-  $('hair-badge').textContent=enabled?'中分披发':'无发';
 }
 async function setHairEnabled(enabled){
   state.hairPreview.enabled=enabled;
   syncHairControls();persist();
   if(!enabled){
     if(hairSystem)hairSystem.mesh.visible=false;
-    headAssembly.rotation.y=0;markDirty();return;
+    previewTurn=0;neckDirty=true;markDirty();return;
   }
   if(!hairSystem){
     if(hairLoading)return;
@@ -1183,28 +1319,74 @@ async function setHairEnabled(enabled){
   fitHair();hairSystem.reset();markDirty();
 }
 
+function deferIdle(channel){
+  manualUntil[channel]=performance.now()+2000;
+}
+function updateIdle(time){
+  if(!state.idleEnabled&&!idleMotion.enabled&&!idleMotion.fade&&idle===restingIdle)return;
+  const blocked={};
+  for(const channel of Object.keys(manualUntil))blocked[channel]=time<manualUntil[channel];
+  for(const channel of heldControls.values())blocked[channel]=true;
+  const cameraMoving=time-lastCameraChange<350;
+  const weights=state.referenceWeights;
+  blocked.head ||= state.headFollowCamera&&(!headTargetInRange||cameraMoving);
+  blocked.gaze ||= state.gaze.followCamera&&(cameraMoving||(state.headFollowCamera&&!headTargetInRange));
+  blocked.expression ||= Boolean(previewStart!==null||weights.smileClosed||weights.anger||weights.pride||weights.blink);
+  blocked.blink ||= Boolean(previewStart!==null||weights.blink);
+  const next=idleMotion.sample((time-idlePausedMs)/1000,state.idleEnabled&&!state.compare,blocked);
+  if(next.headYaw!==idle.headYaw||next.headPitch!==idle.headPitch)neckDirty=true;
+  if(referenceNames.some(name=>next[name]!==idle[name]))geometryDirty=true;
+  idle=next;
+}
 function frame(time){
   requestAnimationFrame(frame);
-  if(!ready || document.hidden)return;
+  if(!ready || document.hidden || exporting)return;
   const delta=Math.min((time-lastFrame)/1000,.05);lastFrame=time;
   if(previewStart!==null){
-    const weight=referenceWeightAt(Math.max(0,time-previewStart));
-    if(weight!==previewWeight){previewWeight=weight;geometryDirty=true;}
+    const elapsed=Math.max(0,time-previewStart);
+    const hasExpression=state.referenceWeights.smileClosed||state.referenceWeights.anger||state.referenceWeights.pride;
+    const weight=hasExpression?referenceWeightAt(elapsed):0;
+    const blink=state.referenceWeights.blink?blinkWeightAt(elapsed):0;
+    if(weight!==previewWeight||blink!==previewBlink){previewWeight=weight;previewBlink=blink;geometryDirty=true;}
   }
   if(eyesDirty)syncEyeAppearance();
-  if(geometryDirty)updateGeometry();else if(lashesDirty)updateLashes(true);
   controls.update(delta);
+  previousHeadRotation.copy(inverseHeadRotation);
+  Object.assign(priorIdleHeadOffset,idleHeadOffset);
+  camera.getWorldDirection(gazeDirection).negate();
+  if(state.headFollowCamera&&!exporting){
+    const target=cameraHeadTarget(gazeDirection),changedRange=headTargetInRange!==target.inRange;
+    headTargetInRange=target.inRange;
+    if(headFollowMotion.update(time/1000,target))neckDirty=true;
+    if(neckDirty||changedRange)syncHeadControls();
+  }
+  if(hairSystem?.mesh.visible&&!exporting){
+    const yaw=THREE.MathUtils.radToDeg(hairSystem.advanceTurn(delta));
+    if(previewTurn!==yaw){previewTurn=yaw;neckDirty=true;}
+  }
+  updateIdle(time);
+  if(geometryDirty)updateGeometry();
+  else{
+    if(neckDirty)updateNeckSurface();
+    if(lashesDirty)updateLashes(true);
+  }
   if(hairSystem?.mesh.visible){
-    if(hairSystem.update(delta,state.hairPreview.wind))markDirty();
-    if(headAssembly.rotation.y!==hairSystem.yaw){headAssembly.rotation.y=hairSystem.yaw;markDirty();}
+    const body=headPoseRig.active?neckPositions:coarsePositions;
+    if(hairSystem.update(delta,state.hairPreview.wind,headPoseRig.frame,body))markDirty();
   }
   updateGaze(time);
-  if(sceneDirty||state.rotate||activePointers){
+  if(sceneDirty){
+    lightRig.quaternion.copy(camera.quaternion);
+    // The head is the only shadow caster. Zoom and pan change the view
+    // projection, while the directional lights follow only its rotation.
+    if(renderer.shadowMap&&!directionalRig.quaternion.equals(camera.quaternion))renderer.shadowMap.needsUpdate=true;
+    directionalRig.quaternion.copy(camera.quaternion);
+    if(state.material==='skin')eyeAppearance.updateCatchlight(catchlightBasis(gazeMotion.snapshot()));
     renderer.render(scene,camera);sceneDirty=false;frameCount++;
   }
   if(time-frameStarted>1500){
     const fps=frameCount*1000/(time-frameStarted);
-    $('fps').textContent=(state.rotate||activePointers||(hairSystem?.mesh.visible&&hairSystem.groom.activeFor>0))?`${Math.round(fps)} FPS`:renderer.isSoftwareRenderer?'兼容渲染':'按需渲染';
+    $('fps').textContent=(state.rotate||activePointers||(hairSystem?.mesh.visible&&hairSystem.groom.activeFor>0))?`${Math.round(fps)} FPS`:renderer.isSoftwareRenderer?'兼容渲染':'';
     frameStarted=time;frameCount=0;
   }
 }
@@ -1214,13 +1396,16 @@ async function start(){
     await initScene();setupUI();
     state.quality=renderer.isSoftwareRenderer||window.matchMedia('(max-width:980px)').matches?1:2;
     const fitResponse=fetch('./assets/fitted.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('拟合数据尚未准备完成');return r.json();});
-    [model,fit,expressions,closedSmile]=await Promise.all([
+    const loadField=async (file,ArrayType=Float32Array)=>{
+      const response=await fetch('./assets/'+file);
+      if(!response.ok)throw new Error('无法载入表情形态 '+file);
+      return new ArrayType(await response.arrayBuffer());
+    };
+    [model,fit,expressions,closedSmile,referenceBlinkField,referenceBrowMask]=await Promise.all([
       loadCompressedModel(),fitResponse,fetch('./assets/expressions.json').then(r=>r.json()),
-      fetch('./assets/reference-smile.bin').then(async response=>{
-        if(!response.ok)throw new Error('无法载入闭唇微笑形态');
-        return new Float32Array(await response.arrayBuffer());
-      }),
+      loadField('reference-smile.bin'),loadField('reference-blink-rim.bin'),loadField('reference-brow-mask.bin',Int8Array),
     ]);
+    if(referenceBlinkField.length!==model.numVertices*3 || referenceBrowMask.length!==model.numVertices)throw new Error('眨眼形态与模型拓扑不匹配');
     document.documentElement.style.setProperty('--reference-image',`url("${fitAsset(fit.referenceFile||'reference.png')}")`);
     progress(.74,'还原参考头型与镜像视角');
     await model.loadUvs('./assets/gnm_head_uvs.bin');
@@ -1248,8 +1433,15 @@ async function start(){
     }
     fitRevision=await resolveFitRevision();
     progress(.86,'载入参考肤色与表面细节');
-    refTexture=await new THREE.TextureLoader().loadAsync(fitAsset(fit.textureFile||'skin-reference.jpg'));
-    refTexture.colorSpace=THREE.SRGBColorSpace;refTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    const loader=new THREE.TextureLoader(), appearance=fit.skinAppearanceProvenance;
+    const textureFiles=[fit.textureFile||'skin-reference.jpg'];
+    if(appearance?.normalFile&&appearance.roughnessFile)textureFiles.push(appearance.normalFile,appearance.roughnessFile);
+    [refTexture,skinNormalMap,skinRoughnessMap]=await Promise.all(textureFiles.map(file=>loader.loadAsync(fitAsset(file))));
+    refTexture.colorSpace=THREE.SRGBColorSpace;
+    for(const texture of [refTexture,skinNormalMap,skinRoughnessMap]){
+      if(texture)texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    }
+    blinkAppearance=await loadBlinkAppearance(refTexture,fitAsset);
     const imageLoader=new THREE.ImageLoader();
     const [referenceEyeImage,studioEyeImage,eyeMetadata]=await Promise.all([
       imageLoader.loadAsync(fitAsset(fit.eyeTextureFile||'eye-reference.png')),
@@ -1257,8 +1449,16 @@ async function start(){
       fetch(fitAsset(fit.eyeAppearanceFile||'eye-reference.json')).then(r=>{if(!r.ok)throw new Error('无法载入眼部数据');return r.json();}),
     ]);
     eyeAppearance=new EyeAppearance({referencePixels:imagePixels(referenceEyeImage),studioPixels:imagePixels(studioEyeImage),metadata:eyeMetadata,anisotropy:refTexture.anisotropy});
+    eyeAppearance.drawCatchlightPreviews(document.querySelectorAll('.catchlight-btn'));
     eyeTexture=eyeAppearance.textures.reference;
     restorePreferences();sculptPanel.refresh();
+    const inspection=new URLSearchParams(location.search).get('inspect');
+    if(inspection==='profile-shading'||inspection==='perioral-shading'){
+      state.view=inspection==='profile-shading'?'left':'front';
+      state.material=inspection==='profile-shading'?'clay':'skin';
+      state.light='side';
+      state.hairPreview.enabled=false;
+    }
     syncEyeAppearance();
     progress(.95,'生成高精度曲面');
     await new Promise(resolve=>requestAnimationFrame(resolve));
@@ -1266,10 +1466,10 @@ async function start(){
     ready=true;setMaterial(state.material);setLighting(state.light);syncSliders();
     syncHairControls();if(state.hairPreview.enabled)setHairEnabled(true);
     renderer.toneMappingExposure=state.settings.exposure;skinMaterials[0].roughness=state.settings.roughness;
-    setView('front');
-    const hasLocalEdits=Object.values(state.referenceWeights).some(value=>value>0)||Object.keys(state.regionalShape).length>0||[...Object.values(state.shape),...Object.values(state.expression)].some(value=>value!==0);
+    if(inspection==='perioral-shading')focusDetail(inspection);
+    else setView(state.view);
+    const hasLocalEdits=state.headFollowCamera||state.headPose.yaw||state.headPose.pitch||Object.values(state.referenceWeights).some(value=>value>0)||Object.keys(state.regionalShape).length>0||[...Object.values(state.shape),...Object.values(state.expression)].some(value=>value!==0);
     $('model-status').textContent=hasLocalEdits?'本地头型与表情已恢复':'参考头雕已载入';
-    syncFitSummary();
     $('loading').style.display='none';
     progress(1,'就绪');
     if(presetRecoveryNotice)toast(presetRecoveryNotice);

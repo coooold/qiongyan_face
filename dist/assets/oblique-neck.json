@@ -1,0 +1,69 @@
+{
+  "baseline": "2026-12-03-neck-fairing-v31",
+  "changedControls": 2494,
+  "maxMoveMm": 11.351050060514327,
+  "maximumS2MirrorErrorMm": 9.065293930223492e-05,
+  "edges": {
+    "anterior": {
+      "rows": [
+        390,
+        450
+      ],
+      "oddRowRmsPx": [
+        10.553861593659153,
+        1.624448397931716
+      ],
+      "mirrorOutlineMaxDifferencePx": 1.9984324808319798e-06
+    },
+    "posterior": {
+      "rows": [
+        294,
+        450
+      ],
+      "oddRowRmsPx": [
+        2.273474354554625,
+        0.9771461013824689
+      ],
+      "mirrorOutlineMaxDifferencePx": 1.2251274824848224e-05
+    }
+  },
+  "revision": "2026-12-03-oblique-neck-v32",
+  "geometry": {
+    "0": {
+      "affectedFaces": 5280,
+      "existingContacts": 0,
+      "newContacts": 0,
+      "minPathAreaRatio": 0.5281360009306546
+    },
+    "1": {
+      "affectedFaces": 22322,
+      "existingContacts": 0,
+      "newContacts": 0,
+      "minPathAreaRatio": 0.5343703900080193
+    },
+    "2": {
+      "affectedFaces": 91434,
+      "existingContacts": 0,
+      "newContacts": 0,
+      "minPathAreaRatio": 0.5364196899468329
+    },
+    "normalTurnRmsPerMetre": [
+      39.4039040386223,
+      41.888700878352175
+    ],
+    "maximumNativeMirrorErrorMm": 5.296897143125534e-06
+  },
+  "otherViews": {
+    "frontHeldoutRmsPxBeforeAfter": [
+      1.516362585102447,
+      1.8038288160589593
+    ],
+    "leftAnteriorProfileMaxDriftPx": 0.24829905255822382
+  },
+  "source": "Original 512 px left three-quarter reference, unmodified calibrated cameras. Even rows used for fitting, odd rows reserved for assessment. Reference threshold is min RGB = 232 at the exterior skin boundary. Front photo even rows constrain width. Right views did not contribute evidence.",
+  "photoSha256": "135984e420cc408543f0c7851fd6258208de359c8545137699f3e846d39eef90",
+  "baselineNativeSha256": "93686b72295f6b210bed67eff04234d0858adcac4fabd130bbc198e6e3b052a9",
+  "baselineBindSha256": "706f2409f3ae096fd6ddfe9aea216373de3460c7bb824af4b00cf5eb3e6572f6",
+  "nativeSha256": "d99efbbc339606d7a9595453dc5756c5f6e0078b22a084aed42dfd5d8bb2ca46",
+  "bindSha256": "7ad678d9e4dc95d84993790bc2f062bcc1e3b4cbbed69da5824823b0f6f61120"
+}

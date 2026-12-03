@@ -1,7 +1,9 @@
 import * as THREE from './three.module.js';
-import {HairGroom, GUIDE_INTERVALS, PIN, STEPS} from './HairGroom.js';
+import {HairGroom, follicleBinder, GUIDE_INTERVALS, PIN, STEPS} from './HairGroom.js';
 
 import {hairMaterial, prepareSoftwareFibers} from './HairOptics.js';
+import {HairDensity} from './HairDensity.js';
+import {HairScalpShadow} from './HairScalpShadow.js';
 
 const {lerp,clamp,smoothstep}=THREE.MathUtils;
 const rows=64;
@@ -15,8 +17,10 @@ function seededRandom(seed=17821) {
 function buildCards(comb) {
   if(comb.length!==2*65*65)throw new Error('分区发流数据与引导曲线不匹配');
   const vertices=[],uv=[],color=[],depth=[],indices=[],fiberIndices=[],fiberRadius=[],pairs=[],centers=[],random=seededRandom();
+  const patches=[],edgeIndices=[],coverage=[],follicles=[];
   function strip(columns,segments,point) {
     const filament=columns===1;
+    if(!filament)patches.push({start:vertices.length,columns,rows:segments});
     const triangles=filament?fiberIndices:indices;
     const radius=.000036+.000012*(.5+.5*Math.sin(vertices.length*1.234));
     for(let j=0;j<=segments;j++)for(let i=0;i<=columns;i++){
@@ -24,6 +28,7 @@ function buildCards(comb) {
         const d=vertices.length,v=vertices[d-1];
         vertices.push(v);uv.push(v.texU,1-v.t);color.push(v.tint,v.tint,v.tint);
         depth.push(depth[d-1]);fiberRadius.push(-fiberRadius[d-1]);
+        coverage.push(coverage[d-1]);
         if(j)triangles.push(d-3,d-1,d-2,d-2,d-1,d);
         continue;
       }
@@ -53,11 +58,25 @@ function buildCards(comb) {
       v.rearBlend=.5*smoothstep(v.u,.94,1);
       v.w=gu-column; v.row=Math.min(STEPS-1,Math.floor(gv)); v.h=gv-v.row;
       const id=vertices.length, stride=columns+1;
+      if(filament&&j===0&&(v.follicle||v.temple||v.partRoot))follicles.push(id);
       if(!filament||i===0)centers.push(id);
       if(filament && i===0)pairs.push(id);
-      fiberRadius.push(filament?(i===0?-1:1)*radius*(v.fineness??1)*(1-.94*smoothstep(j/segments,.65,1)):0);
+      fiberRadius.push(filament?(i===0?-1:1)*radius*(v.fineness??1)*(1-.94*smoothstep(j/segments,v.taperStart??.65,1)):0);
       v.before=j?id-stride:id; v.after=j<segments?id+stride:id;
       vertices.push(v);
+      const partFade=smoothstep(v.t,.003,.024);
+      const frontFade=smoothstep(v.u,.026,.071)*(1-smoothstep(v.t,.35,.49))+smoothstep(v.t,.35,.49);
+      const along=j/segments;
+      if(filament){
+        // Transmitted background remains visible through isolated, fine fibers.
+        // Optical opacity is independent of their projected diameter.
+        const isolated=v.fineness!=null || v.temple;
+        const root=(v.follicle||v.partRoot||v.temple)?lerp(.38,1,smoothstep(along,0,.27)):1;
+        coverage.push(root*(v.follicle?.73:isolated?.68:1));
+      }else{
+        const root=lerp(.24,1,Math.min(frontFade,lerp(partFade,1,smoothstep(v.u,.49,.80))));
+        coverage.push(root*(v.tipCoverage??1));
+      }
       uv.push(v.texU,1-v.t);
       color.push(v.tint,v.tint,v.tint);
       // Optical path under the outer fibers, in meters. Raised flyaways have
@@ -67,16 +86,18 @@ function buildCards(comb) {
       depth.push(Math.max(0,packing-v.lift*.64));
       if(i&&j){
         const d=vertices.length-1,b=d-columns-1;
-        triangles.push(b-1,d-1,b,b,d-1,d);
+        const group=Math.min(coverage[b-1],coverage[b],coverage[d-1],coverage[d])<.999?edgeIndices:triangles;
+        group.push(b-1,d-1,b,b,d-1,d);
       }
     }
   }
   for(const side of [-1,1]){
     // Continuous underlayer closes the silhouette between parted locks.
     for(let k=0;k<100;k++){
-      const end=.989+.011*random(),drift=random()-.5;
+      const lane=(k+.5)/100;
+      const end=.971+.006*Math.sin(28*lane+side)+.010*random(),drift=random()-.5;
       strip(3,rows,(w,h)=>{
-        const taper=smoothstep(h,.956,1);
+        const taper=smoothstep(h,.925,1);
         const band=(k+lerp(w,.5+.16*drift,taper))/100;
         const fringe=.012+.004*Math.sin(46*h)+.002*Math.sin(113*h+1);
         const u=lerp(fringe,1,band);
@@ -84,25 +105,27 @@ function buildCards(comb) {
         const t=lerp(emerge,1,h)*(1-(1-end)*smoothstep(h,.85,1));
         const flow=u+.005*Math.sin(9*t+31*u)*Math.sin(Math.PI*u)*t;
         const groove=(.00048*Math.sin(136*flow)+.00025*Math.sin(277*flow+2))*Math.sin(Math.PI*t);
-        return {side,u:flow,t,texU:u,lift:groove,dx:0,dy:0,dz:0,tint:.85};
+        return {side,u:flow,t,texU:u,lift:groove,dx:0,dy:0,dz:0,tint:.85,
+          tipCoverage:1-.86*smoothstep(h,.951,1)};
       });
     }
     // Overlapping surface locks lift away from the base toward their ends.
     for(let k=0;k<78;k++){
       const center=(k+.5)/78,phase=random()*Math.PI*2,shade=.80+.38*random();
-      const finish=.945+.055*random(),wid=.006+.005*random();
+      const finish=.966+.027*random()+.005*Math.sin(28*center+side),wid=.006+.005*random();
       const start=.015+.10*random();
       strip(4,44,(w,h)=>{
         const t=lerp(start,finish,h);
-        const spread=smoothstep(h,0,.16)*(1-.91*smoothstep(h,.80,1));
+        const spread=smoothstep(h,0,.16)*(1-.91*smoothstep(h,.85,1));
         const nearRoot=Math.exp(-((t-.145)**2)/.017)*Math.sin(Math.PI*Math.min(1,h/.29));
         const partFan=1-smoothstep(center,.58,.95);
-        const sweep=.012*Math.sin(18*center+.6*Math.sin(phase))*nearRoot*partFan;
+        const sweep=.030*Math.sin(18*center+.6*Math.sin(phase))*nearRoot*partFan;
         const u=clamp(center+(w-.5)*2*wid*spread+.004*Math.sin(7*t+phase)*Math.sin(Math.PI*h)+sweep,.0005,.9995);
         const ridge=Math.sin(Math.PI*w);
         const lift=(.00022+.0007*ridge)*Math.sin(Math.PI*h)
           +nearRoot*partFan*(.00025+.0019*ridge)*(.64+.36*Math.sin(phase+t*14));
-        return {side,u,t,texU:center+(w-.5)*wid*2,dx:0,dy:0,dz:0,lift,tint:shade};
+        return {side,u,t,texU:center+(w-.5)*wid*2,dx:0,dy:0,dz:0,lift,tint:shade,
+          tipCoverage:1-.85*smoothstep(h,.91,1)};
       });
     }
     // A shallow overlapping band combs the front locks over the ear. Its
@@ -131,12 +154,13 @@ function buildCards(comb) {
         return b+.5*mix*(c-a+mix*(2*a-5*b+4*c-d+mix*(3*(b-c)+d-a)));
       }
       const arch=Math.sin(Math.PI*h),feather=Math.sin(Math.PI*lane)**.65;
-      const u=coordinate(0)+.005*Math.sin(5*h+phase)*arch;
-      const t=coordinate(1)+.003*Math.sin(9*h+phase)*arch;
+      const combBand=Math.sin(17*lane+1.3*Math.sin(7*lane)+4*h);
+      const u=coordinate(0)+(.005*Math.sin(5*h+phase)+.012*combBand)*arch;
+      const t=coordinate(1)+(.003*Math.sin(9*h+phase)-.005*combBand)*arch;
       // The sweep slips underneath the occipital veil. Submerge each lane at
       // a different point so its exposed crest does not end in a bright bar.
       const gather=smoothstep(h,.57+.045*lane,.83+.035*lane);
-      const lift=arch*(-.0004+feather*(.0020+.0016*Math.cos(phase+3*h)**2))-.007*gather;
+      const lift=arch*(-.0004+feather*(.0022+.0031*(.5+.5*combBand)**2))-.007*gather;
       return {side,u,t,texU:.08+.27*(lane+across),lift,dx:0,dy:0,dz:0,measuredSweep:true};
     }
     for(let k=0;k<24;k++){
@@ -158,6 +182,27 @@ function buildCards(comb) {
         v.tint=shade;
         return v;
       });
+    }
+    // A few short groups escape the sweep above the ear before curling
+    // back into it. This opens the tight silhouette while exposing the helix.
+    const loopRandom=seededRandom(side>0?9183:2317);
+    for(let k=0;k<11;k++){
+      const lane=(k+loopRandom())/11,phase=5*lane+loopRandom();
+      const start=.24+.10*loopRandom(),end=.67+.15*loopRandom();
+      const height=.002+.0044*loopRandom(),wave=.6+loopRandom();
+      for(let n=0;n<7;n++){
+        const spread=(n+loopRandom())/7-.5,amplitude=height*(.77+.40*loopRandom());
+        const tint=.76+.38*loopRandom();
+        strip(1,24,(w,h)=>{
+          const arch=Math.sin(Math.PI*h),along=lerp(start,end,h);
+          const v=tuck(lane,along,.027*spread,phase);
+          v.lift+=amplitude*arch**1.4;
+          v.dx=side*(amplitude*.50*arch+.0005*(w-.5));
+          v.dy=.0016*arch*Math.cos(5*h+wave);v.dz=.0015*arch*Math.sin(5*h+wave);
+          v.tint=tint;v.softness=.39*arch;v.fineness=.82;
+          return v;
+        });
+      }
     }
     // Occipital fibers fan out from a rear crown whorl and fall over the
     // tucked side locks. The narrow rooted and tip ends fade under neighbors.
@@ -236,16 +281,16 @@ function buildCards(comb) {
     for(let k=0;k<112;k++){
       const lane=(k+edgeRandom())/112*.44;
       const hairline=-.026+.010*Math.sin(36*lane)+.008*Math.sin(139*lane);
-      const span=.030+.035*edgeRandom(),sweep=.020+.026*edgeRandom();
+      const span=.036+.039*edgeRandom(),sweep=.012+.024*edgeRandom();
       for(let n=0;n<9;n++){
         const origin=hairline+.063*edgeRandom(),root=lane+.006*(edgeRandom()-.5);
         const arc=.00030+.0012*edgeRandom(),tint=.67+.47*edgeRandom();
-        const recession=.0012+.0048*edgeRandom()**1.4;
+        const recession=.0008+.0032*edgeRandom()**1.4;
         strip(1,12,(w,h)=>{
           const u=origin+span*h+.002*Math.sin(Math.PI*h)+(w-.5)*.0006;
           const drop=recession*(1-h)**2;
           return {side,u,t:root+sweep*h,texU:u,lift:.00055+arc*Math.sin(Math.PI*h),
-            dx:0,dy:-drop,dz:drop*.88,tint,fineness:.83,measuredSweep:true};
+            dx:0,dy:-drop,dz:drop*.88,tint,fineness:.65+.16*h,measuredSweep:true,follicle:true};
         });
       }
     }
@@ -272,27 +317,50 @@ function buildCards(comb) {
       strip(1,12,(w,h)=>{
         const u=lerp(origin,.018,h*h)+(w-.5)*width*Math.sin(Math.PI*(.07+.89*h));
         return {side,u,t:start+span*h,texU:u,lift:-.0005*(1-h)+.0006*Math.sin(Math.PI*h),
-          dx:0,dy:0,dz:0,tint:shade,softness:.06*h*h,fineness:.70};
+          dx:0,dy:0,dz:0,tint:shade,softness:.06*h*h,fineness:.70,follicle:true};
       });
     }
     // Fine roots on both banks bridge the transition to the denser panels.
-    for(let k=0;k<980;k++){
-      const origin=random()*.86, span=.028+.096*random(), root=random()*.004;
-      const width=.0008+.0007*random(),drift=(random()-.5)*.019;
-      const overlap=.00048+.0013*random();
-      strip(1,10,(w,h)=>{
-        const u=clamp(origin+drift*h+(w-.5)*width*(1-.94*h),0,1);
-        return {side,u,t:root+span*h,texU:u,lift:.0001+.0017*Math.sin(Math.PI*h),
-          dx:-side*overlap*(1-h)**2,dy:0,dz:0,tint:.65+.26*h,softness:.03*h,partRoot:true};
-      });
+    const roots=seededRandom(side>0?2917:6321);
+    // Crown return hairs spring above the part, then merge into one bank.
+    // Shared bend with a spread of apex heights gives the silhouette small
+    // interrupted arcs at portrait distance.
+    for(let k=0;k<44;k++){
+      const center=.16+.62*(k+roots())/44,phase=roots()*Math.PI*2;
+      const height=.0028+.0055*roots(),sweep=.042+.073*roots(),span=.06+.12*roots();
+      for(let n=0;n<8;n++){
+        const lane=(n+roots())/8-.5,reach=span*(.85+.28*roots()),shade=.86+.40*roots();
+        strip(1,20,(w,h)=>{
+          const crest=Math.sin(Math.PI*h),u=center+.010*lane+sweep*crest+.012*Math.sin(phase+3*h)*h;
+          return {side,u,t:.001+reach*h,texU:u,dx:-side*.001*(1-h)**2,
+            dy:0,dz:0,lift:height*(1+.3*lane)*crest**1.1,partRoot:true,
+            softness:.23*crest,tint:shade,fineness:.80};
+        });
+      }
+    }
+    for(let k=0;k<98;k++){
+      const center=(k+roots())/98*.91,phase=roots()*Math.PI*2;
+      const overlap=.00055+.0018*roots(),rise=.0015+.0027*roots();
+      const sweep=.008+.027*roots(),span=.055+.079*roots();
+      for(let n=0;n<10;n++){
+        const lane=roots()-.5,origin=center+.009*lane,root=.0028*roots();
+        const length=span*(.8+.34*roots()),shade=.67+.33*roots();
+        strip(1,14,(w,h)=>{
+          const arch=Math.sin(Math.PI*h),fan=sweep*arch*(1-.55*h);
+          const u=clamp(origin+fan+.007*lane*h+.004*Math.sin(phase+5*h)*arch,0,1);
+          return {side,u,t:root+length*h,texU:u,tint:shade,
+            lift:.00015+rise*(1+.20*lane)*arch,
+            dx:-side*overlap*(1-h)**2,dy:0,dz:0,softness:.045*arch,partRoot:true};
+        });
+      }
     }
     // The preauricular fan has a broad dark attachment above the helix and
     // splits into short, tapered hair in front of the ear. Its roots follow
     // different triangles along the actual temporal hairline.
     for(let k=0;k<500;k++){
-      const lane=(k+random())/500,loose=random()<.33;
+      const lane=(k+random())/500,loose=random()<.19;
       const rootT=loose?.172+.182*lane:.225+.224*lane;
-      const end=loose?.56+.48*random():.13+.59*Math.sin(Math.PI*lane)**.6*random();
+      const end=loose?.51+.51*random():.13+.59*Math.sin(Math.PI*lane)**.6*random();
       const curl=(random()-.5)*.011;
       const destination=loose?.348+.018*(random()-.5):.329+.066*lane+.016*(random()-.5);
       const width=.00040+.00057*random(), shade=.58+.43*random();
@@ -327,22 +395,74 @@ function buildCards(comb) {
           softness:temple?.8*tip:swell*swell*.65+tip*.25,fineness:temple?.78:.56};
       });
     }
+    // Four loose lengths traced outside the dark mass in the frontal photo.
+    // Knots hold a longitudinal guide coordinate and lateral separation in
+    // millimeters. The hidden portions run back under the combed bank.
+    const outlines=side<0?[
+      {lane:.155,count:16,drop:0,knots:[[.386,-6.2],[.425,-1.9],[.503,1.3],[.585,1.4],[.639,.9],
+        [.691,1.3],[.737,2.4],[.786,5.9],[.836,9.6],[.886,10.8],[.935,8.3],[.974,3.3]]},
+      {lane:.160,count:5,drop:0,knots:[[.46,-2.8],[.55,-2.4],[.61,-1.7],[.671,2.0],[.713,3.6],
+        [.76,7.3],[.81,11.6],[.847,13.2],[.91,14.7],[.973,12.3],[.989,13.4]]}
+    ]:[
+      {lane:.036,count:11,drop:.0029,knots:[[.29,-3.7],[.33,-.3],[.38,10.1],[.521,6.3],[.59,11.6],
+        [.637,12],[.688,14.8],[.74,14.1],[.787,13.7],[.821,15.3],[.863,15.1],[.908,14.8],[.964,10.9],[1,10.8]]},
+      {lane:.070,count:4,drop:.005,knots:[[.47,-3.5],[.55,-.7],[.608,4.6],[.667,11.3],[.711,12.4],
+        [.756,15.3],[.814,18.1],[.861,19.4],[.901,19.3],[.954,18.4],[1,21]]}
+    ];
+    const outlineRandom=seededRandom(side>0?4967:9811);
+    for(const bundle of outlines){
+      const path=new THREE.SplineCurve(bundle.knots.map(([t,mm])=>new THREE.Vector2(t,mm)));
+      const neighbors=bundle.count>8?bundle.count*(side>0?3:1):0;
+      for(let k=0;k<bundle.count+neighbors;k++){
+        const spread=(k%bundle.count+outlineRandom())/bundle.count-.5,phase=outlineRandom()*2*Math.PI;
+        const bank=k<bundle.count?1:k<2*bundle.count?(k%3?.52:.74):.16+.24*outlineRandom();
+        const end=.985+.015*outlineRandom(),shade=.70+.30*outlineRandom();
+        strip(1,62,(w,h)=>{
+          const p=path.getPoint(h*end),t=clamp(p.x,0,1),arc=Math.sin(Math.PI*h);
+          const u=bundle.lane+.16*(1-smoothstep(t,.32,.55));
+          const opening=.5+.5*Math.cos(13*h+6*bundle.lane);
+          const scatter=spread*(.00043+.00135*arc*opening)+(.00018+.00047*(1-bank))*Math.sin(9*h+phase)*arc;
+          const spacing=bank+.12*(1-bank)*Math.sin(phase+4*h)*arc;
+          return {side,u,t,texU:u,tint:shade,lift:.00032,dx:side*(.001*p.y*spacing+scatter),
+            dy:-bundle.drop*smoothstep(h,.88,1),dz:.00065*spread+.0005*arc,
+            fineness:.76,taperStart:.95,softness:.28*h*h,measuredSweep:true};
+        });
+      }
+    }
     // Individual tapered ribbons follow neighboring comb curves. Vary their
     // growth interval, curvature, pigmentation and lift in meters. Clusters
     // share a guide's bend while their tips have independent rest trajectories.
-    for(let k=0;k<720;k++){
-      const u0=random(), t0=random()*.65;
-      const span=Math.min(1-t0,.15+.47*random());
-      const phase=random()*2*Math.PI, wave=.001+.005*random();
-      const lift=.00022+.0015*random(), shade=.72+.46*random();
-      const halfWidth=.00030+.00055*random(); // fraction of panel width
-      strip(1,20,(w,h)=>{
-        const t=t0+h*span, arch=Math.sin(Math.PI*h);
-        const curl=wave*Math.sin(phase+6*h)*arch;
-        const u=clamp(u0+curl+(2*w-1)*halfWidth*(1-.96*h*h),0,1);
-        return {side,u,t,texU:u,lift:lift*arch,dx:0,dy:0,dz:0,tint:shade,
-          softness:.18*arch+.16*h*h};
-      });
+    // Fine point-cut ends continue beyond the thinning inner layer. Neighboring
+    // fibers share a lock, then separate as they reach different lengths.
+    const endRandom=seededRandom(side>0?7419:1357);
+    for(let k=0;k<90;k++){
+      const lane=(k+.5)/90,phase=endRandom()*2*Math.PI;
+      const reach=.974+.014*endRandom()+.006*Math.sin(28*lane+side);
+      for(let n=0;n<11;n++){
+        const offset=(n+endRandom())/11-.5,finish=Math.min(1,reach+.018*endRandom());
+        const tint=.76+.28*endRandom(),start=.77+.06*endRandom();
+        strip(1,14,(w,h)=>{
+          const fan=.011+.014*h*h, u=clamp(lane+offset*fan+.004*Math.sin(phase+3*h),0,1);
+          return {side,u,t:lerp(start,finish,h),texU:u,tint,lift:.00045+.0007*Math.sin(Math.PI*h),
+            dx:0,dy:0,dz:0,fineness:.87,taperStart:.54};
+        });
+      }
+    }
+    for(let k=0;k<90;k++){
+      const lane=(k+random())/90,start=.008+.44*random(),phase=random()*2*Math.PI;
+      const end=Math.min(1,start+.36+.51*random()),wave=.005+.010*random();
+      const height=.0013+.0024*random(),shade=.79+.27*random();
+      for(let n=0;n<8;n++){
+        const offset=(n+random())/8-.5,root=start+.035*random();
+        const length=(end-root)*(.85+.15*random()),tint=shade*(.88+.24*random());
+        strip(1,28,(w,h)=>{
+          const t=root+h*length,arch=Math.sin(Math.PI*h);
+          const width=.008+.015*Math.cos(phase+5*h)**2+.015*h*h;
+          const u=clamp(lane+offset*width+wave*Math.sin(phase+6*h)*arch,0,1);
+          return {side,u,t,texU:u,lift:(.0003+height*(1-.9*offset*offset))*arch,
+            dx:0,dy:0,dz:0,tint,softness:.18*arch+(.12+.1*offset)*h*h};
+        });
+      }
     }
   }
   // Measure the overlying locks in groom coordinates. A raised wisp receives
@@ -372,14 +492,59 @@ function buildCards(comb) {
   geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
   geometry.setAttribute('fiberDepth',new THREE.Float32BufferAttribute(depth,1));
+  geometry.setAttribute('rootCoverage',new THREE.Float32BufferAttribute(coverage,1));
   geometry.setAttribute('fiberRadius',new THREE.Float32BufferAttribute(fiberRadius,1));
-  geometry.setIndex(indices.concat(fiberIndices));
+  geometry.setIndex(indices.concat(edgeIndices,fiberIndices));
   geometry.addGroup(0,indices.length,0);
-  geometry.addGroup(indices.length,fiberIndices.length,1);
-  return {vertices,geometry,pairs:Uint32Array.from(pairs),centers:Uint32Array.from(centers)};
+  geometry.addGroup(indices.length,edgeIndices.length,2);
+  geometry.addGroup(indices.length+edgeIndices.length,fiberIndices.length,1);
+  return {vertices,geometry,patches,follicles,pairs:Uint32Array.from(pairs),centers:Uint32Array.from(centers)};
 }
 
 const point=new THREE.Vector3(), other=new THREE.Vector3(), radial=new THREE.Vector3(), seam=new THREE.Vector3();
+const identityFrame=new THREE.Matrix4();
+function sampleDelta(deltas,offset,h,out){
+  return out.set(deltas[offset]+deltas[offset+3]*h,deltas[offset+1]+deltas[offset+4]*h,deltas[offset+2]+deltas[offset+5]*h);
+}
+// Keep only the bindings used by animation in contiguous arrays. The richer
+// authoring records are still used when fitting the haircut to a new skull.
+function motionBindings(vertices,ids){
+  const guide=new Uint8Array(ids.length),row=new Uint8Array(ids.length),templeSide=new Int8Array(ids.length);
+  const weights=new Float64Array(ids.length*4);
+  for(let k=0;k<ids.length;k++){
+    const v=vertices[ids[k]],j=4*k;
+    guide[k]=v.guide;row[k]=v.row;templeSide[k]=v.temple?v.side:0;
+    weights[j]=v.w;weights[j+1]=v.h;weights[j+2]=v.rearBlend;weights[j+3]=v.softness||0;
+  }
+  return {ids,guide,row,templeSide,weights};
+}
+
+function tangentBindings(vertices,centers){
+  const offsets=new Uint32Array(centers.length*3);
+  for(let k=0;k<centers.length;k++){
+    const i=centers[k],j=k*3;
+    offsets[j]=3*i;offsets[j+1]=3*vertices[i].before;offsets[j+2]=3*vertices[i].after;
+  }
+  return offsets;
+}
+
+function movingCardNormals(triangles,vertices,motionIds,count){
+  const moving=new Uint8Array(count),affected=new Uint8Array(count);
+  for(const i of motionIds)moving[i]=1;
+  for(let k=0;k<triangles.length;k+=3){
+    const a=triangles[k],b=triangles[k+1],c=triangles[k+2];
+    if(moving[a]||moving[b]||moving[c])affected[a]=affected[b]=affected[c]=1;
+  }
+  // A boundary normal also receives contributions from stationary triangles.
+  // Retain those faces in their original accumulation order.
+  const faces=[];
+  for(let k=0;k<triangles.length;k+=3){
+    const a=triangles[k],b=triangles[k+1],c=triangles[k+2];
+    if(affected[a]||affected[b]||affected[c])faces.push(a,b,c);
+  }
+  return {affected,triangles:Uint32Array.from(faces),vertices:vertices.filter(i=>affected[i])};
+}
+
 function curve(points,row,h,target) {
   // Cubic Hermite interpolation with centered finite-difference tangents.
   const a=points[Math.max(row-1,0)], b=points[row], c=points[row+1], d=points[Math.min(STEPS,row+2)];
@@ -393,35 +558,51 @@ export class HairSystem {
   constructor(model,neutral,centerX,offsets,comb) {
     this.groom=new HairGroom(model,neutral,centerX,offsets);
     this.centerX=centerX;
-    const {vertices,geometry,pairs,centers}=buildCards(comb);
+    const {vertices,geometry,patches,pairs,centers,follicles}=buildCards(comb);
+    this.model=model;
+    this.follicles=follicles;
+    this.density=new HairDensity(patches);
     this.vertices=vertices;
     this.filamentPairs=pairs;
     this.centers=centers;
     const moves=v=>v.row>=PIN||v.softness>0;
-    this.moving=centers.filter(i=>moves(vertices[i]));
-    this.movingTangents=centers.filter(i=>moves(vertices[vertices[i].before])||moves(vertices[vertices[i].after]));
+    this.motion=motionBindings(vertices,centers.filter(i=>moves(vertices[i])));
+    this.allTangents=tangentBindings(vertices,centers);
+    this.movingTangents=tangentBindings(vertices,centers.filter(i=>moves(vertices[vertices[i].before])||moves(vertices[vertices[i].after])));
     // Card normals depend only on the opaque triangles. Filaments are shaded
     // as cylinders using the view and tangent, including in the CPU renderer.
-    this.cardIndices=geometry.index.array.subarray(0,geometry.groups[0].count);
+    this.cardIndices=geometry.index.array.subarray(0,geometry.groups[2].start);
     this.cardVertices=centers.filter(i=>vertices[i].isLock);
+    this.movingNormals=movingCardNormals(this.cardIndices,this.cardVertices,this.motion.ids,vertices.length);
     geometry.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(vertices.length*3),3).setUsage(THREE.DynamicDrawUsage));
     this.base=new Float32Array(vertices.length*3);
     this.portraitLighting={value:false};
-    const cards=hairMaterial(this.portraitLighting,false),fibers=hairMaterial(this.portraitLighting,true);
-    this.mesh=new THREE.Mesh(geometry,[cards,fibers]);
+    const cards=hairMaterial(this.portraitLighting,false,this.density),fibers=hairMaterial(this.portraitLighting,true,this.density);
+    const edge=hairMaterial(this.portraitLighting,false,this.density,true);
+    this.mesh=new THREE.Mesh(geometry,[cards,fibers,edge]);
+    this.rootDensity=new HairDensity([],128,80);
+    this.shadow=new HairScalpShadow(this.density,this.rootDensity);
+    this.mesh.add(this.shadow);
+    this.mesh.userData.softwareScalpShadow=()=>this.shadow;
     const bufferSize=new THREE.Vector2();
     this.mesh.onBeforeRender=(renderer,scene,camera,geometry,material)=>{
+      material.userData.viewToGroom.multiplyMatrices(camera.matrixWorldInverse,this.mesh.matrixWorld).invert();
       if(material===fibers)fibers.userData.viewportHeight.value=renderer.getDrawingBufferSize(bufferSize).y;
     };
     this.mesh.userData.projectFibers=(...args)=>prepareSoftwareFibers(pairs,...args);
     this.mesh.name='GNM_CenterPart_Groom';this.mesh.userData.headAccessory=true;
     this.mesh.frustumCulled=false;
-    this.deltas=this.groom.guides.map(()=>Array.from({length:STEPS+1},()=>new THREE.Vector3()));
+    this.deltas=new Float64Array(this.groom.guides.length*STEPS*6);
+    this.wispDeltas=new Float64Array(this.groom.guides.length*6);
     this.turnTime=Infinity; this.gustTime=Infinity; this.yaw=0;
+    this.lastHeadFrame=new THREE.Matrix4();
+    this.frameChange=new THREE.Matrix4();
+    this.inverseRotation=new THREE.Quaternion();
   }
 
   fit(positions,length) {
     this.groom.fit(positions,length);
+    this.colliderDirty=true;
     const guides=this.groom.guides;
     for(const i of this.centers){
       const v=this.vertices[i];
@@ -443,7 +624,7 @@ export class HairSystem {
         smoothstep(v.u,.002,.20)*(1-smoothstep(v.u,.78,.98));
       const part=1-smoothstep(v.u,.60,.88);
       const rise=v.t/.055;
-      const rootArch=(.0019+.0017*ridge)*rise*Math.exp(1-rise)*part;
+      const rootArch=(.0024+.0038*ridge)*rise*Math.exp(1-rise)*part;
       const leftGuide=guides[v.guide],rightGuide=guides[v.guide+1];
       const rootHeight=lerp((leftGuide.shellPins??leftGuide.pins)[0].lift,(rightGuide.shellPins??rightGuide.pins)[0].lift,v.w);
       const rootContact=.75*rootHeight*Math.exp(-((v.t/.022)**2))*part;
@@ -453,9 +634,26 @@ export class HairSystem {
       point.addScaledVector(radial,v.lift+rootLoft+rootArch-rootContact+lengthWeight*wave);
       point.x+=(.00063*Math.sin(26*v.u)+.00034*Math.sin(52*v.u+2.1)+.00017*Math.sin(115*v.u))*Math.exp(-((v.t/.065)**2))*part;
       const bank=Math.exp(-((v.t/.018)**2))*(1-smoothstep(v.u,.43,.75));
-      if(!v.partRoot)point.x+=v.side*(.00028+.00042*Math.sin(4*v.u)**2+.00014*Math.sin(49*v.u))*bank;
+      const aperture=.00085+.00045*Math.sin(31*v.u+.8*Math.sin(14*v.u));
+      point.x+=v.side*aperture*(v.partRoot?.74:1)*bank;
+      // The two banks overlap at the crown and turn backwards out of the part.
+      const crown=smoothstep(v.u,.29,.67)*(1-smoothstep(v.t,.012,.10));
+      point.x+=.0021*Math.sin(17*v.u)*crown;
+      point.z-=(.0034+.0026*ridge)*rise*Math.exp(1-rise)*part;
       point.x+=v.dx; point.y+=v.dy; point.z+=v.dz;
+      // Sweep upward and behind the top of the ear. The influence fades
+      // before the temple roots and the freely hanging posterior lengths.
+      const overEar=Math.exp(-((v.t-.423)**2)/.0062)*(1-smoothstep(v.u,.045,.22));
+      point.y+=.0069*overEar;point.z-=.0035*overEar;
       point.y-=.0018*Math.exp(-((v.t/.06)**2+(v.u/.11)**2));
+      // The photographed hairline rises sooner at one temple. Move the
+      // growing bank tangentially along the forehead, including its baby hair.
+      const fringe=(1-smoothstep(v.u,.009,.16))*Math.exp(-((v.t-.137)**2)/.0054);
+      const temple=v.side<0?.0039*Math.exp(-((v.t-.204)**2)/.00075)*(1-smoothstep(v.u,.01,.12)):0;
+      const peak=Math.exp(-((v.t/.012)**2+(v.u/.07)**2));
+      const hairlineDrop=v.side*.00355*fringe+temple+.0016*peak;
+      point.y-=hairlineDrop;point.z+=.33*hairlineDrop;
+      point.x-=.0013*peak;
       if(v.row>PIN)this.groom.collider.limit(point);
       point.toArray(this.base,i*3);
       if(!v.isLock){
@@ -464,85 +662,181 @@ export class HairSystem {
         radial.toArray(normals,3*i);radial.toArray(normals,3*i+3);
       }
     }
+    if(!this.folliclePins){
+      const bind=follicleBinder(this.model,positions);
+      this.folliclePins=this.follicles.map(i=>bind(point.fromArray(this.base,3*i)));
+    }
+    const skinPoint=new THREE.Vector3(),normal=new THREE.Vector3();
+    const scalpCenter=new THREE.Vector3(this.centerX,.309,.031);
+    this.follicles.forEach((root,k)=>{
+      const pin=this.folliclePins[k];
+      if(!pin)return;
+      const [a,b,c]=pin.ids,w=pin.weights;
+      point.fromArray(positions,3*a).multiplyScalar(w.x)
+        .addScaledVector(other.fromArray(positions,3*b),w.y)
+        .addScaledVector(other.fromArray(positions,3*c),w.z);
+      const original=other.fromArray(this.base,3*root);
+      const displacement=seam.subVectors(point,original);
+      skinPoint.copy(point);
+      THREE.Triangle.getNormal(other.fromArray(positions,3*a),
+        radial.fromArray(positions,3*b),point.fromArray(positions,3*c),normal);
+      if(normal.dot(other.copy(skinPoint).sub(scalpCenter))<0)normal.negate();
+      let arc=0,i=root;
+      while(arc<.009){
+        const next=this.vertices[i].after;
+        const here=point.fromArray(this.base,3*i);
+        const segment=next===i?0:here.distanceTo(other.fromArray(this.base,3*next));
+        const contact=1-smoothstep(arc,0,.009);
+        here.addScaledVector(displacement,contact);
+        // Ease out along the local skin plane before joining the styled lock.
+        const height=other.subVectors(here,skinPoint).dot(normal);
+        here.addScaledVector(normal,contact*(clamp(height,.14*arc,.60*arc)-height));
+        here.toArray(this.base,3*i);here.toArray(this.base,3*i+3);
+        if(next===i)break;
+        arc+=segment;i=next;
+      }
+    });
     this.writeSurface(true);
+    const {fiberRadius,rootCoverage}=this.mesh.geometry.attributes;
+    this.rootDensity.updateRoots(this.follicles,this.vertices,this.base,fiberRadius.array,rootCoverage.array);
   }
 
   writeSurface(refit=false) {
     const geometry=this.mesh.geometry, attribute=geometry.attributes.position;
     const xyz=attribute.array;
     if(refit)xyz.set(this.base);
-    this.groom.guides.forEach((g,i)=>{
-      for(let j=PIN+1;j<=STEPS;j++)this.deltas[i][j].subVectors(g.position[j],g.rest[j]);
+    const {guides}=this.groom,deltas=this.deltas;
+    // All vertices between two guide samples share the same slope.
+    guides.forEach((g,i)=>{
+      point.set(0,0,0);
+      for(let j=PIN;j<STEPS;j++){
+        const offset=6*(i*STEPS+j);
+        point.toArray(deltas,offset);
+        other.subVectors(g.position[j+1],g.rest[j+1]);
+        seam.subVectors(other,point).toArray(deltas,offset+3);
+        point.copy(other);
+      }
+      if(i+1<guides.length){
+        g.wisp.toArray(this.wispDeltas,6*i);
+        other.subVectors(guides[i+1].wisp,g.wisp).toArray(this.wispDeltas,6*i+3);
+      }
     });
-    for(const i of this.moving){
-      const {guide,w,row,h,softness}=this.vertices[i];
-      const left=this.deltas[guide],right=this.deltas[guide+1];
-      point.copy(left[row]).lerp(left[row+1],h);
-      other.copy(right[row]).lerp(right[row+1],h);
-      point.lerp(other,w);
-      const v=this.vertices[i];
-      if(v.rearBlend){
-        const own=this.deltas[v.side>0?this.deltas.length-1:GUIDE_INTERVALS];
-        const opposite=this.deltas[v.side>0?GUIDE_INTERVALS:this.deltas.length-1];
-        seam.copy(opposite[row]).lerp(opposite[row+1],h);
-        other.copy(own[row]).lerp(own[row+1],h);
-        point.addScaledVector(seam.sub(other),v.rearBlend);
+    const motion=this.motion,radii=geometry.attributes.fiberRadius.array;
+    for(let k=0;k<motion.ids.length;k++){
+      const i=motion.ids[k],guide=motion.guide[k],row=motion.row[k],offset=4*k;
+      const w=motion.weights[offset],h=motion.weights[offset+1],rearBlend=motion.weights[offset+2],softness=motion.weights[offset+3];
+      if(row<PIN)point.set(0,0,0); // Both guide endpoints are pinned.
+      else{
+        const left=6*(guide*STEPS+row);
+        sampleDelta(deltas,left,h,point);
+        sampleDelta(deltas,left+6*STEPS,h,other);
+        point.lerp(other,w);
+        if(rearBlend){
+          const own=guide>GUIDE_INTERVALS?guides.length-1:GUIDE_INTERVALS;
+          const opposite=guide>GUIDE_INTERVALS?GUIDE_INTERVALS:guides.length-1;
+          sampleDelta(deltas,6*(opposite*STEPS+row),h,seam);
+          sampleDelta(deltas,6*(own*STEPS+row),h,other);
+          point.addScaledVector(seam.sub(other),rearBlend);
+        }
       }
       if(softness){
-        other.copy(this.groom.guides[guide].wisp).lerp(this.groom.guides[guide+1].wisp,w);
+        sampleDelta(this.wispDeltas,6*guide,w,other);
         point.addScaledVector(other,softness);
-        if(this.vertices[i].temple){
-          const side=this.vertices[i].side;
+        const side=motion.templeSide[k];
+        if(side){
           point.x=side*Math.max(-.00045,side*point.x);
         }
       }
       const j=3*i;
-      xyz[j]=this.base[j]+point.x;xyz[j+1]=this.base[j+1]+point.y;xyz[j+2]=this.base[j+2]+point.z;
-      if(!v.isLock){xyz[j+3]=xyz[j];xyz[j+4]=xyz[j+1];xyz[j+5]=xyz[j+2];}
+      point.add(other.fromArray(this.base,j));
+      if(row>PIN)this.groom.collider.limit(point);
+      point.toArray(xyz,j);
+      if(radii[i]!==0){xyz[j+3]=xyz[j];xyz[j+4]=xyz[j+1];xyz[j+5]=xyz[j+2];}
     }
     attribute.needsUpdate=true;
+    this.density.update(xyz);
     const tangents=geometry.attributes.fiberTangent;
-    for(const i of refit?this.centers:this.movingTangents){
-      const {before,after}=this.vertices[i];
-      point.fromArray(attribute.array,after*3).sub(other.fromArray(attribute.array,before*3)).normalize();
-      point.toArray(tangents.array,3*i);
-      if(!this.vertices[i].isLock)point.toArray(tangents.array,3*i+3);
+    const bindings=refit?this.allTangents:this.movingTangents;
+    for(let k=0;k<bindings.length;k+=3){
+      const j=bindings[k];
+      point.fromArray(xyz,bindings[k+2]).sub(other.fromArray(xyz,bindings[k+1])).normalize();
+      point.toArray(tangents.array,j);
+      if(radii[j/3]!==0)point.toArray(tangents.array,j+3);
     }
     tangents.needsUpdate=true;
-    const normals=geometry.attributes.normal, n=normals.array, triangles=this.cardIndices;
-    for(const i of this.cardVertices){const j=i*3;n[j]=n[j+1]=n[j+2]=0;}
+    const normals=geometry.attributes.normal, n=normals.array;
+    const triangles=refit?this.cardIndices:this.movingNormals.triangles;
+    const vertices=refit?this.cardVertices:this.movingNormals.vertices;
+    const affected=refit?null:this.movingNormals.affected;
+    for(const i of vertices){const j=i*3;n[j]=n[j+1]=n[j+2]=0;}
     for(let k=0;k<triangles.length;k+=3){
       const a=triangles[k]*3,b=triangles[k+1]*3,c=triangles[k+2]*3;
       const ux=xyz[b]-xyz[a],uy=xyz[b+1]-xyz[a+1],uz=xyz[b+2]-xyz[a+2];
       const vx=xyz[c]-xyz[a],vy=xyz[c+1]-xyz[a+1],vz=xyz[c+2]-xyz[a+2];
       const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
-      n[a]+=nx;n[a+1]+=ny;n[a+2]+=nz;
-      n[b]+=nx;n[b+1]+=ny;n[b+2]+=nz;
-      n[c]+=nx;n[c+1]+=ny;n[c+2]+=nz;
+      if(!affected||affected[triangles[k]]){n[a]+=nx;n[a+1]+=ny;n[a+2]+=nz;}
+      if(!affected||affected[triangles[k+1]]){n[b]+=nx;n[b+1]+=ny;n[b+2]+=nz;}
+      if(!affected||affected[triangles[k+2]]){n[c]+=nx;n[c+1]+=ny;n[c+2]+=nz;}
     }
-    for(const i of this.cardVertices)point.fromArray(n,3*i).normalize().toArray(n,3*i);
+    for(const i of vertices)point.fromArray(n,3*i).normalize().toArray(n,3*i);
     normals.needsUpdate=true;
   }
 
   reset() {
     this.turnTime=Infinity; this.gustTime=Infinity; this.yaw=0;
+    this.hasHeadFrame=false;
     this.groom.reset(); this.writeSurface();
   }
 
   turn() { if(this.turnTime>=1.4)this.turnTime=0; }
   gust() { this.gustTime=0; }
 
-  update(dt,wind) {
-    // A head-local turntable preview. Analytical derivatives supply tangential
-    // and centrifugal acceleration; orbiting the inspection camera exerts no force.
-    let velocity=0,acceleration=0;
+  advanceTurn(dt){
     this.turnTime+=dt;
     if(this.turnTime<1.4){
       const rate=2*Math.PI/1.4,t=this.turnTime*rate;
       this.yaw=.29*(1-Math.cos(t))**2;
-      velocity=.58*rate*(1-Math.cos(t))*Math.sin(t);
-      acceleration=.58*rate*rate*(Math.sin(t)**2+(1-Math.cos(t))*Math.cos(t));
     }else this.yaw=0;
+    return this.yaw;
+  }
+
+  followHead(frame,posedSkin){
+    if(!this.colliderDirty&&this.hasHeadFrame&&this.lastHeadFrame.equals(frame))return;
+    this.groom.collider.update(posedSkin);
+    this.colliderDirty=false;
+    this.inverseRotation.setFromRotationMatrix(frame).invert();
+    this.groom.gravity.set(0,-9.81,0).applyQuaternion(this.inverseRotation);
+    this.groom.windAxis.set(1,0,0).applyQuaternion(this.inverseRotation);
+    // Express both Verlet samples in the new skull frame. Their world-space
+    // inertia survives a head turn, while the combed roots follow the scalp.
+    if(this.hasHeadFrame){
+      this.frameChange.copy(frame).invert().multiply(this.lastHeadFrame);
+      for(const guide of this.groom.guides){
+        const anchor=guide.rest[PIN-3];
+        guide.wisp.add(anchor).applyMatrix4(this.frameChange).sub(anchor).clampLength(0,.025);
+        for(let j=PIN+1;j<=STEPS;j++){
+          guide.position[j].applyMatrix4(this.frameChange);
+          guide.previous[j].applyMatrix4(this.frameChange);
+        }
+      }
+    }
+    if(this.hasHeadFrame||!frame.equals(identityFrame))this.groom.activeFor=3;
+    this.lastHeadFrame.copy(frame);
+    this.hasHeadFrame=true;
+  }
+
+  update(dt,wind,frame,posedSkin) {
+    let velocity=0,acceleration=0;
+    if(frame)this.followHead(frame,posedSkin);
+    else{
+      // Standalone groom previews have no external pose rig.
+      this.advanceTurn(dt);
+      if(this.turnTime<1.4){
+        const rate=2*Math.PI/1.4,t=this.turnTime*rate;
+        velocity=.58*rate*(1-Math.cos(t))*Math.sin(t);
+        acceleration=.58*rate*rate*(Math.sin(t)**2+(1-Math.cos(t))*Math.cos(t));
+      }
+    }
     this.gustTime+=dt;
     const gust=this.gustTime<1.6?1.8*Math.sin(Math.PI*this.gustTime/1.6)**2:0;
     if(!this.groom.update(dt,clamp(wind+gust,-2.4,2.4),acceleration,velocity))return false;

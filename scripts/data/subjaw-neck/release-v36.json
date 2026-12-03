@@ -1,0 +1,337 @@
+{
+  "revision": "2026-12-03-subjaw-neck-v36",
+  "baseline": "2026-12-03-sternocleidomastoid-v35",
+  "changedNativeControls": 540,
+  "maximumMoveMm": 2.0395703613758087,
+  "mirrorDeltaErrorMm": 1.862645149230957e-06,
+  "nativeBindDeltaErrorMm": 0.0,
+  "maximumMirroredOutlineDifferencePx": 1.2022501039155031e-06,
+  "maximumAffectedS2MirrorErrorMm": 2.672095433808863e-06,
+  "screenshotScalePixelsPerMetre": 4121.645377525306,
+  "targetRows": [
+    267,
+    424
+  ],
+  "maximumInwardOutlineShiftPx": 7.667905978392355,
+  "targetRmsPxBeforeAfter": [
+    4.30026062712346,
+    0.024755496750896656
+  ],
+  "localNormalTurnRmsPerMetre": [
+    48.202511873326934,
+    46.53721533023801
+  ],
+  "nativeSha256": "118008e4ad24ea154ef2831aeda0dee5e06e7c655a3697ba471f15818f1ccb33",
+  "bindSha256": "afde854fc913bd7b8dd9957222f1a6ce0e7040bd18fd3ab0b99a4946e637e3b3",
+  "status": "verified",
+  "movedMirrorPairs": 270,
+  "maximumMovedPairMirrorErrorOverTestedPosesMm": 1.5876186197583998e-05,
+  "levels": {
+    "0": {
+      "affectedFaces": 3114,
+      "contactPoses": [
+        {
+          "pose": "-25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_-24",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_32",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        }
+      ],
+      "minAreaRatioLowerBoundOnOneDegreeYawChords": 0.673369715687854
+    },
+    "1": {
+      "affectedFaces": 13924,
+      "contactPoses": [
+        {
+          "pose": "-25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_-24",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_32",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        }
+      ],
+      "minAreaRatioLowerBoundOnOneDegreeYawChords": 0.6834407526051868
+    },
+    "2": {
+      "affectedFaces": 58236,
+      "contactPoses": [
+        {
+          "pose": "-25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "-50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_-24",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "0_32",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_-22",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "25_29",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_-14",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_0",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        },
+        {
+          "pose": "50_19",
+          "baselineContacts": 0,
+          "finalContacts": 0
+        }
+      ],
+      "minAreaRatioLowerBoundOnOneDegreeYawChords": 0.685958511970588
+    }
+  },
+  "maximumMirroredPoseDeltaErrorMm": 1.4901161193847656e-05,
+  "browserExports": {
+    "neutral": {
+      "poseDegrees": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "checks": 85,
+      "glbSha256": "672659e47b490b46da1b38eee27ef2c1c09ee29571641477b7f52c9ea3f3ac1d",
+      "settingsSha256": "704b5fe1f05a1d7a7f287083b0d36688deeaed1118a4f177679da2a7280f5adb",
+      "maximumNativeReconstructionErrorMetres": 2.9802322387695312e-08
+    },
+    "turned": {
+      "poseDegrees": {
+        "yaw": 50,
+        "pitch": 0
+      },
+      "checks": 84,
+      "glbSha256": "93c07d90291388fb738a2ead08c680520cc1d04cf8efbbaf9ed071a68ce716c4",
+      "settingsSha256": "16179784561b67783ae8bc3910f7ce062bafdd3de436b585e8bf7cc6850702a7",
+      "maximumNativeReconstructionErrorMetres": 2.9802322387695312e-08
+    }
+  },
+  "registrationEdgeRmsePx": 0.3012422335110277,
+  "method": "Full S2 projected outer boundary. A cubic matches the end positions and tangents of the visible neck above and below the marked bump. Target errors refer to that local design curve. The registered orthographic view is for measurement and comparison only.",
+  "sha256": {
+    "dist/app.js": "b280b8cb551197d2f57a2beab552a03a881deaa876309f8719d8effc9b8d3884",
+    "dist/assets/blink-clearance-corrective-v18.bin": "82c7e462c753d843a68b9e8d2ea5b3cbd8e6ce0eef6f81ba95462d8f84523a86",
+    "dist/assets/browser-export-audit-subjaw-neck.json": "5430cf33dae4247bdf62f46b11aae13a2df49d5fdaa888614a95e0bb718bdc59",
+    "dist/assets/eye-appearance-v16.json": "1777863d4e8c6be4889e7f64856e4f74cbc7c4258bae9d9f8ec654e4795a4797",
+    "dist/assets/eye-reference-v16.png": "25c7edbf27e6e4790242e554ed02444883f1c6ce11b154d57a91e6c815eefd1c",
+    "dist/assets/face-animation-symmetry-subjaw-neck.json": "1dedc8081d3d8be06e1f52a38a892f6fb643923d9c0eac66927ad1a06fda67de",
+    "dist/assets/fitted-displacement.bin": "afde854fc913bd7b8dd9957222f1a6ce0e7040bd18fd3ab0b99a4946e637e3b3",
+    "dist/assets/fitted-vertices.bin": "118008e4ad24ea154ef2831aeda0dee5e06e7c655a3697ba471f15818f1ccb33",
+    "dist/assets/fitted.json": "a8aff211d02ad5c179b65f3b652ffe12bcee93f99b4b31d90254012914dad510",
+    "dist/assets/skin-neck-chest.png": "b2fe689796def696c4e693c621ff933230a459e712d04efc322f8b1a5072ef7e",
+    "dist/assets/subjaw-neck.json": "a39c2cea1528746e2b654df449fc62e140b558585869c8c08f5b8e049dab737e",
+    "dist/index.html": "47d8f00a85c164143ad0050963eef770cfa8d63c83a913af848427435ba36780",
+    "dist/vendor/BlinkAppearance.js": "fe083214d2456211fbff447af632243b7e1b78162897306837ec87fb98b84a6a",
+    "dist/vendor/EyeAppearance.js": "87d840090c506ad40c7cc7c13a9ffe6eaa8c796585e4e35881faa6f22d13c0cc",
+    "dist/vendor/EyeCatchlight.js": "538f0933cc505cb5063b1e1df85fa024e8c95216d0b9b13df54c741d89318e5e",
+    "dist/vendor/EyeGaze.js": "8d9d2e061d38d9727d67712d607eb7c38e0eabbcbc64ca99affaf1e85e1f85c6",
+    "dist/vendor/EyelashGeometry.js": "4459917bf4d1b3208ce862819632ac0ccc313a9b11c98f4ba5f3d30d9a2fdb40",
+    "dist/vendor/GLTFExporter.js": "12fdca2ec588950e5f12938b1aeadfe42d45bce30f7718570197e26d47e3a157",
+    "dist/vendor/GNMModel.js": "4dad18f50026ce8e12964ca01324feac2be511687d19432b45c33d68af8dff6c",
+    "dist/vendor/HeadPose.js": "79b0c0b2b93cea86614bc0bf0fc7ee6e4e420d390f1006377d47cc33b88a3022",
+    "dist/vendor/PortraitShadow.js": "d67a4954a2b7c442d176487d4c2b6caf2c65253f79720a12e35242444e3e7e3d",
+    "dist/vendor/ReferenceExpressions.js": "c5903722e58c0c6b69b1c4e547ce4d4819971e0c6382b1e4a8a6e4ddde708b5f",
+    "dist/vendor/RegionalSculpt.js": "1095aec987e8f6c757429433a84a6801aea068e600aa9de79c40f3706e72c229",
+    "dist/vendor/SoftwareRenderer.js": "b57145cbeb92fbefd46077922026337d17e98bf2404815c8431ffffb105e89a4",
+    "dist/vendor/SubdivisionSurface.js": "d7f3984ba4a25ddd59bc5b45d5a34ff0e355441fc43896a9a256de46b22971f7",
+    "dist/vendor/SymmetricDeformation.js": "40a069166512739be29f61838bcf98a463d725088a98dfa08cd0b61328e7cb74",
+    "scripts/audit_browser_export_v16.py": "85a3b758957e626d3a3ab0870119ea82a315a8a5e0a52032b0c8e792d042d21a",
+    "scripts/audit_sternocleidomastoid.py": "1ad824af8ee1877aa5d22fef2c81ddb9218ea0282d020a7adfd5d2e3366234eb",
+    "scripts/data/subjaw-neck/baseline-v35/fitted-displacement.bin": "5fca6d42082016e8fcea0d393552f2981bebb19a1eccf616a4d6e66dad4a78b6",
+    "scripts/data/subjaw-neck/baseline-v35/fitted-vertices.bin": "46d460a3414561f7ab4254e6829e49a08c9e03da19b13d945cd9e642b27a4efb",
+    "scripts/data/subjaw-neck/baseline-v35/fitted.json": "432d90ca802200990eed0e625f9fdbb2f9fb1cd301c53074223db4cb553d66ff",
+    "scripts/data/subjaw-neck/outline-comparison.png": "8014bd4f928884b63bd2cb360bce28a77ddc49d7c6b47adcdc11aeef86c3ae0d",
+    "scripts/data/subjaw-neck/outline-view.json": "289d71572143aaa958a91ed66edc43cac56ac9a07016a3844a2147b4203769f0",
+    "scripts/data/subjaw-neck/turned-browser-audit.json": "66815d4345edb6d6bf60c06f8104f3976382923fa9139510484d82bb296945ea",
+    "scripts/refine_subjaw_neck.py": "2ec6043117fa7aee2bd0efe4d579a83963709338e245311b93e3422c8da0152e",
+    "scripts/test_head_tracking.mjs": "21f1634e16496ec0efc525c8b48d4bb151e669f2e7c076926836602e16f08180"
+  }
+}
