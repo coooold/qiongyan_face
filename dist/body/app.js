@@ -176,6 +176,10 @@ form.addEventListener('click', event => {
   for (const [name, value] of Object.entries(preset)) form.elements[name].value = value;
   rebuild();
 });
+byId('reference-reset').addEventListener('click', () => {
+  for (const name of ['width','stagger','crouch','turn']) form.elements[name].value = defaults[name];
+  rebuild();
+});
 compare.addEventListener('click', run);
 liveButton.addEventListener('click', startLive);
 byId('reset').addEventListener('click', rebuild);
@@ -192,11 +196,11 @@ byId('blink').addEventListener('click', () => {
   blinkStart = performance.now() - 1090;
   schedule();
 });
-for (const [id, close] of [['full', false], ['close-up', true]]) {
+const views = ['full','front','side','close-up'];
+for (const id of views) {
   byId(id).addEventListener('click', () => {
-    byId('full').setAttribute('aria-pressed', String(!close));
-    byId('close-up').setAttribute('aria-pressed', String(close));
-    view.setCamera(close);
+    for (const name of views) byId(name).setAttribute('aria-pressed', String(name === id));
+    view.setCamera(id);
   });
 }
 exportButton.addEventListener('click', () => {
@@ -210,11 +214,12 @@ exportButton.addEventListener('click', () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+for (const [name,value] of Object.entries(defaults)) form.elements[name].value = value;
 updateSettingsUI(settingsFromForm());
 try {
   [engine, view] = await Promise.all([loadPhysics(), createView(byId('viewport'), pushModel)]);
   rebuild();
-  document.querySelectorAll('fieldset, #reset, #balance, #indicators, #full, #close-up, .face-controls button, .face-controls input')
+  document.querySelectorAll('fieldset, #reset, #balance, #indicators, .view-controls button, .face-controls button, .face-controls input')
     .forEach(element => { element.disabled = false; });
 } catch (error) {
   console.error(error);

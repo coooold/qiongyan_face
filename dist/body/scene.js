@@ -1,15 +1,17 @@
+import {referenceArms, referenceStance} from './pose-reference.js';
+
 // SI units. MuJoCo uses X forward, Y left, Z up.
 export const timestep = 0.002;
 export const duration = 5;
 export const sides = ['left', 'right'];
-export const armJoints = ['spread', 'swing', 'elbow'];
+export const armJoints = ['spread', 'swing', 'twist', 'elbow'];
 export const armBodies = ['upperarm', 'forearm'];
 export const stepPlatform = {halfLength: .42, halfWidth: .175, lateral: .19};
 // Crown minus neck joint height in the neutral v36 fit, in metres.
 const headHeight = .27975;
 export const defaults = {
-  height: 1.74, legRatio: .49, torsoShare: .64, width: .28,
-  stagger: .18, crouch: .04, turn: -14, ground: 'flat', slope: 8, step: .12, push: 90,
+  height: referenceStance.height, legRatio: .49, torsoShare: .64, width: referenceStance.width,
+  stagger: referenceStance.stagger, crouch: 0, turn: referenceStance.turn, ground: 'flat', slope: 8, step: .12, push: 90,
 };
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const radians = degrees => degrees * Math.PI / 180;
@@ -49,13 +51,9 @@ export function initialPose(settings, d = dimensions(settings)) {
       (side === 'left' ? ground.rise : 0) - .0002;
     return {x, y, z, pitch: ground.pitch};
   });
-  const targets = {waist_pitch: 0, waist_yaw: radians(settings.turn)};
-  Object.assign(targets, {
-    left_spread: .28, left_swing: -.37, left_elbow: .58,
-    right_spread: -.24, right_swing: .16, right_elbow: 1.08,
-  });
+  const targets = {waist_pitch: referenceStance.pitch, waist_yaw: radians(settings.turn), ...referenceArms};
   // Intersect the two reachable ankle-height intervals for a shared pelvis.
-  const hipX = .025 - .38 * settings.crouch;
+  const hipX = referenceStance.pelvisForward * d.scale - .38 * settings.crouch;
   const hipLateral = sides.map((_, i) => d.hipWidth * (i ? -.5 : .5));
   const upper = ankles.map((ankle, i) => ankle.z + Math.sqrt(Math.max(0,
     (d.thigh + d.shin - .002) ** 2 - (ankle.x - hipX) ** 2 - (ankle.y - hipLateral[i]) ** 2)));
@@ -92,7 +90,7 @@ export function initialPose(settings, d = dimensions(settings)) {
 const gains = {
   hip: [550, 30, 235], knee: [650, 36, 215],
   abduct: [300, 23, 145], ankle: [320, 20, 175], roll: [220, 16, 115], yaw: [200, 13, 60],
-  spread: [64, 8, 47], swing: [78, 8, 53], elbow: [43, 5.5, 29],
+  spread: [64, 8, 47], swing: [78, 8, 53], twist: [38, 5, 24], elbow: [43, 5.5, 29],
   waist_pitch: [430, 29, 150], waist_yaw: [300, 25, 125],
 };
 
@@ -107,6 +105,7 @@ export function modelXML(settings, d, pose) {
       <body name="${side}_upperarm" pos="0 ${sign * .173 * scale} ${.81 * trunk}">
         <joint name="${side}_spread" axis="1 0 0" range="${i ? '-1.35 -.035' : '.035 1.35'}" damping="1.5"/>
         <joint name="${side}_swing" axis="0 1 0" range="-1.35 .82" damping="1.6"/>
+        <joint name="${side}_twist" axis="0 0 1" range="-1.5 1.5" damping="1.1"/>
         <geom type="capsule" size="${.043 * scale}" fromto="0 0 -.028 0 0 ${-upper + .045}" density="960"/>
         <body name="${side}_forearm" pos="0 0 ${-upper}">
           <joint name="${side}_elbow" axis="0 -1 0" range=".06 2.18" damping="1.1"/>

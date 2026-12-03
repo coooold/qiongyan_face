@@ -26,6 +26,23 @@ def test_live(browser, base, output):
     page.goto(urljoin(base, "body.html"), wait_until="domcontentloaded")
     expect(page.locator("#live")).to_have_attribute("aria-pressed", "true")
     expect(page.locator("#compare")).to_be_enabled(timeout=45000)
+    reference = page.get_by_role("link", name="查看骨架基准图")
+    assert page.request.get(urljoin(page.url, reference.get_attribute("href"))).ok
+    page.locator('[name="width"]').fill(".29")
+    page.locator("#reference-reset").click()
+    expect(page.locator('[name="width"]')).to_have_value("0.33")
+    expect(page.locator('[name="stagger"]')).to_have_value("0.23")
+    page.locator("#front").click()
+    expect(page.locator("#front")).to_have_attribute("aria-pressed", "true")
+    front = canvas_pixels(page)
+    page.locator("#side").click()
+    expect(page.locator("#side")).to_have_attribute("aria-pressed", "true")
+    side = canvas_pixels(page)
+    assert_changed(front, side, "Orthographic camera")
+    if output:
+        front.save(output / "reference-front.png")
+        side.save(output / "reference-side.png")
+    page.locator("#full").click()
     canvas = page.locator("#viewport canvas")
     bounds = canvas.bounding_box()
     x, y = bounds["width"] * .5, bounds["height"] * .41

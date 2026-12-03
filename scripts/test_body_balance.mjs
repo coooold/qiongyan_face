@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {armJoints, defaults, duration, sides} from '../dist/body/scene.js';
 import {StandingSimulation, loadPhysics} from '../dist/body/simulation.js';
 import {balanceController, passiveController} from '../dist/body/controller.js';
+import {referenceArmDirections, referenceKnees, referenceStance} from '../dist/body/pose-reference.js';
 
 const engine = await loadPhysics();
 const cases = [
@@ -71,6 +72,17 @@ const flat = new StandingSimulation(engine, defaults);
 const compact = new StandingSimulation(engine, {...defaults, height:1.58, legRatio:.46});
 const wide = new StandingSimulation(engine, {...defaults, width:.40});
 try {
+  close(flat.initial.ankles[0].y-flat.initial.ankles[1].y, referenceStance.width, 1e-8);
+  close(flat.initial.ankles[0].x-flat.initial.ankles[1].x, referenceStance.stagger, 1e-8);
+  for (const side of sides) {
+    close(flat.initial.targets[side+'_knee'], referenceKnees[side], 6*Math.PI/180);
+    for (const [type, part] of [['upper', 'upperarm'], ['lower', 'forearm']]) {
+      const body = flat.bodyIDs[side+'_'+part];
+      const direction = [2,5,8].map(index => -flat.data.xmat[body*9+index]);
+      const expected = referenceArmDirections[side][type];
+      direction.forEach((value, index) => close(value, expected[index], 1e-7));
+    }
+  }
   assert.notEqual(flat.mass, compact.mass);
   assert.notDeepEqual([...flat.model.body_inertia], [...compact.model.body_inertia]);
   assert.notDeepEqual([...flat.model.geom_size], [...compact.model.geom_size]);
@@ -105,10 +117,12 @@ const fixedArms = state => {
   }
   return control;
 };
-const torsoTilt = sim => {
-  const [,x,y] = sim.transforms().torso.quaternion;
-  return 2 * Math.asin(Math.min(1, Math.hypot(x,y)));
-};
+function torsoUp(sim) {
+  const [w,x,y,z] = sim.transforms().torso.quaternion;
+  return [2*(x*z+w*y), 2*(y*z-w*x), 1-2*(x*x+y*y)];
+}
+const torsoTilt = (sim, before) => Math.acos(Math.min(1,
+  torsoUp(sim).reduce((dot, value,i) => dot + value * before[i], 0)));
 try {
   live.reset('live');
   fixed.reset('live');
@@ -121,6 +135,7 @@ try {
   const wrenchDirection = [-.8,-.6,0];
   const start = live.state.time;
   const initialShoulder = live.state.joints.left_swing.position;
+  const activeUp = torsoUp(live), fixedUp = torsoUp(fixed);
   assert(live.tap('torso', point, wrenchDirection));
   assert(fixed.tap('torso', point, wrenchDirection));
   assert(!live.tap('torso', point, wrenchDirection), 'one push per active pulse');
@@ -129,8 +144,8 @@ try {
     live.step(balanceController);
     fixed.step(fixedArms);
     if (i < 100) {
-      activeTilt = Math.max(activeTilt, torsoTilt(live));
-      fixedTilt = Math.max(fixedTilt, torsoTilt(fixed));
+      activeTilt = Math.max(activeTilt, torsoTilt(live, activeUp));
+      fixedTilt = Math.max(fixedTilt, torsoTilt(fixed, fixedUp));
     }
   }
   assert(activeTilt < fixedTilt, 'arm response limits early torso sway for the reference shove');

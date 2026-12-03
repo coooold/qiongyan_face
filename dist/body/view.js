@@ -202,7 +202,7 @@ export async function createView(container, onTap) {
   const fill = new THREE.DirectionalLight(0xd9f5ff, .9);
   fill.position.set(-4,3,-3);
   scene.add(fill);
-  let stage, parts, seam, dimensions, terrain, zoomFace = false;
+  let stage, parts, seam, dimensions, terrain, viewMode = 'full';
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-label', '三维数字人。点击人物或按空格推一下');
@@ -284,8 +284,9 @@ export async function createView(container, onTap) {
   orbit.addEventListener('change', render);
   new ResizeObserver(resize).observe(container);
 
-  function setCamera(closeUp = false) {
-    zoomFace = closeUp;
+  function setCamera(mode = viewMode) {
+    viewMode = mode;
+    const closeUp = mode === 'close-up';
     const height = dimensions?.height ?? 1.74;
     orbit.target.set(0, height*.5, 0);
     if (closeUp && parts?.torso) {
@@ -295,7 +296,8 @@ export async function createView(container, onTap) {
       orbit.target.z += .027;
     }
     const side = terrain?.rise ? -1.94 : 1.94;
-    camera.position.copy(orbit.target).add(new THREE.Vector3(closeUp ? .55 : side, closeUp ? .18 : .96, 4));
+    const offsets = {full:[side,.96,4], front:[0,0,4], side:[-4,0,0], 'close-up':[.55,.18,4]};
+    camera.position.copy(orbit.target).add(new THREE.Vector3(...offsets[mode]));
     camera.zoom = closeUp ? 3.35 : 1;
     camera.updateProjectionMatrix();
     orbit.update();
@@ -332,7 +334,7 @@ export async function createView(container, onTap) {
     dimensions = {...simulation.dimensions, height: simulation.settings.height};
     groundMesh(stage, simulation.settings);
     if (!simulation.initial.feasible) {
-      setCamera(false);
+      setCamera();
       return;
     }
     parts = Object.fromEntries(simulation.poseBodies.map(([name]) => {
@@ -359,7 +361,7 @@ export async function createView(container, onTap) {
       ellipsoid(parts[side+'_foot'], colors.shoe, [0,-sole+.028*scale,.052*scale], [foot[1],.038*scale,foot[0]]);
     }
     update(simulation, true);
-    setCamera(zoomFace);
+    setCamera();
   }
 
   function update(simulation, diagnostics) {
@@ -387,7 +389,7 @@ export async function createView(container, onTap) {
         item.position.y += .007;
       }
     });
-    if (zoomFace) {
+    if (viewMode === 'close-up') {
       head.neck.getWorldPosition(nextNeck);
       worldNeck.sub(nextNeck);
       orbit.target.sub(worldNeck);

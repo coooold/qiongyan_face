@@ -35,10 +35,14 @@
           </fieldset>
           <fieldset disabled>
             <legend>侠客站姿</legend>
-            <label>双脚间距 <output data-value="width"></output><input name="width" type="range" min=".16" max=".44" step=".01" value=".28"></label>
-            <label>左脚前移 <output data-value="stagger"></output><input name="stagger" type="range" min="-.4" max=".4" step=".01" value=".18"></label>
-            <label>下蹲深度 <output data-value="crouch"></output><input name="crouch" type="range" min="0" max=".30" step=".01" value=".04"></label>
-            <label>躯干转向 <output data-value="turn"></output><input name="turn" type="range" min="-30" max="30" value="-14"></label>
+            <div class="pose-tools">
+              <a href="./body/reference-pose.png" target="_blank" rel="noopener">查看骨架基准图</a>
+              <button id="reference-reset" type="button">恢复基准站姿</button>
+            </div>
+            <label>双脚间距 <output data-value="width"></output><input name="width" type="range" min=".16" max=".44" step=".01"></label>
+            <label>左脚前移 <output data-value="stagger"></output><input name="stagger" type="range" min="-.4" max=".4" step=".01"></label>
+            <label>额外下蹲 <output data-value="crouch"></output><input name="crouch" type="range" min="0" max=".30" step=".01"></label>
+            <label>躯干转向 <output data-value="turn"></output><input name="turn" type="range" min="-30" max="30"></label>
           </fieldset>
           <fieldset disabled>
             <legend>地面与扰动</legend>
@@ -62,6 +66,8 @@
             <div class="stage-label"><span aria-hidden="true"></span> <span id="stage-status">等待仿真启动</span></div>
             <div class="view-controls" role="group" aria-label="镜头">
               <button id="full" type="button" aria-pressed="true" disabled>全身</button>
+              <button id="front" type="button" aria-pressed="false" disabled>正面</button>
+              <button id="side" type="button" aria-pressed="false" disabled>侧面</button>
               <button id="close-up" type="button" aria-pressed="false" disabled>面部</button>
             </div>
           </div>

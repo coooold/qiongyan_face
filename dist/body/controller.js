@@ -26,6 +26,10 @@ export function balanceController(state) {
   const pressureY = centerOfMass[1] + footGain * (.75 * driftY + .30 * centerVelocity[1]);
   const stance = footOrigins.left[1] - footOrigins.right[1];
   const leftLoad = clamp((pressureY - footOrigins.right[1]) / stance, 0, 1);
+  // With staggered feet, shift pressure relative to each sole's centre so
+  // the load-weighted pressure reaches the intended world-space location.
+  const supportCenter = leftLoad * footOrigins.left[0] + (1 - leftLoad) * footOrigins.right[0];
+  const soleOffset = clamp(pressureX - supportCenter, -.113 * scale, .113 * scale);
   const torques = {};
   for (const [name, joint] of Object.entries(joints)) {
     const [side, kind] = name.split('_');
@@ -33,7 +37,7 @@ export function balanceController(state) {
     if (!armJoints.includes(kind) && feet[side]?.contacts) {
       const point = footOrigins[side];
       const force = mass * 9.81 * (side === 'left' ? leftLoad : 1 - leftLoad);
-      const dx = clamp(pressureX, point[0] - .113 * scale, point[0] + .113 * scale) - joint.anchor[0];
+      const dx = point[0] + soleOffset - joint.anchor[0];
       const dy = point[1] - joint.anchor[1];
       supportTorque = (dy * joint.axis[0] - dx * joint.axis[1]) * force;
     }
