@@ -11,6 +11,7 @@ const indicators = byId('indicators');
 const notice = byId('notice');
 const summary = byId('summary');
 const compare = byId('compare');
+const liveButton = byId('live');
 const exportButton = byId('export');
 const presets = {
   default: {height: 1.74, legRatio: .49, torsoShare: .64},
@@ -27,13 +28,14 @@ const formats = {height:roundedCm, legRatio:v=>Math.round(v*100)+'%', torsoShare
   width:roundedCm, stagger:roundedCm, crouch:roundedCm, turn:v=>v+'°', slope:v=>v+'°', step:roundedCm, push:v=>v+' N',
   yaw:v=>v+'°', pitch:v=>v+'°', smile:v=>v+'%'};
 const entries = Object.keys(defaults);
-let engine, view, trials, running = false, blinkStart = null, lastFrame = 0, budget = 0;
-let framePending = false;
+let engine, view, trials, live, mode = 'live', comparing = false;
+let blinkStart = null, lastFrame = 0, budget = 0, framePending = false;
 const outputs = Object.fromEntries([...document.querySelectorAll('[data-value]')].map(element => [element.dataset.value, element]));
 const display = input => {
   if (formats[input.name]) outputs[input.name].value = formats[input.name](Number(input.value));
 };
 const selected = () => balance.checked ? trials?.on : trials?.off;
+const animating = () => mode === 'live' ? live?.result === 'running' : comparing;
 
 function settingsFromForm() {
   return Object.fromEntries(entries.map(key => {
@@ -53,40 +55,39 @@ function updateSettingsUI(settings) {
 }
 
 function rebuild() {
-  running = false;
   const settings = settingsFromForm();
   updateSettingsUI(settings);
   if (trials) Object.values(trials).forEach(trial => trial.sim.dispose());
+  live?.dispose();
+  live = new StandingSimulation(engine, settings);
   const on = new StandingSimulation(engine, settings);
   const off = new StandingSimulation(engine, settings);
   trials = {on:{sim:on, controller:balanceController}, off:{sim:off, controller:passiveController}};
   const feasible = on.initial.feasible;
   notice.hidden = feasible;
   notice.textContent = feasible ? '' : '需要移脚。' + on.initial.reason;
-  compare.disabled = !feasible;
-  exportButton.disabled = feasible;
-  summary.textContent = !feasible ? on.initial.reason : settings.push ?
-    '双脚已按地形就位。仿真第 0.85 秒开始施加向前推力。' : '双脚已按地形就位。本次无外部推力。';
-  view.configure(on);
-  refresh();
+  view.configure(live);
+  startLive();
 }
 
 function refresh() {
-  const active = selected();
+  const current = mode === 'live' ? live : selected().sim;
   for (const [mode, {sim}] of Object.entries(trials)) {
     const row = byId(mode);
     const result = !sim.initial.feasible ? 'unreachable' : sim.steps ? sim.result : 'idle';
-    row.dataset.active = String(active?.sim === sim);
+    row.dataset.active = String(current === sim);
     row.dataset.result = result;
     row.cells[1].textContent = labels[result];
     row.cells[2].textContent = sim.steps ? sim.state.time.toFixed(2) + ' s' : '—';
     row.cells[3].textContent = sim.steps ? centimeters(Math.max(...Object.values(sim.maxSlip))) : '—';
   }
-  const {sim} = active;
+  const sim = current;
   const state = sim.state;
   const status = !sim.initial.feasible ? 'unreachable' : sim.steps ? sim.result : 'idle';
-  byId('stage-status').textContent = (balance.checked ? '介入开启' : '介入关闭') +
-    ' · ' + (status === 'running' ? state.time.toFixed(1) + ' / 5.0 s' : labels[status]);
+  const title = mode === 'live' ? '实时平衡' : (balance.checked ? '介入开启' : '介入关闭');
+  const elapsed = state ? state.time.toFixed(1) + (mode === 'live' ? ' s' : ' / 5.0 s') : '';
+  const pulse = sim.activeImpact ? ' · 受力中' : mode === 'live' && sim.tapCount ? ` · 推力 ${sim.tapCount} 次` : '';
+  byId('stage-status').textContent = title + ' · ' + (status === 'running' ? elapsed + pulse : labels[status]);
   byId('com').textContent = state ?
     `${direction(state.centerOfMass[0], '前', '后')} / ${direction(state.centerOfMass[1], '左', '右')}` : '—';
   byId('contacts').textContent = state ? `${state.feet.left.contacts} / ${state.feet.right.contacts}` : '—';
@@ -103,18 +104,23 @@ function schedule() {
 
 function frame(now) {
   framePending = false;
-  if (running) {
+  if (animating()) {
     budget += lastFrame ? Math.min(.12, (now - lastFrame) / 1000) : 0;
     lastFrame = now;
-    while (budget >= timestep && running) {
-      for (const {sim, controller} of Object.values(trials)) sim.step(controller);
-      running = Object.values(trials).some(({sim}) => sim.result === 'running');
+    while (budget >= timestep && animating()) {
+      if (mode === 'live') live.step(balanceController);
+      else {
+        for (const {sim, controller} of Object.values(trials)) sim.step(controller);
+        comparing = Object.values(trials).some(({sim}) => sim.result === 'running');
+      }
       budget -= timestep;
     }
-    if (!running) {
+    if (mode === 'comparison' && !comparing) {
       compare.disabled = false;
       exportButton.disabled = false;
       summary.textContent = '对照结束。两组使用相同初始关节状态和推力设定。';
+    } else if (mode === 'live' && live.result !== 'running') {
+      summary.textContent = '需要移脚。可复位，或降低推力后再试。';
     }
   }
   const elapsed = blinkStart === null ? 0 : Math.max(0, now - blinkStart);
@@ -122,17 +128,44 @@ function frame(now) {
   view.updateHead({yaw:+byId('yaw').value, pitch:+byId('pitch').value,
     smileWeight:+byId('smile').value/100, blink:blinkStart === null ? 0 : blinkWeightAt(elapsed)});
   refresh();
-  if (running || blinkStart !== null) schedule();
+  if (animating() || blinkStart !== null) schedule();
 }
 
 function run() {
   if (!trials?.on.sim.initial.feasible) return;
   Object.values(trials).forEach(({sim}) => sim.reset());
+  mode = 'comparison';
   budget = lastFrame = 0;
-  running = true;
+  comparing = true;
   compare.disabled = exportButton.disabled = true;
+  liveButton.setAttribute('aria-pressed', 'false');
+  byId('balance-field').hidden = false;
+  byId('stage-hint').textContent = '对照按时施加推力 · 拖动旋转';
   summary.textContent = '正在同步运行开启、关闭两组。切换「平衡介入」可查看另一组。';
   schedule();
+}
+
+function startLive() {
+  mode = 'live';
+  comparing = false;
+  budget = lastFrame = 0;
+  const feasible = live.initial.feasible;
+  if (feasible && (live.mode !== 'live' || live.result !== 'running')) live.reset('live');
+  compare.disabled = liveButton.disabled = !feasible;
+  exportButton.disabled = false;
+  liveButton.setAttribute('aria-pressed', 'true');
+  byId('balance-field').hidden = true;
+  byId('stage-hint').textContent = '点击人物推一下 · 拖动旋转 · 滚动缩放';
+  summary.textContent = feasible ? '实时平衡中。点击人物或将焦点移到画面后按空格施加推力。' : live.initial.reason;
+  refresh();
+  if (animating()) schedule();
+}
+
+function pushModel(body, point, direction) {
+  if (mode !== 'live' || !live?.tap(body, point, direction)) return;
+  view.pulse(point, live.state.time);
+  summary.textContent = '已施加第 ' + live.tapCount + ' 次推力。';
+  refresh();
 }
 
 form.addEventListener('input', event => display(event.target));
@@ -144,6 +177,7 @@ form.addEventListener('click', event => {
   rebuild();
 });
 compare.addEventListener('click', run);
+liveButton.addEventListener('click', startLive);
 byId('reset').addEventListener('click', rebuild);
 balance.addEventListener('change', refresh);
 indicators.addEventListener('change', refresh);
@@ -166,8 +200,9 @@ for (const [id, close] of [['full', false], ['close-up', true]]) {
   });
 }
 exportButton.addEventListener('click', () => {
-  const result = {schema: 1, headRevision: view.revision, timestep, duration,
-    enabled: trials.on.sim.report(), disabled: trials.off.sim.report()};
+  const result = {schema: 2, headRevision: view.revision, timestep, mode,
+    ...(mode === 'live' ? {live:live.report()} :
+      {duration, enabled:trials.on.sim.report(), disabled:trials.off.sim.report()})};
   const url = URL.createObjectURL(new Blob([JSON.stringify(result)], {type:'application/json'}));
   const link = document.createElement('a');
   link.href = url;
@@ -177,7 +212,7 @@ exportButton.addEventListener('click', () => {
 });
 updateSettingsUI(settingsFromForm());
 try {
-  [engine, view] = await Promise.all([loadPhysics(), createView(byId('viewport'))]);
+  [engine, view] = await Promise.all([loadPhysics(), createView(byId('viewport'), pushModel)]);
   rebuild();
   document.querySelectorAll('fieldset, #reset, #balance, #indicators, #full, #close-up, .face-controls button, .face-controls input')
     .forEach(element => { element.disabled = false; });

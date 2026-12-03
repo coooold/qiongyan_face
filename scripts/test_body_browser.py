@@ -19,6 +19,48 @@ def assert_changed(previous, current, label):
     assert difference, f"{label} did not change the rendered canvas"
 
 
+def test_live(browser, base, output):
+    page = browser.new_page(viewport={"width": 1320, "height": 990}, accept_downloads=True)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(urljoin(base, "body.html"), wait_until="domcontentloaded")
+    expect(page.locator("#live")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#compare")).to_be_enabled(timeout=45000)
+    canvas = page.locator("#viewport canvas")
+    bounds = canvas.bounding_box()
+    x, y = bounds["width"] * .5, bounds["height"] * .41
+    canvas.click(position={"x": 12, "y": 12})
+    expect(page.locator("#summary")).to_contain_text("实时平衡中")
+    canvas.click(position={"x": x, "y": y})
+    expect(page.locator("#summary")).to_have_text("已施加第 1 次推力。")
+    expect(page.locator("#stage-status")).to_contain_text("推力 1 次", timeout=15000)
+    page.mouse.move(bounds["x"] + x, bounds["y"] + y)
+    page.mouse.down()
+    page.mouse.move(bounds["x"] + x + 44, bounds["y"] + y + 16, steps=5)
+    page.mouse.up()
+    expect(page.locator("#summary")).to_have_text("已施加第 1 次推力。")
+    with page.expect_download() as download:
+        page.locator("#export").click()
+    report = json.loads(Path(download.value.path()).read_text())
+    assert report["mode"] == "live"
+    result = report["live"]
+    assert result["tapCount"] == 1
+    assert result["impacts"][0]["body"] == "torso"
+    assert result["impacts"][0]["seconds"] == .12
+    assert any(frame["wrench"] for frame in result["frames"])
+    assert any(frame["control"]["footGain"] == 0 for frame in result["frames"])
+    assert result["result"] == "running"
+    if output:
+        page.locator("#full").click()
+        page.screenshot(path=output / "body-live.png", full_page=True)
+        download.value.save_as(output / "body-live.json")
+    canvas.focus()
+    canvas.press("Space")
+    expect(page.locator("#summary")).to_have_text("已施加第 2 次推力。")
+    assert not errors, errors
+    page.close()
+
+
 def test_body(browser, base, output):
     page = browser.new_page(viewport={"width": 1440, "height": 980}, accept_downloads=True)
     errors = []
@@ -117,6 +159,7 @@ def main():
             "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
         ]
         with playwright.chromium.launch(executable_path=args.browser, args=flags) as browser:
+            test_live(browser, args.url, args.out)
             test_body(browser, args.url, args.out)
             test_original(browser, args.url)
     print("Chromium: body demo, exported comparison and original head page passed")

@@ -17,7 +17,7 @@
   <main>
     <div class="page-heading">
       <h1>身体平衡实验台</h1>
-      <p>改变体型、站姿与地面，观察同一初始姿势下的 5 秒平衡对照。</p>
+      <p>点击侠客施加一次推力，观察手臂先调整、双脚继续支撑的过程。</p>
     </div>
     <div class="workspace">
       <aside class="control-card" aria-label="实验设置">
@@ -34,11 +34,11 @@
             <label>躯干比例 <output data-value="torsoShare"></output><input name="torsoShare" type="range" min=".59" max=".69" step=".01" value=".64"></label>
           </fieldset>
           <fieldset disabled>
-            <legend>站姿</legend>
-            <label>双脚间距 <output data-value="width"></output><input name="width" type="range" min=".16" max=".44" step=".01" value=".23"></label>
-            <label>左脚前移 <output data-value="stagger"></output><input name="stagger" type="range" min="-.4" max=".4" step=".01" value="0"></label>
-            <label>下蹲深度 <output data-value="crouch"></output><input name="crouch" type="range" min="0" max=".30" step=".01" value=".06"></label>
-            <label>躯干转向 <output data-value="turn"></output><input name="turn" type="range" min="-30" max="30" value="0"></label>
+            <legend>侠客站姿</legend>
+            <label>双脚间距 <output data-value="width"></output><input name="width" type="range" min=".16" max=".44" step=".01" value=".28"></label>
+            <label>左脚前移 <output data-value="stagger"></output><input name="stagger" type="range" min="-.4" max=".4" step=".01" value=".18"></label>
+            <label>下蹲深度 <output data-value="crouch"></output><input name="crouch" type="range" min="0" max=".30" step=".01" value=".04"></label>
+            <label>躯干转向 <output data-value="turn"></output><input name="turn" type="range" min="-30" max="30" value="-14"></label>
           </fieldset>
           <fieldset disabled>
             <legend>地面与扰动</legend>
@@ -51,7 +51,7 @@
             </label>
             <label id="slope-field" hidden>坡度 <output data-value="slope"></output><input name="slope" type="range" min="-20" max="20" value="8"></label>
             <label id="step-field" hidden>台阶高度 <output data-value="step"></output><input name="step" type="range" min=".03" max=".30" step=".01" value=".12"></label>
-            <label>向前推力 <output data-value="push"></output><input name="push" type="range" min="0" max="260" step="5" value="90"></label>
+            <label>推力大小 <output data-value="push"></output><input name="push" type="range" min="0" max="260" step="5" value="90"></label>
           </fieldset>
         </form>
       </aside>
@@ -67,12 +67,13 @@
           </div>
           <div id="viewport" aria-label="身体三维视图">
             <div id="notice" role="status">正在加载 MuJoCo 与 v36 头雕…</div>
-            <div class="stage-hint">拖动旋转 · 滚动缩放</div>
+            <div id="stage-hint" class="stage-hint">点击人物推一下 · 拖动旋转 · 滚动缩放</div>
           </div>
           <div class="stage-actions">
-            <button id="compare" class="primary" type="button" disabled>运行开关对照</button>
+            <button id="live" class="primary" type="button" aria-pressed="true" disabled>实时平衡</button>
+            <button id="compare" type="button" disabled>运行五秒对照</button>
             <button id="reset" type="button" disabled>复位</button>
-            <label class="check"><input id="balance" type="checkbox" checked disabled role="switch"> 平衡介入</label>
+            <label id="balance-field" class="check" hidden><input id="balance" type="checkbox" checked disabled role="switch"> 平衡介入</label>
             <label class="check indicators"><input id="indicators" type="checkbox" checked disabled> 测量标记</label>
           </div>
         </section>

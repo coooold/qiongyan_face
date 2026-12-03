@@ -2,12 +2,14 @@
 export const timestep = 0.002;
 export const duration = 5;
 export const sides = ['left', 'right'];
+export const armJoints = ['spread', 'swing', 'elbow'];
+export const armBodies = ['upperarm', 'forearm'];
 export const stepPlatform = {halfLength: .42, halfWidth: .175, lateral: .19};
 // Crown minus neck joint height in the neutral v36 fit, in metres.
 const headHeight = .27975;
 export const defaults = {
-  height: 1.74, legRatio: .49, torsoShare: .64, width: .23,
-  stagger: 0, crouch: .06, turn: 0, ground: 'flat', slope: 8, step: .12, push: 90,
+  height: 1.74, legRatio: .49, torsoShare: .64, width: .28,
+  stagger: .18, crouch: .04, turn: -14, ground: 'flat', slope: 8, step: .12, push: 90,
 };
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const radians = degrees => degrees * Math.PI / 180;
@@ -27,6 +29,7 @@ export function dimensions(settings) {
   return {
     scale, headScale: (height * (1 - legRatio) - trunk) / headHeight,
     width, hipWidth: .23 * scale, sole, thigh: leg * .52, shin: leg * .48, trunk,
+    arm: [.285 * scale, .245 * scale],
     foot: [.128 * scale, .050 * scale, .026 * scale],
   };
 }
@@ -47,6 +50,10 @@ export function initialPose(settings, d = dimensions(settings)) {
     return {x, y, z, pitch: ground.pitch};
   });
   const targets = {waist_pitch: 0, waist_yaw: radians(settings.turn)};
+  Object.assign(targets, {
+    left_spread: .28, left_swing: -.37, left_elbow: .58,
+    right_spread: -.24, right_swing: .16, right_elbow: 1.08,
+  });
   // Intersect the two reachable ankle-height intervals for a shared pelvis.
   const hipX = .025 - .38 * settings.crouch;
   const hipLateral = sides.map((_, i) => d.hipWidth * (i ? -.5 : .5));
@@ -85,14 +92,29 @@ export function initialPose(settings, d = dimensions(settings)) {
 const gains = {
   hip: [550, 30, 235], knee: [650, 36, 215],
   abduct: [300, 23, 145], ankle: [320, 20, 175], roll: [220, 16, 115], yaw: [200, 13, 60],
+  spread: [64, 8, 47], swing: [78, 8, 53], elbow: [43, 5.5, 29],
   waist_pitch: [430, 29, 150], waist_yaw: [300, 25, 125],
 };
 
 export function modelXML(settings, d, pose) {
-  const {scale, trunk, headScale, hipWidth, sole, thigh, shin, foot} = d;
+  const {scale, trunk, headScale, hipWidth, sole, thigh, shin, foot, arm: [upper, lower]} = d;
   const {pitch, rise} = terrainPose(settings);
   const {halfLength, halfWidth, lateral} = stepPlatform;
   const footZ = -sole + foot[2];
+  const arms = sides.map((side, i) => {
+    const sign = i ? -1 : 1;
+    return `
+      <body name="${side}_upperarm" pos="0 ${sign * .173 * scale} ${.81 * trunk}">
+        <joint name="${side}_spread" axis="1 0 0" range="${i ? '-1.35 -.035' : '.035 1.35'}" damping="1.5"/>
+        <joint name="${side}_swing" axis="0 1 0" range="-1.35 .82" damping="1.6"/>
+        <geom type="capsule" size="${.043 * scale}" fromto="0 0 -.028 0 0 ${-upper + .045}" density="960"/>
+        <body name="${side}_forearm" pos="0 0 ${-upper}">
+          <joint name="${side}_elbow" axis="0 -1 0" range=".06 2.18" damping="1.1"/>
+          <geom type="capsule" size="${.035 * scale}" fromto="0 0 -.025 0 0 ${-lower + .034}" density="985"/>
+          <geom type="ellipsoid" pos="0 0 ${-lower - .054 * scale}" size="${.023 * scale} ${.036 * scale} ${.057 * scale}" density="1010"/>
+        </body>
+      </body>`;
+  }).join('');
   const legs = sides.map((side, i) => `
     <body name="${side}_thigh" pos="0 ${hipWidth * (i ? -.5 : .5)} 0">
       <joint name="${side}_abduct" axis="1 0 0" range="-.55 .55"/>
@@ -127,7 +149,7 @@ export function modelXML(settings, d, pose) {
           <joint name="waist_yaw" axis="0 0 1" range="-.62 .62"/>
           <geom type="ellipsoid" pos="0 0 ${.49 * trunk}" size="${.123 * scale} ${.197 * scale} ${.48 * trunk}" density="690"/>
           <geom name="head_collider" type="ellipsoid" pos="${.014 * headScale} 0 ${.96 * trunk + (headHeight - .126) * headScale}" size="${.092 * headScale} ${.087 * headScale} ${.126 * headScale}" density="790"/>
-          ${[-1, 1].map(sign => `<geom type="capsule" fromto="0 ${sign * .19 * scale} ${.88 * trunk} -.045 ${sign * .24 * scale} ${.10 * trunk}" size="${.038 * scale}" density="850"/>`).join('')}
+          ${arms}
           <site name="neck" pos="0 0 ${.96 * trunk}" size=".007"/>
         </body>
         ${legs}

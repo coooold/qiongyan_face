@@ -72,8 +72,9 @@ select { font-size: 14px; }
 .stage-hint { position: absolute; right: 13px; bottom: 11px; z-index: 1; padding: 4px 8px; color: #40595c; background: #fafdfbd9; border-radius: 5px; font-size: 14px; pointer-events: none; }
 #notice { position: absolute; z-index: 2; inset: 0; display: grid; place-content: center; padding: 25px; text-align: center; background: #eaf0edf2; color: #274a4c; }
 .stage-actions { min-height: 60px; padding: 10px 14px; }
-.primary { color: white; border-color: #1d625b; background: #1d625b; font-weight: 660; }
-.primary:hover:not(:disabled) { background: #124e48; color: white; }
+.primary { border-color: #9cbbb0; font-weight: 660; }
+.primary[aria-pressed="true"] { color: white; border-color: #1d625b; background: #1d625b; }
+.primary[aria-pressed="true"]:hover:not(:disabled) { background: #124e48; }
 .check { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; cursor: pointer; }
 .check input { accent-color: #23756e; width: 16px; height: 16px; }
 .indicators { margin-left: auto; }

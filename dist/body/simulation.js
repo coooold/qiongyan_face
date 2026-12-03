@@ -1,10 +1,12 @@
 import loadMujoco from '../vendor/mujoco/mujoco.js';
-import {dimensions, initialPose, modelXML, terrainPose, groundHeight, sides, timestep, duration} from './scene.js';
+import {armBodies, dimensions, initialPose, modelXML, terrainPose, groundHeight, sides, timestep, duration} from './scene.js';
 
 export const loadPhysics = () => loadMujoco();
 const read = (array, item, size) => Array.from(array.subarray(item * size, (item + 1) * size));
 const pushTime = .85;
 const pushDuration = .16;
+const tapDuration = .12;
+const traceFrames = 3000;
 const airborneLimit = .08;
 const slipLimit = .075;
 
@@ -36,8 +38,9 @@ export class StandingSimulation {
     this.pelvis = id(types.mjOBJ_BODY, 'pelvis');
     this.torso = id(types.mjOBJ_BODY, 'torso');
     this.neckMount = read(model.site_pos, id(types.mjOBJ_SITE, 'neck'), 3);
-    this.poseBodies = ['pelvis', 'torso', ...sides.flatMap(side => ['thigh', 'shin', 'foot'].map(part => side + '_' + part))]
+    this.poseBodies = ['pelvis', 'torso', ...sides.flatMap(side => ['thigh', 'shin', 'foot', ...armBodies].map(part => side + '_' + part))]
       .map(name => [name, id(types.mjOBJ_BODY, name)]);
+    this.bodyIDs = Object.fromEntries(this.poseBodies);
     this.soles = Object.fromEntries(sides.map(side => [side, id(types.mjOBJ_GEOM, side + '_sole')]));
     this.groundIDs = [id(types.mjOBJ_GEOM, 'ground'), id(types.mjOBJ_GEOM, 'step')].filter(index => index >= 0);
     this.joints = Object.fromEntries(Object.keys(this.initial.targets).map(name => {
@@ -48,7 +51,7 @@ export class StandingSimulation {
     this.reset();
   }
 
-  reset() {
+  reset(mode = 'comparison') {
     const {engine, model, data, initial} = this;
     engine.mj_resetData(model, data);
     model.opt.disableactuator = 1;
@@ -61,6 +64,12 @@ export class StandingSimulation {
     this.airborne = 0;
     this.longestAirborne = 0;
     this.frames = [];
+    this.impacts = [];
+    this.tapCount = 0;
+    this.activeImpact = null;
+    this.lastDisturbance = null;
+    this.lastForceBody = null;
+    this.mode = mode;
     this.steps = 0;
     this.result = 'running';
     this.state = this.observe();
@@ -106,8 +115,42 @@ export class StandingSimulation {
           anchor: read(data.xanchor, index, 3), axis: read(data.xaxis, index, 3)}])),
       targets: {...this.initial.targets}, feet, bodyContact, mass: this.mass, scale: this.dimensions.scale,
       centerTarget: this.centerTarget.slice(), footOrigins: {...this.footOrigins},
-      terrain,
+      terrain, disturbanceAge: this.lastDisturbance === null ? null : this.steps * timestep - this.lastDisturbance,
     };
+  }
+
+  tap(body, point, direction) {
+    if (this.mode !== 'live' || this.result !== 'running' || this.activeImpact || !this.settings.push) return false;
+    const id = this.bodyIDs[body];
+    if (id === undefined) return false;
+    const time = this.steps * timestep;
+    const impact = {body, time, seconds: tapDuration, point: [...point], force: direction.map(v => v * this.settings.push)};
+    this.activeImpact = impact;
+    this.tapCount++;
+    this.impacts.push(impact);
+    if (this.impacts.length > 256) this.impacts.shift();
+    return true;
+  }
+
+  applyForce(elapsed) {
+    if (this.lastForceBody !== null) {
+      this.data.xfrc_applied.fill(0, this.lastForceBody * 6, this.lastForceBody * 6 + 6);
+      this.lastForceBody = null;
+    }
+    if (this.activeImpact && elapsed >= this.activeImpact.time + this.activeImpact.seconds - 1e-9) this.activeImpact = null;
+    const impact = this.activeImpact;
+    const scheduled = this.mode === 'comparison' && elapsed >= pushTime && elapsed < pushTime + pushDuration;
+    if (!impact && (!scheduled || !this.settings.push)) return null;
+    const id = impact ? this.bodyIDs[impact.body] : this.torso;
+    const force = impact?.force ?? [this.settings.push,0,0];
+    const center = read(this.data.xipos, id, 3);
+    const [dx,dy,dz] = impact ? impact.point.map((v,i) => v - center[i]) : [0,0,0];
+    const [x,y,z] = force;
+    const torque = [dy*z-dz*y, dz*x-dx*z, dx*y-dy*x];
+    this.data.xfrc_applied.set([...force, ...torque], id * 6);
+    this.lastForceBody = id;
+    this.lastDisturbance = impact?.time ?? pushTime;
+    return {body: impact?.body ?? 'torso', force, torque};
   }
 
   step(controller) {
@@ -120,13 +163,13 @@ export class StandingSimulation {
       data.qfrc_applied[v] = control.torques?.[name] ?? 0;
     }
     const elapsed = this.steps * timestep;
-    const push = elapsed >= pushTime && elapsed < pushTime + pushDuration ? this.settings.push : 0;
-    data.xfrc_applied[6 * this.torso] = push;
+    const wrench = this.applyForce(elapsed);
     engine.mj_step(model, data);
     if (this.steps % 10 === 0) {
       const appliedTorques = Object.fromEntries(Object.entries(this.joints).map(([name, {actuator, v}]) =>
         [name, data.actuator_force[actuator] + data.qfrc_applied[v]]));
-      this.frames.push({state: this.state, control, appliedTorques, push});
+      this.frames.push({state: this.state, control, appliedTorques, push: this.mode === 'comparison' ? wrench?.force[0] ?? 0 : 0, wrench});
+      if (this.frames.length > traceFrames) this.frames.splice(0, 50);
     }
     this.steps++;
     engine.mj_forward(model, data);
@@ -138,7 +181,7 @@ export class StandingSimulation {
     this.longestAirborne = Math.max(this.longestAirborne, this.airborne);
     if (bodyContact || root[2] < this.initial.hip[2] - .22) this.result = 'fallen';
     else if (Math.max(...Object.values(this.maxSlip)) > slipLimit || this.airborne > airborneLimit) this.result = 'moved';
-    else if (this.steps >= Math.round(duration / timestep)) {
+    else if (this.mode === 'comparison' && this.steps >= Math.round(duration / timestep)) {
       this.result = sides.every(side => feet[side].contacts) ? 'standing' : 'moved';
     }
   }
@@ -150,10 +193,10 @@ export class StandingSimulation {
 
   report() {
     return {
-      result: this.initial.feasible ? this.result : 'unreachable', settings: this.settings,
+      result: this.initial.feasible ? this.result : 'unreachable', settings: this.settings, mode: this.mode,
       initial: this.initial, dimensions: this.dimensions, mass: this.mass,
       maxSlip: this.maxSlip, lowestPelvis: this.lowestPelvis, longestAirborne: this.longestAirborne,
-      finalState: this.state, frames: this.frames ?? [],
+      finalState: this.state, frames: this.frames ?? [], impacts: this.impacts ?? [], tapCount: this.tapCount ?? 0,
     };
   }
 
