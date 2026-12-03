@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from io import BytesIO
 import json
+import math
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -64,6 +65,7 @@ def test_live(browser, base, output):
     assert result["tapCount"] == 1
     assert result["impacts"][0]["body"] == "torso"
     assert result["impacts"][0]["seconds"] == .12
+    short_force = math.hypot(*result["impacts"][0]["force"])
     assert any(frame["wrench"] for frame in result["frames"])
     assert any(frame["control"]["footGain"] == 0 for frame in result["frames"])
     assert result["result"] == "running"
@@ -74,12 +76,37 @@ def test_live(browser, base, output):
     canvas.focus()
     canvas.press("Space")
     expect(page.locator("#summary")).to_have_text("已施加第 2 次推力。")
+    page.locator("#reset").click()
+    canvas.scroll_into_view_if_needed()
+    bounds = canvas.bounding_box()
+    page.mouse.move(bounds["x"] + bounds["width"]*.5, bounds["y"] + bounds["height"]*.41)
+    page.mouse.down()
+    expect(page.locator("#charge")).to_be_visible()
+    expect(page.locator("#force-value")).to_have_text("800 N", timeout=15000)
+    assert short_force < 800
+    if output:
+        page.locator("#viewport").screenshot(path=output / "body-charged.png")
+    page.mouse.up()
+    expect(page.locator("#charge")).to_be_hidden()
+    expect(page.locator("#summary")).to_have_text("已施加第 1 次推力。")
+    expect(page.locator("#stage-status")).to_have_attribute("data-phase", "getup", timeout=30000)
+    expect(page.locator("#recovery-count")).to_contain_text("1 次起身", timeout=45000)
+    expect(page.locator("#stage-status")).to_have_attribute("data-phase", "balance")
+    with page.expect_download() as download:
+        page.locator("#export").click()
+    recovered = json.loads(Path(download.value.path()).read_text())["live"]
+    assert recovered["tapCount"] == 1
+    assert math.isclose(math.hypot(*recovered["impacts"][0]["force"]), 800)
+    assert recovered["recovery"]["getups"] >= 1 and recovered["result"] == "running"
+    if output:
+        download.value.save_as(output / "body-recovered.json")
     assert not errors, errors
     page.close()
 
 
 def test_body(browser, base, output):
     page = browser.new_page(viewport={"width": 1440, "height": 980}, accept_downloads=True)
+    page.clock.install()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(urljoin(base, "body.html"), wait_until="domcontentloaded")
@@ -101,7 +128,6 @@ def test_body(browser, base, output):
     if output:
         page.screenshot(path=output / "body-portrait.png")
     # Freeze the animation clock so the 60 ms closed-lid interval is reproducible.
-    page.clock.install()
     timestamp = page.evaluate("() => new Date(Date.now() + 1000).toISOString()")
     page.clock.pause_at(timestamp)
     page.evaluate("document.querySelector('#blink').click()")

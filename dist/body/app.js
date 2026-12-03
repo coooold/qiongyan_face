@@ -13,6 +13,10 @@ const summary = byId('summary');
 const compare = byId('compare');
 const liveButton = byId('live');
 const exportButton = byId('export');
+const charge = byId('charge');
+const forceMeter = byId('force-meter');
+const chargedForce = milliseconds => Math.round(90 + (forceMeter.max-90)*Math.min(1, milliseconds/1250));
+const phases = {balance:'实时平衡', step:'迈步回稳', fallen:'倒地', getup:'正在起身'};
 const presets = {
   default: {height: 1.74, legRatio: .49, torsoShare: .64},
   compact: {height: 1.58, legRatio: .46, torsoShare: .64},
@@ -84,13 +88,19 @@ function refresh() {
   const sim = current;
   const state = sim.state;
   const status = !sim.initial.feasible ? 'unreachable' : sim.steps ? sim.result : 'idle';
-  const title = mode === 'live' ? '实时平衡' : (balance.checked ? '介入开启' : '介入关闭');
+  const title = mode === 'live' ? phases[sim.recovery?.phase ?? 'balance'] : (balance.checked ? '介入开启' : '介入关闭');
   const elapsed = state ? state.time.toFixed(1) + (mode === 'live' ? ' s' : ' / 5.0 s') : '';
   const pulse = sim.activeImpact ? ' · 受力中' : mode === 'live' && sim.tapCount ? ` · 推力 ${sim.tapCount} 次` : '';
-  byId('stage-status').textContent = title + ' · ' + (status === 'running' ? elapsed + pulse : labels[status]);
+  const stageStatus = byId('stage-status');
+  stageStatus.dataset.phase = sim.recovery?.phase ?? '';
+  stageStatus.textContent = title + ' · ' + (status === 'running' ? elapsed + pulse : labels[status]);
+  const record = byId('recovery-stats');
+  record.hidden = mode !== 'live' || !sim.recovery;
+  if (!record.hidden) byId('recovery-count').textContent = `${sim.recovery.landings} 次迈步 · ${sim.recovery.getups} 次起身`;
   byId('com').textContent = state ?
     `${direction(state.centerOfMass[0], '前', '后')} / ${direction(state.centerOfMass[1], '左', '右')}` : '—';
   byId('contacts').textContent = state ? `${state.feet.left.contacts} / ${state.feet.right.contacts}` : '—';
+  byId('slip-label').textContent = mode === 'live' ? '左 / 右脚离初始位' : '左 / 右脚滑移';
   byId('slip').textContent = state ? `${centimeters(state.feet.left.slip)} / ${centimeters(state.feet.right.slip)}` : '—';
   if (state) view.update(sim, indicators.checked);
   view.render();
@@ -119,14 +129,13 @@ function frame(now) {
       compare.disabled = false;
       exportButton.disabled = false;
       summary.textContent = '对照结束。两组使用相同初始关节状态和推力设定。';
-    } else if (mode === 'live' && live.result !== 'running') {
-      summary.textContent = '需要移脚。可复位，或降低推力后再试。';
     }
   }
   const elapsed = blinkStart === null ? 0 : Math.max(0, now - blinkStart);
   if (elapsed >= 1440) blinkStart = null;
   view.updateHead({yaw:+byId('yaw').value, pitch:+byId('pitch').value,
     smileWeight:+byId('smile').value/100, blink:blinkStart === null ? 0 : blinkWeightAt(elapsed)});
+  view.updateCharge(now);
   refresh();
   if (animating() || blinkStart !== null) schedule();
 }
@@ -134,6 +143,7 @@ function frame(now) {
 function run() {
   if (!trials?.on.sim.initial.feasible) return;
   Object.values(trials).forEach(({sim}) => sim.reset());
+  view.cancelCharge();
   mode = 'comparison';
   budget = lastFrame = 0;
   comparing = true;
@@ -155,14 +165,25 @@ function startLive() {
   exportButton.disabled = false;
   liveButton.setAttribute('aria-pressed', 'true');
   byId('balance-field').hidden = true;
-  byId('stage-hint').textContent = '点击人物推一下 · 拖动旋转 · 滚动缩放';
-  summary.textContent = feasible ? '实时平衡中。点击人物或将焦点移到画面后按空格施加推力。' : live.initial.reason;
+  byId('stage-hint').textContent = '按住蓄力 · 松开施力 · 拖动旋转';
+  summary.textContent = feasible ? '实时平衡中。按住人物或空格蓄力，松开施力。' : live.initial.reason;
   refresh();
   if (animating()) schedule();
 }
 
-function pushModel(body, point, direction) {
-  if (mode !== 'live' || !live?.tap(body, point, direction)) return;
+function showCharge(milliseconds) {
+  const visible = milliseconds !== null && mode === 'live' && live?.result === 'running' && !live.activeImpact;
+  charge.hidden = !visible;
+  if (visible) {
+    const force = chargedForce(milliseconds);
+    forceMeter.value = force;
+    byId('force-value').textContent = force + ' N';
+  }
+  return visible;
+}
+
+function pushModel(body, point, direction, milliseconds) {
+  if (mode !== 'live' || !live?.tap(body, point, direction, chargedForce(milliseconds))) return;
   view.pulse(point, live.state.time);
   summary.textContent = '已施加第 ' + live.tapCount + ' 次推力。';
   refresh();
@@ -217,7 +238,7 @@ exportButton.addEventListener('click', () => {
 for (const [name,value] of Object.entries(defaults)) form.elements[name].value = value;
 updateSettingsUI(settingsFromForm());
 try {
-  [engine, view] = await Promise.all([loadPhysics(), createView(byId('viewport'), pushModel)]);
+  [engine, view] = await Promise.all([loadPhysics(), createView(byId('viewport'), pushModel, showCharge)]);
   rebuild();
   document.querySelectorAll('fieldset, #reset, #balance, #indicators, .view-controls button, .face-controls button, .face-controls input')
     .forEach(element => { element.disabled = false; });

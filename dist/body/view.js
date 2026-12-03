@@ -160,11 +160,12 @@ function groundMesh(stage, settings) {
   const floor = new THREE.Group();
   floor.rotation.x = pitch;
   stage.add(floor);
-  mesh(floor, new THREE.BoxGeometry(2.5, .055, 2.65), material(0xd9e3e1), 0, -.028, 0);
+  const extent = 4;
+  mesh(floor, new THREE.BoxGeometry(2*extent, .055, 2*extent), material(0xd9e3e1), 0, -.028, 0);
   const lines = [];
-  for (let i = -12; i <= 12; i++) {
+  for (let i = -extent*10; i <= extent*10; i++) {
     const value = i/10;
-    lines.push(-1.25,.001,value, 1.25,.001,value, value,.001,-1.325, value,.001,1.325);
+    lines.push(-extent,.001,value, extent,.001,value, value,.001,-extent, value,.001,extent);
   }
   const grid = new THREE.BufferGeometry();
   grid.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
@@ -175,7 +176,7 @@ function groundMesh(stage, settings) {
   }
 }
 
-export async function createView(container, onTap) {
+export async function createView(container, onTap, onCharge) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({alpha:true, antialias:true});
@@ -205,7 +206,7 @@ export async function createView(container, onTap) {
   let stage, parts, seam, dimensions, terrain, viewMode = 'full';
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', '三维数字人。点击人物或按空格推一下');
+  canvas.setAttribute('aria-label', '三维数字人。按住人物或按住空格蓄力，松开施力');
   const raycaster = new THREE.Raycaster();
   let pointer = null;
   const forward = new THREE.Vector3();
@@ -213,24 +214,21 @@ export async function createView(container, onTap) {
   const impactDot = ellipsoid(scene, new THREE.MeshBasicMaterial({color:0xba5334, depthTest:false}), [0,0,0], [.034,.034,.034]);
   impactDot.renderOrder = 3;
   impactDot.visible = false;
-  function push(body, point) {
+  function release(gesture) {
+    const elapsed = performance.now() - gesture.started;
+    cancelCharge();
+    const point = gesture.target.localToWorld(gesture.point);
     camera.getWorldDirection(forward);
     forward.y = 0;
     if (forward.lengthSq() < 1e-5) return;
-    onTap(body, physical(point), physical(forward.normalize()));
+    onTap(gesture.target.userData.body, physical(point), physical(forward.normalize()), elapsed);
+  }
+  function cancelCharge() {
+    pointer = null;
+    onCharge(null);
   }
   canvas.addEventListener('pointerdown', event => {
-    if (event.isPrimary && event.button === 0) pointer = [event.pointerId,event.clientX,event.clientY];
-  });
-  canvas.addEventListener('pointermove', event => {
-    if (pointer?.[0] === event.pointerId && Math.hypot(event.clientX-pointer[1],event.clientY-pointer[2]) > 6) pointer = null;
-  });
-  canvas.addEventListener('pointercancel', () => { pointer = null; });
-  canvas.addEventListener('pointerup', event => {
-    if (!parts || pointer?.[0] !== event.pointerId) return;
-    const start = pointer;
-    pointer = null;
-    if (Math.hypot(event.clientX-start[1],event.clientY-start[2]) > 6) return;
+    if (!parts || !event.isPrimary || event.button !== 0 || pointer) return;
     const bounds = canvas.getBoundingClientRect();
     raycaster.setFromCamera(new THREE.Vector2(
       2*(event.clientX-bounds.left)/bounds.width-1, 1-2*(event.clientY-bounds.top)/bounds.height), camera);
@@ -238,14 +236,35 @@ export async function createView(container, onTap) {
     if (!hit) return;
     let target = hit.object;
     while (target && !target.userData.body) target = target.parent;
-    if (target) push(target.userData.body, hit.point);
+    if (target && onCharge(0)) {
+      pointer = {id:event.pointerId, x:event.clientX, y:event.clientY, started:performance.now(),
+        target, point:target.worldToLocal(hit.point)};
+    }
+  });
+  const moved = event => Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y) > 6;
+  canvas.addEventListener('pointermove', event => {
+    if (pointer?.id === event.pointerId && moved(event)) cancelCharge();
+  });
+  canvas.addEventListener('pointercancel', cancelCharge);
+  canvas.addEventListener('lostpointercapture', event => {
+    if (pointer?.id === event.pointerId) cancelCharge();
+  });
+  canvas.addEventListener('pointerup', event => {
+    if (pointer?.id !== event.pointerId) return;
+    if (moved(event)) cancelCharge();
+    else release(pointer);
   });
   canvas.addEventListener('keydown', event => {
-    if (event.code !== 'Space' || event.repeat || !parts) return;
+    if (event.code !== 'Space' || !parts) return;
     event.preventDefault();
-    const point = parts.torso.localToWorld(new THREE.Vector3(0,.52*dimensions.trunk,.12*dimensions.scale));
-    push('torso', point);
+    if (event.repeat || pointer || !onCharge(0)) return;
+    pointer = {id:'keyboard', started:performance.now(), target:parts.torso,
+      point:new THREE.Vector3(0,.52*dimensions.trunk,.12*dimensions.scale)};
   });
+  canvas.addEventListener('keyup', event => {
+    if (event.code === 'Space' && pointer?.id === 'keyboard') release(pointer);
+  });
+  canvas.addEventListener('blur', cancelCharge);
   const worldCenter = new THREE.Vector3();
   const worldNeck = new THREE.Vector3();
   const nextNeck = new THREE.Vector3();
@@ -288,7 +307,7 @@ export async function createView(container, onTap) {
     viewMode = mode;
     const closeUp = mode === 'close-up';
     const height = dimensions?.height ?? 1.74;
-    orbit.target.set(0, height*.5, 0);
+    orbit.target.set(parts?.pelvis.position.x ?? 0, height*.5, parts?.pelvis.position.z ?? 0);
     if (closeUp && parts?.torso) {
       head.neck.getWorldPosition(worldNeck);
       orbit.target.copy(worldNeck);
@@ -305,6 +324,7 @@ export async function createView(container, onTap) {
   }
 
   function configure(simulation) {
+    cancelCharge();
     head.neck.removeFromParent();
     if (stage) {
       scene.remove(stage);
@@ -395,13 +415,25 @@ export async function createView(container, onTap) {
       orbit.target.sub(worldNeck);
       camera.position.sub(worldNeck);
       worldNeck.copy(nextNeck);
+    } else {
+      const {x,z} = parts.pelvis.position;
+      const dx = x - orbit.target.x, dz = z - orbit.target.z;
+      if (Math.hypot(dx,dz) > .32) {
+        orbit.target.x += .09*dx;
+        orbit.target.z += .09*dz;
+        camera.position.x += .09*dx;
+        camera.position.z += .09*dz;
+      }
     }
   }
 
   resize();
   setCamera();
   return {
-    configure, update, render, setCamera, revision: head.revision,
+    configure, update, render, setCamera, cancelCharge, revision: head.revision,
+    updateCharge(now) {
+      if (pointer && !onCharge(Math.max(0,now-pointer.started))) cancelCharge();
+    },
     pulse(point, time) {
       impactDot.position.copy(vector(point));
       pulseUntil = time + .33;

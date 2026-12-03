@@ -17,7 +17,7 @@
   <main>
     <div class="page-heading">
       <h1>身体平衡实验台</h1>
-      <p>点击侠客施加一次推力，观察手臂先调整、双脚继续支撑的过程。</p>
+      <p>按住人物蓄力，松开施加推力。观察数字人调臂、迈步和起身。</p>
     </div>
     <div class="workspace">
       <aside class="control-card" aria-label="实验设置">
@@ -55,7 +55,7 @@
             </label>
             <label id="slope-field" hidden>坡度 <output data-value="slope"></output><input name="slope" type="range" min="-20" max="20" value="8"></label>
             <label id="step-field" hidden>台阶高度 <output data-value="step"></output><input name="step" type="range" min=".03" max=".30" step=".01" value=".12"></label>
-            <label>推力大小 <output data-value="push"></output><input name="push" type="range" min="0" max="260" step="5" value="90"></label>
+            <label>五秒对照推力 <output data-value="push"></output><input name="push" type="range" min="0" max="260" step="5" value="90"></label>
           </fieldset>
         </form>
       </aside>
@@ -73,7 +73,12 @@
           </div>
           <div id="viewport" aria-label="身体三维视图">
             <div id="notice" role="status">正在加载 MuJoCo 与 v36 头雕…</div>
-            <div id="stage-hint" class="stage-hint">点击人物推一下 · 拖动旋转 · 滚动缩放</div>
+            <div id="charge" class="charge" hidden>
+              <label for="force-meter">推力 <strong id="force-value"></strong></label>
+              <progress id="force-meter" max="800" value="0"></progress>
+              <span>松开施力</span>
+            </div>
+            <div id="stage-hint" class="stage-hint">按住蓄力 · 松开施力 · 拖动旋转</div>
           </div>
           <div class="stage-actions">
             <button id="live" class="primary" type="button" aria-pressed="true" disabled>实时平衡</button>
@@ -110,7 +115,8 @@
           <dl class="measurements">
             <div><dt><i class="com-key"></i>重心投影</dt><dd id="com">—</dd></div>
             <div><dt><i class="contact-key"></i>左 / 右脚接触点</dt><dd id="contacts">—</dd></div>
-            <div><dt>左 / 右脚滑移</dt><dd id="slip">—</dd></div>
+            <div><dt id="slip-label">左 / 右脚位移</dt><dd id="slip">—</dd></div>
+            <div id="recovery-stats" hidden><dt>自动恢复</dt><dd id="recovery-count">—</dd></div>
           </dl>
         </section>
       </div>

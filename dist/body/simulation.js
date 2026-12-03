@@ -1,5 +1,6 @@
 import loadMujoco from '../vendor/mujoco/mujoco.js';
 import {armBodies, dimensions, initialPose, modelXML, terrainPose, groundHeight, sides, timestep, duration} from './scene.js';
+import {LiveRecovery} from './recovery.js';
 
 export const loadPhysics = () => loadMujoco();
 const read = (array, item, size) => Array.from(array.subarray(item * size, (item + 1) * size));
@@ -68,8 +69,8 @@ export class StandingSimulation {
     this.tapCount = 0;
     this.activeImpact = null;
     this.lastDisturbance = null;
-    this.lastForceBody = null;
     this.mode = mode;
+    this.recovery = mode === 'live' ? new LiveRecovery(this.dimensions, initial) : null;
     this.steps = 0;
     this.result = 'running';
     this.state = this.observe();
@@ -119,12 +120,12 @@ export class StandingSimulation {
     };
   }
 
-  tap(body, point, direction) {
-    if (this.mode !== 'live' || this.result !== 'running' || this.activeImpact || !this.settings.push) return false;
+  tap(body, point, direction, magnitude = this.settings.push) {
+    if (this.mode !== 'live' || this.result !== 'running' || this.activeImpact || !(magnitude > 0)) return false;
     const id = this.bodyIDs[body];
     if (id === undefined) return false;
     const time = this.steps * timestep;
-    const impact = {body, time, seconds: tapDuration, point: [...point], force: direction.map(v => v * this.settings.push)};
+    const impact = {body, time, seconds: tapDuration, point: [...point], force: direction.map(v => v * magnitude)};
     this.activeImpact = impact;
     this.tapCount++;
     this.impacts.push(impact);
@@ -133,10 +134,7 @@ export class StandingSimulation {
   }
 
   applyForce(elapsed) {
-    if (this.lastForceBody !== null) {
-      this.data.xfrc_applied.fill(0, this.lastForceBody * 6, this.lastForceBody * 6 + 6);
-      this.lastForceBody = null;
-    }
+    this.data.xfrc_applied.fill(0);
     if (this.activeImpact && elapsed >= this.activeImpact.time + this.activeImpact.seconds - 1e-9) this.activeImpact = null;
     const impact = this.activeImpact;
     const scheduled = this.mode === 'comparison' && elapsed >= pushTime && elapsed < pushTime + pushDuration;
@@ -148,7 +146,6 @@ export class StandingSimulation {
     const [x,y,z] = force;
     const torque = [dy*z-dz*y, dz*x-dx*z, dx*y-dy*x];
     this.data.xfrc_applied.set([...force, ...torque], id * 6);
-    this.lastForceBody = id;
     this.lastDisturbance = impact?.time ?? pushTime;
     return {body: impact?.body ?? 'torso', force, torque};
   }
@@ -156,7 +153,7 @@ export class StandingSimulation {
   step(controller) {
     if (this.result !== 'running') return;
     const {engine, model, data} = this;
-    const control = controller(this.state);
+    const control = this.recovery ? this.recovery.control(this.state,controller) : controller(this.state);
     model.opt.disableactuator = control.targets ? 0 : 1;
     for (const [name, {v, actuator}] of Object.entries(this.joints)) {
       data.ctrl[actuator] = control.targets?.[name] ?? this.state.joints[name].position;
@@ -164,6 +161,7 @@ export class StandingSimulation {
     }
     const elapsed = this.steps * timestep;
     const wrench = this.applyForce(elapsed);
+    control.rootAssist?.forEach((value,i) => { data.xfrc_applied[6*this.pelvis+i] += value; });
     engine.mj_step(model, data);
     if (this.steps % 10 === 0) {
       const appliedTorques = Object.fromEntries(Object.entries(this.joints).map(([name, {actuator, v}]) =>
@@ -179,6 +177,7 @@ export class StandingSimulation {
     for (const side of sides) this.maxSlip[side] = Math.max(this.maxSlip[side], feet[side].slip);
     this.airborne = sides.some(side => feet[side].contacts) ? 0 : this.airborne + timestep;
     this.longestAirborne = Math.max(this.longestAirborne, this.airborne);
+    if (this.recovery) return;
     if (bodyContact || root[2] < this.initial.hip[2] - .22) this.result = 'fallen';
     else if (Math.max(...Object.values(this.maxSlip)) > slipLimit || this.airborne > airborneLimit) this.result = 'moved';
     else if (this.mode === 'comparison' && this.steps >= Math.round(duration / timestep)) {
@@ -192,11 +191,15 @@ export class StandingSimulation {
   }
 
   report() {
+    const recovery = this.recovery && {
+      phase:this.recovery.phase, steps:this.recovery.steps, landings:this.recovery.landings, falls:this.recovery.falls,
+      getups:this.recovery.getups, events:this.recovery.events,
+    };
     return {
       result: this.initial.feasible ? this.result : 'unreachable', settings: this.settings, mode: this.mode,
       initial: this.initial, dimensions: this.dimensions, mass: this.mass,
       maxSlip: this.maxSlip, lowestPelvis: this.lowestPelvis, longestAirborne: this.longestAirborne,
-      finalState: this.state, frames: this.frames ?? [], impacts: this.impacts ?? [], tapCount: this.tapCount ?? 0,
+      finalState: this.state, frames: this.frames ?? [], impacts: this.impacts ?? [], tapCount: this.tapCount ?? 0, recovery,
     };
   }
 

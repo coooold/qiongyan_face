@@ -110,6 +110,7 @@ try {
 }
 const live = new StandingSimulation(engine, defaults);
 const fixed = new StandingSimulation(engine, defaults);
+let liveResult;
 const fixedArms = state => {
   const control = balanceController(state);
   for (const name of Object.keys(control.targets)) {
@@ -168,12 +169,62 @@ try {
   assert.equal(live.state.time, 10);
   assert(sides.every(side => live.state.feet[side].contacts >= 2));
   assert(Math.max(...Object.values(live.maxSlip)) < .02);
-  console.log(JSON.stringify({scenarios:records, unreachable:unreachable.initial.reason,
-    highForce:{result:highForce.result, seconds:highForce.state.time},
-    live: {seconds:live.state.time, taps:live.tapCount, shoulderDegrees:deflection*180/Math.PI,
-      torsoWithArmDegrees:activeTilt*180/Math.PI, torsoWithFixedArmDegrees:fixedTilt*180/Math.PI,
-      maximumSlipMm:1000*Math.max(...Object.values(live.maxSlip))}}, null, 2));
+  liveResult = {seconds:live.state.time, taps:live.tapCount, shoulderDegrees:deflection*180/Math.PI,
+    torsoWithArmDegrees:activeTilt*180/Math.PI, torsoWithFixedArmDegrees:fixedTilt*180/Math.PI,
+    maximumSlipMm:1000*Math.max(...Object.values(live.maxSlip))};
 } finally {
   live.dispose();
   fixed.dispose();
 }
+
+const recoveries = [];
+for (const [ground, force, direction, expectFall] of [
+  ['flat',350,[-.8,-.6,0],false],
+  ['flat',800,[-.8,-.6,0],true],
+  ['ramp',800,[-1,0,0],true],
+  ['step',700,[-1,0,0],true],
+]) {
+  const sim = new StandingSimulation(engine,{...defaults,ground});
+  try {
+    sim.reset('live');
+    for (let i = 0; i < 500; i++) sim.step(balanceController);
+    const [x,y,z] = sim.transforms().torso.position;
+    assert(sim.tap('torso',[x+.12,y,z+.30],direction,force));
+    let swingClearance = 0;
+    for (let i = 0; i < 6500; i++) {
+      const previous = sim.state.root.slice(0,3);
+      sim.step(balanceController);
+      const displacement = Math.hypot(...sim.state.root.slice(0,3).map((value,j) => value-previous[j]));
+      assert(displacement < .04, 'root pose advances continuously through physics');
+      if (sim.recovery.phase === 'step') {
+        const foot = sim.state.feet[sim.recovery.swing.side];
+        swingClearance = Math.max(swingClearance,foot.clearance);
+      }
+    }
+    const {recovery} = sim.report();
+    close(sim.data.time,14,1e-5);
+    assert.equal(sim.state.time,14);
+    assert.equal(sim.result,'running');
+    assert.equal(recovery.phase,'balance',ground + ' returned to standing balance');
+    assert(sides.every(side => sim.state.feet[side].contacts));
+    if (expectFall) {
+      assert(recovery.falls > 0 && recovery.getups > 0, ground);
+      assert(recovery.events.some(event => event.phase === 'fallen'));
+      assert(recovery.events.some(event => event.phase === 'getup'));
+      assert(sim.frames.some(frame => frame.control.rootAssist?.[2] > 0));
+      assert.equal(sim.frames.at(-1).control.rootAssist,undefined);
+      assert(sim.tap('torso',sim.transforms().torso.position,[0,1,0],90), 'can take another push after a get-up');
+    } else {
+      assert.equal(recovery.falls,0);
+      assert(recovery.landings >= 1, 'a relocated foot landed');
+      assert(swingClearance > .035, 'the stepping foot cleared the ground');
+      assert(sim.frames.every(frame => !frame.control.rootAssist));
+    }
+    recoveries.push({ground,force,steps:recovery.steps,landings:recovery.landings,falls:recovery.falls,
+      getups:recovery.getups,events:recovery.events,swingClearance});
+  } finally {
+    sim.dispose();
+  }
+}
+console.log(JSON.stringify({scenarios:records, unreachable:unreachable.initial.reason,
+  highForce:{result:highForce.result, seconds:highForce.state.time}, live:liveResult, recoveries}, null, 2));
